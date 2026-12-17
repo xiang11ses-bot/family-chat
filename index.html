@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-16">
-<!-- FAM_VERSION:20261217-16 -->
+<meta name="fam-version" content="20261217-17">
+<!-- FAM_VERSION:20261217-17 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -469,6 +469,116 @@ html,body{font-size:15px}
 .set-input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fdfaf7;font-size:14px;margin:4px 0 9px}
 .api-link{word-break:break-all;background:#f7efe7;border-radius:11px;padding:10px 12px;font-size:12.5px;color:#7a6558;margin:6px 0}
 .media-page{position:relative}
+
+/* music/cinema polish -17 */
+.player-card:empty{display:none}
+.ncm-scroll{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bili-scroll{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body.has-mini .ncm-scroll,body.has-mini .bili-scroll{padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+.bili-bottom,.ncm-bottom{background:#fff;z-index:30;box-shadow:0 -1px 0 #ececef}
+.bili-bottom button svg,.ncm-bottom button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ncm-chips button{color:#333;font-size:13.5px;padding:9px 15px;border-radius:999px}
+.invite-entry{margin:0 0 12px}
+.invite-entry-btn{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:700;color:#23252b;box-shadow:0 2px 8px #0000000d;text-align:left}
+.bili-page .invite-entry-btn{box-shadow:none;border:1px solid #ffe0ea;background:#fff7fa;color:#8a4a5e}
+.invite-entry-btn .sub{flex:1;font-size:12.5px;font-weight:400;color:#9aa0ad}
+.invite-entry-btn .chev{color:#c8ccd4;font-size:16px}
+.invite-entry-btn .dot{width:26px;height:26px;border-radius:50%;background:#ec4141;color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.bili-page .invite-entry-btn .dot{background:#fb7299}
+.invite-sheet{margin-top:8px;background:#fff;border:1px solid #eef0f3;border-radius:14px;padding:12px 14px}
+.invite-sheet[hidden]{display:none}
+.invite-sheet .who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.invite-sheet label.chip{display:flex;align-items:center;gap:6px;background:#f2f3f5;border-radius:999px;padding:7px 13px;font-size:13.5px;color:#333}
+.invite-sheet .invite-btn{padding:11px;border-radius:999px;font-size:14.5px}
+.bili-page .invite-sheet .invite-btn{background:#fb7299}
+.ncm-page .invite-sheet .invite-btn{background:#ec4141}
+.invite-sheet .set-note{margin-top:8px}
+.player-actions{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.player-actions button{border:1px solid #f3caca;background:#fff5f5;color:#c0392b;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700}
+.mini-bar{z-index:70}
+body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
+.mini-bar .mini-together{width:auto;height:34px;border-radius:999px;padding:0 12px;font-size:12.5px;font-weight:700;background:#fff5f5;color:#c0392b;border:1px solid #f3caca}
+.ncm-hero{padding:14px 16px 26px}
+.ncm-hero .avatar{width:60px;height:60px;font-size:24px}
+.ncm-hero .nm{font-size:17px;margin-top:6px}
+.ncm-stats{margin-top:10px;gap:32px}
+.ncm-sheet{padding:4px 14px 10px}
+.ncm-sheet .ncm-sec{margin:10px 0 6px}
+.ncm-sheet .empty{padding:14px 10px;font-size:13.5px}
+
+/* NetEase reference -17b */
+.ncm-topbar{display:flex;align-items:center;gap:10px;padding:10px 14px 4px;background:#f7f8fa}
+.ncm-topbar .back{background:#fff}
+.ncm-tabs{flex:1;display:flex;justify-content:center;gap:26px}
+.ncm-tabs button{border:0;background:none;font-size:16px;color:#666;padding:8px 2px;border-bottom:2.5px solid transparent}
+.ncm-tabs button.on{color:#111;font-weight:800;border-color:#ec4141}
+.ncm-icon-btn{border:0;background:none;font-size:20px;color:#333;width:36px;height:36px}
+.ncm-icon-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}
+.mode-card{border:0;border-radius:16px;padding:14px;text-align:left;color:#fff;min-height:86px}
+.mode-card.heart{background:linear-gradient(135deg,#ff5a5a,#e83a3a)}
+.mode-card.roam{background:linear-gradient(135deg,#5aa7ff,#3a6fe8)}
+.mode-card b{font-size:16px;display:block}.mode-card span{font-size:12px;opacity:.92}
+.pl-card{width:126px}.pl-cover{position:relative;display:block}
+.pl-card img{width:126px;height:126px}
+.pl-play{position:absolute;top:7px;right:8px;color:#fff;font-size:11px;text-shadow:0 1px 4px #000a}
+.pl-tag{position:absolute;left:7px;bottom:7px;background:#0008;color:#fff;font-size:10.5px;border-radius:6px;padding:2px 6px}
+.pl-count{font-size:11px;color:#9aa0ad;margin-top:2px}
+.sheet-mask{position:fixed;inset:0;background:#0007;z-index:125;display:none}
+.sheet-mask.on{display:block}
+.bottom-sheet{position:fixed;left:0;right:0;bottom:0;z-index:130;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;box-shadow:0 -10px 34px #0003;max-height:82vh;overflow-y:auto}
+.bottom-sheet[hidden]{display:none}
+.sheet-grip{width:42px;height:5px;border-radius:99px;background:#e3e5e9;margin:2px auto 12px}
+.sheet-title{font-size:18px;font-weight:800;text-align:center;margin-bottom:14px}
+.match-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.match-card{border:1.5px solid #f0d7d7;background:#fff7f7;border-radius:16px;padding:14px;text-align:left}
+.match-card.on{border-color:#ec4141;background:#fff0f0}
+.match-card b{display:block;font-size:15px}.match-card span{font-size:12px;color:#9aa0ad}
+.partner-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid #f0f0f2}
+.partner-row .avatar{width:44px;height:44px;font-size:17px}
+.partner-row .pn{flex:1;font-size:15px;font-weight:600}
+.partner-btn{border:1.5px solid #ec4141;color:#ec4141;background:#fff;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:700}
+.player-page{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#f4f1ec,#e9e4dc);display:none;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom));overflow-y:auto}
+.player-page.on{display:flex}
+.pp-head{display:flex;align-items:center;justify-content:space-between}
+.pp-title{font-family:Georgia,'Times New Roman',serif;font-size:26px;font-style:italic}
+.pp-date{font-size:12px;color:#8a8378;text-align:center}
+.pp-disc{width:min(72vw,300px);aspect-ratio:1;border-radius:50%;margin:26px auto 20px;background:#24252b;display:grid;place-items:center;box-shadow:0 18px 44px #0004}
+.pp-disc img{width:66%;height:66%;border-radius:50%;object-fit:cover}
+.pp-disc.playing img{animation:famSpin 16s linear infinite}
+.pp-meta{display:flex;align-items:flex-end;gap:12px}
+.pp-meta .mid{flex:1;min-width:0}.pp-name{font-size:19px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-artist{font-size:13.5px;color:#8a8378;margin-top:3px}
+.pp-like{border:0;background:none;font-size:26px;color:#b9b2a6}.pp-like.on{color:#ec4141}
+.pp-controls{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.pp-controls button{border:0;background:none;font-size:20px;color:#444;width:46px;height:46px}
+.pp-controls button.on{color:#ec4141}
+.pp-controls .pp-play{background:#ec4141;color:#fff;width:66px;height:66px;border-radius:50%;font-size:27px;box-shadow:0 10px 26px #ec414155}
+.pp-bottom{display:flex;justify-content:space-around;margin-top:18px}
+.pp-bottom button{border:0;background:none;color:#555;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.pp-bottom svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pp-lyrics{max-height:110px;overflow-y:auto;text-align:center;font-size:13.5px;line-height:1.9;color:#9a9284;margin-top:14px}
+.pp-lyrics .on{color:#ec4141;font-weight:700}
+.mini-bar{border-radius:999px;padding:6px 8px 6px 6px}
+.mini-bar img{border-radius:50%;width:42px;height:42px}
+.mini-bar .mini-list{width:38px;height:38px;background:none;color:#555;font-size:18px}
+.hot-chips{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 14px}
+.hot-chips button{border:0;background:#fff;border-radius:999px;padding:9px 15px;font-size:13.5px;color:#333;box-shadow:0 2px 8px #0000000d}
+.msg-card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 10px #00000008}
+.mine-hero{margin:-12px -14px 0;background:radial-gradient(2px 2px at 18% 30%,#fff9,transparent),radial-gradient(1.5px 1.5px at 72% 18%,#fffc,transparent),radial-gradient(2px 2px at 86% 55%,#fff8,transparent),radial-gradient(1.5px 1.5px at 38% 66%,#fff7,transparent),linear-gradient(165deg,#2b2f4a,#141627 70%);color:#fff;padding:20px 18px 40px}
+.mine-hero .row2{display:flex;align-items:center;gap:14px}.mine-hero .avatar{width:64px;height:64px;font-size:25px;border:2px solid #ffffffaa}
+.mine-hero .nm{font-size:19px;font-weight:800}.mine-hero .sig{font-size:12.5px;opacity:.85;margin-top:4px}
+.mine-stats{display:flex;gap:28px;margin-top:16px;font-size:12px}.mine-stats b{display:block;font-size:16px}
+.mine-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:-24px 0 0;position:relative;z-index:2}
+.mine-cards button{border:0;background:#3a3f57;color:#fff;border-radius:14px;padding:13px 4px;font-size:12.5px}
+.mine-cards b{display:block;font-size:16px;margin-bottom:3px}
+.mine-sheet{background:#fff;border-radius:18px;margin-top:12px;padding:12px 14px}
+.mine-tabs{display:flex;gap:22px;border-bottom:.5px solid #f0f0f2;padding-bottom:9px;margin-bottom:6px}
+.mine-tabs span{font-size:15px;color:#888}.mine-tabs span.on{color:#111;font-weight:800;border-bottom:2.5px solid #ec4141;padding-bottom:7px}
+.liked-row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;text-align:left;padding:10px 0}
+.liked-cover{width:52px;height:52px;border-radius:11px;background:linear-gradient(135deg,#ff7a7a,#ec4141);color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
+.heart-mode-btn{border:0;background:#fff0f0;color:#ec4141;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;flex:none}
+.queue-sheet .song-row{padding:8px 2px}
 </style>
 </head>
 <body>
@@ -476,7 +586,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-16';
+const FAM_VERSION='20261217-17';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -2769,7 +2879,7 @@ var media={
   audio:null,song:null,lyrics:[],playing:false,
   listen:null,watch:null,sessionTimer:null,hostBeat:0,
   video:null,danmakuLast:0,ready:null,
-  musicTab:'discover',cineTab:'home',cineCat:'rec',playlists:[]
+  musicTab:'discover',cineTab:'home',cineCat:'rec',playlists:[],queue:[],queueIndex:-1,shuffle:false,mode:'',timerMin:0,timerId:null,discoverTab:'rec'
 };
 function lsJson(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 function lsSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -2802,7 +2912,7 @@ function ensureAudio(){
     media.audio.addEventListener('timeupdate',onAudioTick);
     media.audio.addEventListener('play',function(){media.playing=true;syncPlayerUI();syncMiniBar()});
     media.audio.addEventListener('pause',function(){media.playing=false;syncPlayerUI();syncMiniBar()});
-    media.audio.addEventListener('ended',function(){media.playing=false;syncPlayerUI();syncMiniBar()});
+    media.audio.addEventListener('ended',function(){media.playing=false;syncPlayerUI();syncMiniBar();nextSong(true)});
   }
   return media.audio;
 }
@@ -2823,16 +2933,63 @@ function mediaNoticeHtml(what){
   return '<div class="notice">'+what+'邀請還沒開通<br>請葙葙先貼一段設定（一起聽一起看那段），邀家人就會通。<br>自己一個人聽／看不受影響。</div>';
 }
 function invitePickerHtml(kind){
+  var label=kind==='listen'?'一起聽':'一起看';
   var others=['daughter','dad','mom','brother'].filter(function(r){
     return r!==myRole()&&state.members[r];
   });
-  if(!others.length)return '<div class="invite-card"><h3>'+(kind==='listen'?'邀家人一起聽':'邀家人一起看')+'</h3><div class="set-note">家人還沒加入小屋，加入後就能邀他們了。</div></div>';
-  return '<div class="invite-card"><h3>'+(kind==='listen'?'邀家人一起聽':'邀家人一起看')+'</h3>'
-    +'<div class="who">'+others.map(function(r){
-      return '<label class="chip"><input type="checkbox" data-invite-role="'+r+'" checked>'+esc(nameOf(r))+'</label>';
-    }).join('')+'</div>'
-    +'<button class="invite-btn" id="btnInvite">'+(kind==='listen'?'發出一起聽邀請':'發出一起看邀請')+'</button>'
+  var partners=others.length?others.map(function(r){
+    return '<div class="partner-row">'+avatarHtml(r)
+      +'<span class="pn">'+esc(nameOf(r))+'</span>'
+      +'<label class="chip" style="display:none"><input type="checkbox" data-invite-role="'+r+'" checked></label>'
+      +'<button class="partner-btn" data-invite-one="'+r+'">'+label+'</button></div>';
+  }).join(''):'<div class="set-note">家人還沒加入小屋，加入後就能邀他們了。</div>';
+  return '<div class="invite-entry"><button class="invite-entry-btn" id="btnInviteOpen" aria-expanded="false">'
+    +'<span class="dot">'+(kind==='listen'?'♪':'▶')+'</span>'+label
+    +'<span class="sub">邀家人一起'+(kind==='listen'?'聽這首歌':'看這部影片')+'</span>'
+    +'<span class="chev">›</span></button></div>'
+    +'<div class="sheet-mask" id="inviteMask"></div>'
+    +'<div class="bottom-sheet" id="inviteSheet" hidden><div class="sheet-grip"></div>'
+    +'<div class="sheet-title">'+label+'</div>'
+    +'<div class="match-row"><button class="match-card on" data-match="duo"><b>雙人'+label+'</b><span>邀一位家人</span></button>'
+    +'<button class="match-card" data-match="multi"><b>多人'+label+'</b><span>全家一起來</span></button></div>'
+    +'<div class="ncm-sec" style="margin:4px 0 2px">邀請搭子</div>'+partners
+    +(others.length?'<button class="invite-btn" id="btnInvite" style="margin-top:14px;display:none">邀請全家'+label+'</button>':'')
     +'<div class="set-note" id="inviteMsg"></div></div>';
+}
+function openInviteSheet(){
+  var sheet=document.getElementById('inviteSheet'),mask=document.getElementById('inviteMask');
+  if(sheet){sheet.hidden=false;if(mask)mask.classList.add('on');
+    var btn=document.getElementById('btnInviteOpen');
+    if(btn)btn.setAttribute('aria-expanded','true');}
+}
+function closeInviteSheet(){
+  var sheet=document.getElementById('inviteSheet'),mask=document.getElementById('inviteMask');
+  if(sheet)sheet.hidden=true;if(mask)mask.classList.remove('on');
+}
+function bindInviteSheet(kind){
+  var btn=document.getElementById('btnInviteOpen');
+  if(btn)btn.onclick=openInviteSheet;
+  var mask=document.getElementById('inviteMask');
+  if(mask)mask.onclick=closeInviteSheet;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-match]'),function(b){
+    b.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-match]'),function(x){
+        x.classList.toggle('on',x===b)});
+      var multi=b.getAttribute('data-match')==='multi';
+      var all=document.getElementById('btnInvite');
+      if(all)all.style.display=multi?'':'none';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-invite-one]'),function(x){
+        x.style.display=multi?'none':''});
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-invite-one]'),function(b){
+    b.onclick=function(){
+      var role=b.getAttribute('data-invite-one');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-invite-role]'),function(x){
+        x.checked=x.getAttribute('data-invite-role')===role});
+      if(kind==='watch')inviteWatch();else inviteListen();
+    };
+  });
 }
 function pickedInviteRoles(){
   return Array.prototype.map.call(document.querySelectorAll('[data-invite-role]:checked'),
@@ -2901,9 +3058,25 @@ function stopSessionPoll(){
 }
 
 /* ----- 音樂 ----- */
+function navIcon(name){
+  var paths={
+    home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10v9.5h11V10"/>',
+    person:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/>',
+    clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    heart:'<path d="M12 20s-7.5-4.6-9.3-9C1.3 7.6 3.4 4.5 6.7 4.5c2 0 3.7 1.1 5.3 3 1.6-1.9 3.3-3 5.3-3 3.3 0 5.4 3.1 4 6.5-1.8 4.4-9.3 9-9.3 9z"/>',
+    star:'<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>',
+    disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+    bubble:'<path d="M4 5.5h16v10H9l-5 4z"/>',
+    dot:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.5"/>',
+    people:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 15c2 .2 3.4 1.6 4 4"/>',
+    list:'<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>'
+  };
+  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||paths.home)+'</svg>';
+}
 function musicBottomHtml(){
-  return '<div class="ncm-bottom">'+[['discover','⌂','發現'],['mine','♟','我的'],['recent','◷','最近'],['liked','♥','喜歡']].map(function(t){
-    return '<button data-music-tab="'+t[0]+'" class="'+(media.musicTab===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('')+'</div>';
+  return '<div class="ncm-bottom">'+[['discover','disc','發現'],['search','search','搜索'],['messages','bubble','消息'],['mine','dot','我的']].map(function(t){
+    return '<button data-music-tab="'+t[0]+'" class="'+(media.musicTab===t[0]?'on':'')+'">'+navIcon(t[1])+t[2]+'</button>'}).join('')+'</div>';
 }
 function bindMusicTabs(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-music-tab]'),function(b){
@@ -2914,52 +3087,161 @@ function showMusic(joinId){
   stopPolling();stopSessionPoll();state.view='music';state.room=null;
   ensureAudio();
   var tab=media.musicTab||'discover';
-  var head='<div class="ncm-top"><button class="back" id="btnBack">‹</button><div class="ncm-logo">♪</div>'
-    +'<div class="ncm-search"><input id="songKw" type="text" placeholder="搜歌名或歌手"><button id="btnSongSearch">搜尋</button></div></div>';
-  var body='';
-  if(tab==='mine'){
-    var hist=lsJson('fam_music_history',[]),liked=lsJson('fam_music_liked',[]);
-    body='<div class="ncm-hero">'+avatarHtml(myRole())+'<div class="nm">'+esc(nameOf(myRole()))+'</div>'
-      +'<div class="sig">和家人一起聽歌</div><div class="ncm-stats"><span><b>'+hist.length+'</b>最近播放</span>'
-      +'<span><b>'+liked.length+'</b>我喜歡</span><span><b>'+Object.keys(state.members).length+'</b>家人</span></div></div>'
-      +'<div class="ncm-sheet"><div class="ncm-sec">我喜歡的音樂</div><div id="songList"></div>'
-      +'<div class="ncm-sec">最近播放</div><div id="recentList"></div></div>';
-  }else if(tab==='recent'||tab==='liked'){
-    body='<div class="ncm-sec" style="margin-top:2px">'+(tab==='recent'?'最近播放':'我喜歡的音樂')+'</div><div id="songList"></div>';
-  }else{
-    body='<div class="ncm-chips"><button data-chip="每日推薦">📅 每日推薦</button><button data-chip="熱歌">🔥 熱歌</button>'
-      +'<button data-chip="華語">🎤 華語</button><button data-chip="抖音熱門">🎵 熱門</button></div>'
-      +'<div id="listenBar"></div><div class="player-card" id="playerCard"></div>'+invitePickerHtml('listen')
+  if(['recent','liked'].indexOf(tab)>=0)tab=media.musicTab='mine';
+  var head,body='';
+  if(tab==='discover'){
+    head='<div class="ncm-topbar"><button class="back" id="btnBack">‹</button>'
+      +'<div class="ncm-tabs"><button data-disc-tab="heart" class="'+(media.discoverTab==='heart'?'on':'')+'">心動</button>'
+      +'<button data-disc-tab="rec" class="'+(media.discoverTab!=='heart'?'on':'')+'">推薦</button></div>'
+      +'<button class="ncm-icon-btn" id="btnGoSearch" aria-label="搜索">'+navIcon('search')+'</button></div>';
+    body='<div class="ncm-chips"><button data-chip="每日推薦">每日推薦</button><button data-chip="音樂">音樂</button>'
+      +'<button data-chip="排行榜">排行榜</button><button data-chip="播客">播客</button></div>'
+      +'<div class="mode-row"><button class="mode-card heart" id="btnHeartMode"><b>心動模式</b><span>喜歡的歌 + 相似推薦</span></button>'
+      +'<button class="mode-card roam" id="btnRoamMode"><b>漫遊模式</b><span>無限推薦一直聽</span></button></div>'
+      +'<div id="listenBar"></div>'+invitePickerHtml('listen')
       +'<div class="ncm-sec">推薦歌單 <span>點歌單看歌曲</span></div><div class="pl-row" id="playlistRow"><div class="empty">載入中…</div></div>'
       +'<div class="ncm-sec" id="songSecTitle">熱門歌曲</div><div id="songList"><div class="empty">載入中…</div></div>';
+  }else if(tab==='search'){
+    head='<div class="ncm-top"><button class="back" id="btnBack">‹</button>'
+      +'<div class="ncm-search"><input id="songKw" type="text" placeholder="搜歌名或歌手"><button id="btnSongSearch">搜索</button></div></div>';
+    body='<div id="listenBar"></div>'+invitePickerHtml('listen')
+      +'<div class="ncm-sec" style="margin-top:2px">熱搜</div><div class="hot-chips">'
+      +['周杰倫','林俊傑','鄧紫棋','熱歌','華語','抖音熱門','粵語','英文歌'].map(function(k){
+        return '<button data-chip="'+k+'">'+k+'</button>'}).join('')+'</div>'
+      +'<div class="ncm-sec" id="songSecTitle">熱門歌曲</div><div id="songList"><div class="empty">載入中…</div></div>';
+  }else if(tab==='messages'){
+    head='<div class="ncm-topbar"><button class="back" id="btnBack">‹</button>'
+      +'<div class="ncm-tabs"><button class="on">消息</button></div><span style="width:36px"></span></div>';
+    var recs=lsJson('fam_listen_records',[]);
+    body='<div id="listenBar"></div>'+invitePickerHtml('listen')
+      +'<div class="msg-card"><div class="ncm-sec" style="margin:0 0 6px">一起聽記錄</div>'
+      +(recs.length?recs.slice(0,8).map(function(r){
+          return '<div class="partner-row"><span class="pn" style="font-size:14px">♪ '+esc(r.title||'一起聽')
+            +'<br><span style="font-size:12px;color:#9aa0ad;font-weight:400">'+esc(r.who||'')
+            +(r.ts?' · '+new Date(r.ts).toLocaleDateString('zh-TW'):'')+'</span></span></div>'}).join('')
+        :'<div class="set-note">還沒有一起聽記錄，邀家人聽一首就會出現在這裡。</div>')
+      +'</div><div class="ncm-sec">家人最近按愛心的歌</div><div id="songList"></div>'
+      +'<div class="set-note">愛心記錄存在這台手機；家人各自手機上按的愛心會出現在他們自己的消息頁。</div>';
+  }else{
+    head='<div class="ncm-topbar" style="background:#141627"><button class="back" id="btnBack" style="background:#ffffff22;color:#fff">‹</button>'
+      +'<div class="ncm-tabs"><button class="on" style="color:#fff">我的</button></div><span style="width:36px"></span></div>';
+    var hist=lsJson('fam_music_history',[]),liked=lsJson('fam_music_liked',[]);
+    var counts=lsJson('fam_music_counts',{});
+    var ranking=Object.keys(counts).map(function(k){return counts[k]})
+      .sort(function(a,b){return b.n-a.n}).slice(0,10);
+    media.ranking=ranking.map(function(x){return x.song});
+    body='<div class="mine-hero"><div class="row2">'+avatarHtml(myRole())
+      +'<div><div class="nm">'+esc(nameOf(myRole()))+'</div><div class="sig">和家人一起聽歌</div></div></div>'
+      +'<div class="mine-stats"><span><b>'+hist.length+'</b>最近播放</span>'
+      +'<span><b>'+liked.length+'</b>我喜歡</span><span><b>'+Object.keys(state.members).length+'</b>家人</span></div></div>'
+      +'<div class="mine-cards"><button data-mine-card="recent"><b>'+hist.length+'</b>最近</button>'
+      +'<button data-mine-card="local"><b>0</b>本地</button>'
+      +'<button data-mine-card="vip"><b>—</b>VIP</button>'
+      +'<button data-mine-card="coin"><b>—</b>雲貝</button></div>'
+      +'<div id="listenBar" style="margin-top:12px"></div>'+invitePickerHtml('listen')
+      +'<div class="mine-sheet"><div class="mine-tabs"><span class="on">音樂</span><span>播客</span><span>動態</span></div>'
+      +'<div class="liked-row"><span class="liked-cover">♥</span>'
+      +'<span style="flex:1"><b>我喜歡的音樂</b><br><span style="font-size:12px;color:#9aa0ad">'+liked.length+' 首</span></span>'
+      +'<button class="heart-mode-btn" id="btnHeartMode2">心動模式</button></div>'
+      +'<div id="songList"></div>'
+      +'<div class="ncm-sec">最近播放</div><div id="recentList"></div>'
+      +'<div class="ncm-sec">聽歌排行</div><div id="rankList"></div></div>';
   }
-  app.innerHTML='<div class="media-page ncm-page">'+head+'<div class="media-scroll ncm-scroll" id="musicScroll">'
-    +(tab==='discover'?body:'<div id="listenBar"></div><div class="player-card" id="playerCard"></div>'+body)
-    +'</div>'+musicBottomHtml()+'</div>';
-  document.getElementById('btnBack').onclick=function(){stopSessionPoll();showDesktop()};
-  document.getElementById('btnSongSearch').onclick=function(){
+  app.innerHTML='<div class="media-page ncm-page">'+head
+    +'<div class="media-scroll ncm-scroll" id="musicScroll">'+body+'</div>'
+    +musicBottomHtml()+'</div>';
+  document.getElementById('btnBack').onclick=function(){stopSessionPoll();closePlayerPage();showDesktop()};
+  var gs=document.getElementById('btnGoSearch');
+  if(gs)gs.onclick=function(){media.musicTab='search';showMusic()};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-disc-tab]'),function(b){
+    b.onclick=function(){media.discoverTab=b.getAttribute('data-disc-tab');
+      if(media.discoverTab==='heart')startHeartMode();else showMusic()};
+  });
+  var bs=document.getElementById('btnSongSearch');
+  if(bs)bs.onclick=function(){
     var kw=document.getElementById('songKw').value.trim();
-    if(kw){media.musicTab='discover';if(tab!=='discover'){showMusic();setTimeout(function(){var i=document.getElementById('songKw');if(i)i.value=kw;searchSongs(kw)},30)}else searchSongs(kw)}
+    if(kw)searchSongs(kw);
   };
-  document.getElementById('songKw').onkeydown=function(e){if(e.key==='Enter')document.getElementById('btnSongSearch').click()};
+  var kwEl=document.getElementById('songKw');
+  if(kwEl)kwEl.onkeydown=function(e){if(e.key==='Enter')bs.click()};
   Array.prototype.forEach.call(document.querySelectorAll('[data-chip]'),function(b){
-    b.onclick=function(){searchSongs(b.getAttribute('data-chip'))};
+    b.onclick=function(){
+      var k=b.getAttribute('data-chip');
+      if(k==='排行榜')loadLeaderboard();
+      else if(k==='音樂'||k==='每日推薦')loadHotSongs();
+      else searchSongs(k);
+    };
+  });
+  var hm=document.getElementById('btnHeartMode');if(hm)hm.onclick=startHeartMode;
+  var hm2=document.getElementById('btnHeartMode2');if(hm2)hm2.onclick=startHeartMode;
+  var rm=document.getElementById('btnRoamMode');if(rm)rm.onclick=startRoamMode;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mine-card]'),function(b){
+    b.onclick=function(){
+      var k=b.getAttribute('data-mine-card');
+      var rl=document.getElementById('recentList');
+      if(k==='recent'&&rl)rl.scrollIntoView({behavior:'smooth'});
+      else if(k==='local')alert('本地音樂還沒做，先用發現和搜索聽歌。');
+      else alert('家人版不用 VIP / 雲貝，訪客模式就能聽。');
+    };
   });
   var inv=document.getElementById('btnInvite');if(inv)inv.onclick=inviteListen;
-  bindMusicTabs();renderPlayerCard();renderListenBar();syncMiniBar();
+  bindInviteSheet('listen');
+  bindMusicTabs();renderListenBar();syncMiniBar();syncPlayerPage();
   if(tab==='discover'){loadHotSongs();loadPlaylists()}
-  else if(tab==='recent')renderSongList(lsJson('fam_music_history',[]));
-  else if(tab==='liked')renderSongList(lsJson('fam_music_liked',[]));
-  else{renderSongList(lsJson('fam_music_liked',[]));
+  else if(tab==='search')loadHotSongs();
+  else if(tab==='messages')renderSongList(lsJson('fam_music_liked',[]));
+  else{
+    renderSongList(lsJson('fam_music_liked',[]));
     var rl=document.getElementById('recentList');
-    if(rl){var h=lsJson('fam_music_history',[]);rl.innerHTML=h.length?'':'<div class="empty">還沒有最近播放</div>';
-      if(h.length){var old=document.getElementById('songList');old.id='likedList';rl.id='songList';renderSongList(h);rl.id='recentList';old.id='songList'}}}
+    if(rl){var h=lsJson('fam_music_history',[]);
+      rl.innerHTML=h.length?'':'<div class="empty">還沒有最近播放</div>';
+      if(h.length){var old=document.getElementById('songList');old.id='likedList';rl.id='songList';
+        renderSongList(h);rl.id='recentList';old.id='songList'}}
+    var rk=document.getElementById('rankList');
+    if(rk){if(media.ranking.length){var o2=document.getElementById('songList');o2.id='likedList2';
+      rk.id='songList';renderSongList(media.ranking);rk.id='rankList';o2.id='songList'}
+      else rk.innerHTML='<div class="empty">聽過的歌會在這裡排行</div>'}
+  }
   if(joinId)joinListen(joinId);
   else if(media.listen)startListenPoll();
 }
+function loadLeaderboard(){
+  var title=document.getElementById('songSecTitle');
+  if(title)title.textContent='排行榜 · 熱歌榜';
+  var el=document.getElementById('songList');
+  if(el)el.innerHTML='<div class="empty">載入排行榜…</div>';
+  ncmGet('/playlist/track/all?id=3778678&limit=30').then(function(j){
+    var list=((j.songs)||[]).map(normSong);
+    if(!list.length)throw new Error('empty');
+    renderSongList(list);
+  }).catch(function(){loadHotSongs()});
+}
+function startHeartMode(){
+  media.mode='heart';
+  var liked=lsJson('fam_music_liked',[]);
+  if(liked.length){
+    media.queue=liked.slice();
+    playSong(liked[Math.floor(Math.random()*liked.length)]);
+    var artist=media.song.artist;
+    if(artist)searchSongs(artist.split('/')[0].trim());
+  }else{
+    alert('先按愛心收藏幾首歌，心動模式會用喜歡的歌加相似推薦。先播熱門歌曲。');
+    loadHotSongs();
+    setTimeout(function(){if(media.queue.length)playSong(media.queue[0])},900);
+  }
+}
+function startRoamMode(){
+  media.mode='roam';
+  ncmGet('/top/song?type=0').then(function(j){
+    var list=(j.data||[]).map(normSong).sort(function(){return Math.random()-.5});
+    media.queue=list;
+    if(list.length)playSong(list[0]);
+    renderSongList(list);
+  }).catch(function(){loadHotSongs()});
+}
 function loadPlaylists(){
   ncmGet('/top/playlist?limit=8&order=hot').then(function(j){
-    var list=(j.playlists||[]).map(function(x){return{id:x.id,name:x.name,cover:x.coverImgUrl||'',count:x.trackCount||0}});
+    var list=(j.playlists||[]).map(function(x){return{id:x.id,name:x.name,cover:x.coverImgUrl||'',count:x.trackCount||0,playCount:x.playCount||0,tag:(x.tags&&x.tags[0])||''}});
     media.playlists=list;renderPlaylists(list);
   }).catch(function(){
     var el=document.getElementById('playlistRow');
@@ -2970,8 +3252,11 @@ function renderPlaylists(list){
   var el=document.getElementById('playlistRow');if(!el)return;
   if(!list.length){el.innerHTML='<div class="empty">暫時沒有歌單</div>';return}
   el.innerHTML=list.map(function(x,i){
-    return '<button class="pl-card" data-playlist="'+i+'"><img src="'+esc(x.cover)+'" alt="">'
-      +'<div class="t">'+esc(x.name)+'</div><div class="s" style="font-size:11px;color:#9aa0ad">'+x.count+' 首</div></button>'}).join('');
+    return '<button class="pl-card" data-playlist="'+i+'"><span class="pl-cover"><img src="'+esc(x.cover)+'" alt="">'
+      +(x.playCount?'<span class="pl-play">▶ '+fmtCount(x.playCount)+'</span>':'')
+      +(x.tag?'<span class="pl-tag">'+esc(x.tag)+'</span>':'')+'</span>'
+      +'<div class="t">'+esc(x.name)+'</div><div class="pl-count">'+x.count+' 首'
+      +(x.playCount?' · 播放 '+fmtCount(x.playCount):'')+'</div></button>'}).join('');
   Array.prototype.forEach.call(el.querySelectorAll('[data-playlist]'),function(b){
     b.onclick=function(){openPlaylist(list[Number(b.getAttribute('data-playlist'))])};
   });
@@ -2996,7 +3281,10 @@ function inviteListen(){
   if(!media.song){if(msg)msg.textContent='先選一首歌播放，再邀家人一起聽';return}
   if(msg)msg.textContent='邀請發送中…';
   createSession('listen',roles,media.song,media.song.name).then(function(sess){
-    media.listen=sess;renderListenBar();startListenPoll();
+    media.listen=sess;renderListenBar();startListenPoll();closeInviteSheet();
+    pushHistory('fam_listen_records',{id:sess.id,title:media.song.name,
+      who:'和'+roles.map(function(r){return nameOf(r)}).join('、')+'一起聽'},
+      function(x){return x.id},40);
     pushListenState();
     if(msg)msg.textContent='邀請已發到聊天室，家人點卡片就能加入';
   }).catch(function(){
@@ -3006,6 +3294,8 @@ function inviteListen(){
 function joinListen(id){
   joinSession('listen',id).then(function(sess){
     media.listen=sess;renderListenBar();startListenPoll();
+    pushHistory('fam_listen_records',{id:sess.id,title:sess.title||'一起聽',
+      who:'加入一起聽'},function(x){return x.id},40);
     if(sess.host===state.session.user_id){
       if(sess.payload&&sess.payload.id&&(!media.song||media.song.id!==sess.payload.id))
         applyListenSession(sess,true);
@@ -3081,6 +3371,7 @@ function searchSongs(kw){
 function renderSongList(list){
   var el=document.getElementById('songList');
   if(!el)return;
+  if(list&&list.length)media.queue=list.slice();
   if(!list.length){el.innerHTML='<div class="empty">這裡還沒有歌，聽過或喜歡的會出現在這裡</div>';return}
   el.innerHTML=list.map(function(s,i){
     return '<div class="song-row" data-song-row="'+i+'">'
@@ -3101,8 +3392,13 @@ function renderSongList(list){
 function playSong(song,opts){
   opts=opts||{};
   media.song=song;media.lyrics=[];
+  media.queueIndex=media.queue.findIndex(function(x){return x.id===song.id});
   pushHistory('fam_music_history',song,function(x){return x.id},80);
-  renderPlayerCard();syncMiniBar();
+  var counts=lsJson('fam_music_counts',{});
+  counts[song.id]=counts[song.id]||{song:song,n:0};counts[song.id].n++;counts[song.id].song=song;
+  lsSave('fam_music_counts',counts);
+  renderPlayerCard();syncMiniBar();syncPlayerPage();
+  if(!opts.noOpen)openPlayerPage();
   var a=ensureAudio();
   ncmGet('/song/url/v1?id='+song.id+'&level=standard').then(function(j){
     var d=j.data&&j.data[0];
@@ -3144,32 +3440,113 @@ function renderLyrics(){
     return '<div data-lyric="'+i+'">'+esc(l.text)+'</div>';
   }).join('');
 }
-function renderPlayerCard(){
-  var el=document.getElementById('playerCard');
-  if(!el)return;
-  var s=media.song;
-  if(!s){
-    el.innerHTML='<div class="pt">🎵</div><div class="pa">搜一首歌，或點下面的熱門歌曲播放<br>播了之後可以邀家人一起聽</div>';
-    return;
+function nextSong(auto){
+  if(!media.queue.length)return;
+  var i=media.queueIndex;
+  if(media.shuffle&&media.queue.length>1){
+    do{i=Math.floor(Math.random()*media.queue.length)}while(i===media.queueIndex);
+  }else i=media.queueIndex+1;
+  if(i>=media.queue.length){
+    if(media.mode==='roam'){startRoamMode();return}
+    if(auto&&media.mode!=='heart')return;
+    i=0;
   }
-  el.className='player-card'+(media.playing?' playing':'');
-  el.innerHTML=(s.cover?'<img class="cover" src="'+esc(s.cover)+'" alt="">':'')
-    +'<div class="pt">'+esc(s.name)+'</div><div class="pa">'+esc(s.artist)+'</div>'
+  playSong(media.queue[i],{noOpen:!document.getElementById('playerPage')||!document.getElementById('playerPage').classList.contains('on')});
+}
+function prevSong(){
+  if(!media.queue.length)return;
+  var i=media.queueIndex-1;if(i<0)i=media.queue.length-1;
+  playSong(media.queue[i]);
+}
+function cycleTimer(){
+  var opts=[0,15,30,60];
+  media.timerMin=opts[(opts.indexOf(media.timerMin)+1)%opts.length];
+  if(media.timerId)clearTimeout(media.timerId);
+  if(media.timerMin)media.timerId=setTimeout(function(){
+    if(media.audio)media.audio.pause();media.timerMin=0;syncPlayerPage();
+  },media.timerMin*60000);
+  syncPlayerPage();
+}
+function ensurePlayerPage(){
+  var el=document.getElementById('playerPage');
+  if(!el){el=document.createElement('div');el.id='playerPage';el.className='player-page';
+    document.body.appendChild(el)}
+  return el;
+}
+function openPlayerPage(){if(media.song){ensurePlayerPage().classList.add('on');syncPlayerPage();syncMiniBar()}}
+function closePlayerPage(){var el=document.getElementById('playerPage');
+  if(el)el.classList.remove('on');syncMiniBar()}
+function syncPlayerPage(){
+  var el=document.getElementById('playerPage');
+  if(!el||!el.classList.contains('on'))return;
+  var s=media.song;if(!s){el.classList.remove('on');return}
+  var d=new Date();
+  el.innerHTML='<div class="pp-head"><button class="ncm-icon-btn" id="ppClose">⌄</button>'
+    +'<div><div class="pp-title">Music</div><div class="pp-date">'
+    +d.toLocaleDateString('zh-TW')+' · now playing</div></div>'
+    +'<span style="width:36px"></span></div>'
+    +'<div class="pp-disc'+(media.playing?' playing':'')+'">'
+    +(s.cover?'<img src="'+esc(s.cover)+'" alt="">':'')+'</div>'
+    +'<div class="pp-meta"><div class="mid"><div class="pp-name">'+esc(s.name)+'</div>'
+    +'<div class="pp-artist">'+esc(s.artist)+'</div></div>'
+    +'<button class="pp-like'+(isLikedSong(s)?' on':'')+'" id="ppLike">'+(isLikedSong(s)?'♥':'♡')+'</button></div>'
     +'<div class="seek-row"><span id="curTime">0:00</span>'
     +'<input id="seekBar" type="range" min="0" max="'+(s.duration||0)+'" value="0">'
     +'<span>'+fmtSec(s.duration)+'</span></div>'
-    +'<div class="player-ctl"><button id="btnPlay" class="main">'+(media.playing?'⏸':'▶')+'</button></div>'
     +'<div class="set-note" id="playerMsg"></div>'
-    +'<div class="lyrics" id="lyricsBox"></div>';
-  document.getElementById('btnPlay').onclick=togglePlay;
+    +'<div class="pp-controls"><button id="ppShuffle" class="'+(media.shuffle?'on':'')+'" title="隨機">⇄</button>'
+    +'<button id="ppPrev" title="上一首">⏮</button>'
+    +'<button id="ppPlay" class="pp-play">'+(media.playing?'⏸':'▶')+'</button>'
+    +'<button id="ppNext" title="下一首">⏭</button>'
+    +'<button id="ppList" title="列表">☰</button></div>'
+    +'<div class="pp-bottom">'
+    +'<button id="ppTogether">'+navIcon('people')+'一起聽</button>'
+    +'<button id="ppTimer">'+navIcon('clock')+(media.timerMin?media.timerMin+'分鐘':'定時')+'</button>'
+    +'<button id="ppHeart">'+navIcon('heart')+'心動</button>'
+    +'<button id="ppRoam">'+navIcon('disc')+'漫遊</button></div>'
+    +'<div class="pp-lyrics" id="lyricsBox"></div>';
+  document.getElementById('ppClose').onclick=closePlayerPage;
+  document.getElementById('ppPlay').onclick=togglePlay;
+  document.getElementById('ppPrev').onclick=prevSong;
+  document.getElementById('ppNext').onclick=function(){nextSong(false)};
+  document.getElementById('ppShuffle').onclick=function(){media.shuffle=!media.shuffle;syncPlayerPage()};
+  document.getElementById('ppList').onclick=openQueueSheet;
+  document.getElementById('ppTogether').onclick=function(){
+    if(document.getElementById('inviteSheet'))openInviteSheet();
+    else{closePlayerPage();media.musicTab='discover';showMusic();setTimeout(openInviteSheet,60)}};
+  document.getElementById('ppTimer').onclick=cycleTimer;
+  document.getElementById('ppHeart').onclick=startHeartMode;
+  document.getElementById('ppRoam').onclick=startRoamMode;
+  document.getElementById('ppLike').onclick=function(){
+    toggleLikeSong(s);syncPlayerPage()};
   var seek=document.getElementById('seekBar');
-  seek.onchange=function(){
-    var a=ensureAudio();
-    try{a.currentTime=Number(seek.value)}catch(e){}
-    pushListenState();
-  };
+  seek.onchange=function(){var a=ensureAudio();
+    try{a.currentTime=Number(seek.value)}catch(e){}pushListenState()};
   renderLyrics();
 }
+function openQueueSheet(){
+  var old=document.getElementById('queueSheet');if(old)old.remove();
+  var mask=document.getElementById('queueMask');if(mask)mask.remove();
+  mask=document.createElement('div');mask.id='queueMask';mask.className='sheet-mask on';
+  mask.style.zIndex=135;document.body.appendChild(mask);
+  var el=document.createElement('div');el.id='queueSheet';
+  el.className='bottom-sheet queue-sheet';el.style.zIndex=140;
+  el.innerHTML='<div class="sheet-grip"></div><div class="sheet-title">播放列表</div>'
+    +(media.queue.length?media.queue.map(function(x,i){
+      return '<div class="song-row" data-queue="'+i+'">'
+        +(x.cover?'<img src="'+esc(x.cover)+'" alt="">':'<img alt="">')
+        +'<span class="mid"><span class="t">'+esc(x.name)+'</span>'
+        +'<span class="s" style="display:block">'+esc(x.artist)+'</span></span>'
+        +(i===media.queueIndex?'<span style="color:#ec4141">♪</span>':'')+'</div>'}).join('')
+      :'<div class="empty">列表是空的</div>');
+  document.body.appendChild(el);
+  function close(){el.remove();mask.remove()}
+  mask.onclick=close;
+  Array.prototype.forEach.call(el.querySelectorAll('[data-queue]'),function(row){
+    row.onclick=function(){close();playSong(media.queue[Number(row.getAttribute('data-queue'))])};
+  });
+}
+function renderPlayerCard(){syncPlayerPage()}
 function togglePlay(){
   var a=ensureAudio();
   if(!media.song)return;
@@ -3179,6 +3556,10 @@ function togglePlay(){
 function syncPlayerUI(){
   var btn=document.getElementById('btnPlay');
   if(btn)btn.textContent=media.playing?'⏸':'▶';
+  var pp=document.getElementById('ppPlay');
+  if(pp)pp.textContent=media.playing?'⏸':'▶';
+  var disc=document.querySelector('.pp-disc');
+  if(disc)disc.classList.toggle('playing',!!media.playing);
 }
 function onAudioTick(){
   var a=media.audio;if(!a)return;
@@ -3201,18 +3582,28 @@ function ensureMiniBar(){
   var bar=document.getElementById('miniBar');
   if(!bar){
     bar=document.createElement('div');bar.id='miniBar';bar.className='mini-bar';
-    bar.innerHTML='<img alt=""><div class="mid"><div class="t"></div><div class="s"></div></div><button id="miniPlay">▶</button>';
+    bar.innerHTML='<img alt=""><div class="mid"><div class="t"></div><div class="s"></div></div>'
+      +'<button id="miniTogether" class="mini-together">一起聽</button>'
+      +'<button id="miniPlay">▶</button><button id="miniList" class="mini-list">☰</button>';
     document.body.appendChild(bar);
-    bar.querySelector('.mid').onclick=function(){showMusic()};
-    bar.querySelector('img').onclick=function(){showMusic()};
+    bar.querySelector('.mid').onclick=function(){openPlayerPage()};
+    bar.querySelector('img').onclick=function(){openPlayerPage()};
+    document.getElementById('miniList').onclick=function(e){e.stopPropagation();openQueueSheet()};
     document.getElementById('miniPlay').onclick=function(e){e.stopPropagation();togglePlay()};
+    document.getElementById('miniTogether').onclick=function(e){e.stopPropagation();
+      if(state.view==='music'&&document.getElementById('inviteSheet'))openInviteSheet();
+      else{media.musicTab='discover';showMusic();setTimeout(openInviteSheet,60)}};
   }
   return bar;
 }
 function syncMiniBar(){
   var bar=ensureMiniBar();
-  var show=!!media.song&&state.view!=='music';
+  var pp=document.getElementById('playerPage');
+  var show=!!media.song&&!(pp&&pp.classList.contains('on'));
   bar.classList.toggle('on',show);
+  document.body.classList.toggle('has-mini',show);
+  document.body.classList.toggle('mini-above-nav',
+    show&&(state.view==='music'||state.view==='cinema'));
   if(media.song){
     bar.querySelector('img').src=media.song.cover||'';
     bar.querySelector('.t').textContent=media.song.name;
@@ -3272,8 +3663,8 @@ function normVideo(v){
   };
 }
 function cineBottomHtml(){
-  return '<div class="bili-bottom">'+[['home','⌂','首頁'],['history','◷','歷史'],['fav','☆','收藏'],['me','♟','我的']].map(function(t){
-    return '<button data-cine-tab="'+t[0]+'" class="'+(media.cineTab===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('')+'</div>';
+  return '<div class="bili-bottom">'+[['home','home','首頁'],['history','clock','歷史'],['fav','star','收藏'],['me','person','我的']].map(function(t){
+    return '<button data-cine-tab="'+t[0]+'" class="'+(media.cineTab===t[0]?'on':'')+'">'+navIcon(t[1])+t[2]+'</button>'}).join('')+'</div>';
 }
 function bindCineTabs(){
   Array.prototype.forEach.call(document.querySelectorAll('[data-cine-tab]'),function(b){
@@ -3322,8 +3713,8 @@ function showCinema(joinId){
       Array.prototype.forEach.call(document.querySelectorAll('[data-cine-cat]'),function(x){x.classList.toggle('on',x===b)});
       loadRecommendVideos()};
   });
-  var inv=document.getElementById('btnInvite');if(inv)inv.onclick=inviteWatch;
-  bindCineTabs();renderWatchBar();renderContinue();
+  var inv=document.getElementById('btnInvite');if(inv)inv.onclick=inviteWatch;bindInviteSheet('watch');
+  bindCineTabs();renderWatchBar();renderContinue();syncMiniBar();
   if(media.video)renderCinePlayer();
   if(tab==='home')loadRecommendVideos();
   else if(tab==='history'){renderHistoryList();
@@ -3368,7 +3759,7 @@ function inviteWatch(){
   if(!media.video){if(msg)msg.textContent='先選一部影片播放，再邀家人一起看';return}
   if(msg)msg.textContent='邀請發送中…';
   createSession('watch',roles,media.video,media.video.title).then(function(sess){
-    media.watch=sess;renderWatchBar();renderCinePlayer();startWatchPoll();
+    media.watch=sess;renderWatchBar();renderCinePlayer();startWatchPoll();closeInviteSheet();
     if(msg)msg.textContent='邀請已發到聊天室，家人點卡片就能加入';
   }).catch(function(){
     if(msg)msg.innerHTML=mediaNoticeHtml('一起看');
@@ -3503,7 +3894,8 @@ function renderCinePlayer(){
     +'<div class="sec-title" style="margin-top:10px">'+esc(v.title||'一起看')+'</div>'
     +(v.author?'<div class="set-note" style="margin-top:-6px">UP主：'+esc(v.author)+'</div>':'')
     +'<div class="bili-actions"><button id="btnFavVideo" class="'+(isFavVideo(v)?'on':'')+'">'+(isFavVideo(v)?'★ 已收藏':'☆ 收藏')+'</button>'
-    +'<button id="btnOpenBili">在 B 站打開</button><button id="btnShareVideo">分享到家族群</button></div>'
+    +'<button id="btnOpenBili">在 B 站打開</button><button id="btnShareVideo">分享到家族群</button>'
+    +'<button id="btnTogetherWatch">一起看 · 邀家人</button></div>'
     +(media.watch&&isHost
       ?'<div class="watch-ctl"><button id="btnWatchPlay" class="main">▶ 同步播放</button>'
        +'<button id="btnWatchPause">⏸ 同步暫停</button></div>'
@@ -3523,6 +3915,11 @@ function renderCinePlayer(){
       body:'🎬 分享影片：'+(v.title||'')+' https://www.bilibili.com/video/'+(v.bvid||('av'+v.aid))};
     if(state.channelReady)payload.channel='wechat';
     api('/rest/v1/fam_messages',{method:'POST',body:payload}).then(function(){sv.textContent='已分享到家族群'});
+  };
+  var tw=document.getElementById('btnTogetherWatch');
+  if(tw)tw.onclick=function(){
+    if(document.getElementById('inviteSheet'))openInviteSheet();
+    else{media.cineTab='home';showCinema();setTimeout(openInviteSheet,60)}
   };
   var bp=document.getElementById('btnWatchPlay'),bq=document.getElementById('btnWatchPause');
   if(bp)bp.onclick=function(){pushWatchState(true,0)};
