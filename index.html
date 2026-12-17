@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-17">
-<!-- FAM_VERSION:20261217-17 -->
+<meta name="fam-version" content="20261217-18">
+<!-- FAM_VERSION:20261217-18 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -579,6 +579,74 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 .liked-cover{width:52px;height:52px;border-radius:11px;background:linear-gradient(135deg,#ff7a7a,#ec4141);color:#fff;display:grid;place-items:center;font-size:24px;flex:none}
 .heart-mode-btn{border:0;background:#fff0f0;color:#ec4141;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;flex:none}
 .queue-sheet .song-row{padding:8px 2px}
+
+/* player page reference -18: white ring disc, tap for lyrics, SVG controls */
+.player-page{background:linear-gradient(180deg,#f8f8f9,#f0f0f2);padding:calc(10px + env(safe-area-inset-top)) 24px calc(16px + env(safe-area-inset-bottom))}
+.pp-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:start}
+.pp-close{border:0;background:none;color:#555;width:44px;height:44px;display:grid;place-items:center}
+.pp-close svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pp-clock{border:0;background:#ececef;color:#444;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;justify-self:end}
+.pp-clock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pp-title{text-align:center;font-size:31px;color:#2b2b30;line-height:1.15}
+.pp-date{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:7px;font-size:12.5px;letter-spacing:.14em;color:#8b8b93}
+.pp-date:before,.pp-date:after{content:'';height:1px;width:44px;background:#d8d8de}
+.pp-sub{text-align:center;margin-top:9px;font-size:12.5px;letter-spacing:.16em;color:#6d6d75}
+.pp-sub svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-1px}
+.pp-stage{width:min(76vw,332px);aspect-ratio:1;margin:32px auto 28px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pp-disc{width:100%;height:100%;margin:0;background:radial-gradient(circle at 50% 40%,#ffffff 0 56%,#f5f5f7 70%,#e8e9ec 100%);box-shadow:0 26px 54px rgba(30,30,40,.18),inset 0 0 0 1px #ffffff,inset 0 -20px 36px rgba(180,183,192,.45),inset 0 16px 30px #ffffff}
+.pp-disc img{width:67%;height:67%;box-shadow:0 8px 24px rgba(30,30,40,.18)}
+.pp-lyrics-view{display:none;position:relative;width:100%;height:100%;overflow-y:auto;text-align:center;padding:44% 8px;box-sizing:border-box;scrollbar-width:none}
+.pp-lyrics-view::-webkit-scrollbar{display:none}
+.pp-stage.lyrics .pp-disc{display:none}
+.pp-stage.lyrics .pp-lyrics-view{display:block}
+.pp-lyrics-view div{font-size:15px;line-height:2.15;color:#a3a3ab;transition:color .2s,font-size .2s}
+.pp-lyrics-view div.on{color:#26262c;font-weight:700;font-size:17px}
+.pp-lyrics-view .pp-lyric-empty{color:#a3a3ab}
+.pp-meta{align-items:center}
+.pp-name{font-size:20px;color:#26262c}
+.pp-artist{color:#8b8b93}
+.pp-like{width:44px;height:44px;display:grid;place-items:center;color:#9a9aa2}
+.pp-like svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pp-like.on{color:#ec4141}.pp-like.on svg{fill:#ec4141;stroke:#ec4141}
+.seek-row{gap:10px;margin-top:14px;color:#8b8b93}
+.seek-row input[type=range]{-webkit-appearance:none;appearance:none;height:3px;border-radius:99px;background:#dcdce1;outline:none}
+.seek-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#34373d;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25);cursor:pointer}
+.seek-row input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#34373d;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.25);cursor:pointer}
+.seek-row input[type=range]::-moz-range-track{height:3px;border-radius:99px;background:#dcdce1}
+.pp-controls{margin-top:20px;padding:0 2px}
+.pp-controls button{display:grid;place-items:center;color:#34373d;width:48px;height:48px}
+.pp-controls button svg{width:27px;height:27px}
+.pp-controls button.on{color:#ec4141}
+.pp-controls .pp-play{background:#34373d;color:#fff;width:68px;height:68px;box-shadow:0 14px 30px rgba(30,30,40,.28)}
+.pp-controls .pp-play svg{width:30px;height:30px}
+.pp-bottom{margin-top:22px;align-items:start}
+.pp-bottom button{width:52px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#5a5a62;font-size:10.5px}
+.pp-bottom svg{width:24px;height:24px}
+.ctl-svg{fill:currentColor}
+.ctl-svg-stroke{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.song-row .like{display:grid;place-items:center}
+.song-row .like svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.song-row .like.on svg{fill:#ec4141;stroke:#ec4141}
+.liked-cover svg{width:26px;height:26px;fill:#fff}
+.invite-entry-btn .dot svg{width:14px;height:14px;fill:#fff}
+.pl-play{display:inline-flex;align-items:center;gap:3px}
+.pl-play svg{width:10px;height:10px;fill:#fff}
+.bili-stats{display:inline-flex;align-items:center;gap:4px}
+.bili-stats svg{width:11px;height:11px;fill:#fff}
+.bili-stats svg.st{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.bili-actions button{display:inline-flex;align-items:center;gap:5px}
+.bili-actions button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.bili-actions button.on svg{fill:currentColor}
+.watch-ctl button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.watch-ctl button svg{width:15px;height:15px;fill:currentColor}
+.mini-bar #miniPlay{background:none;color:#26262c;width:42px;height:42px;display:grid;place-items:center}
+.mini-bar #miniPlay svg{width:25px;height:25px;fill:currentColor}
+.mini-bar .mini-list{display:grid;place-items:center;color:#555}
+.mini-bar .mini-list svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.queue-now{display:inline-grid;place-items:center;color:#ec4141}
+.queue-now svg{width:16px;height:16px;fill:currentColor}
+.rec-note{display:inline-grid;place-items:center;color:#ec4141;vertical-align:-3px;margin-right:5px}
+.rec-note svg{width:14px;height:14px;fill:currentColor}
 </style>
 </head>
 <body>
@@ -586,7 +654,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-17';
+const FAM_VERSION='20261217-18';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -2879,7 +2947,7 @@ var media={
   audio:null,song:null,lyrics:[],playing:false,
   listen:null,watch:null,sessionTimer:null,hostBeat:0,
   video:null,danmakuLast:0,ready:null,
-  musicTab:'discover',cineTab:'home',cineCat:'rec',playlists:[],queue:[],queueIndex:-1,shuffle:false,mode:'',timerMin:0,timerId:null,discoverTab:'rec'
+  musicTab:'discover',showLyrics:false,cineTab:'home',cineCat:'rec',playlists:[],queue:[],queueIndex:-1,shuffle:false,mode:'',timerMin:0,timerId:null,discoverTab:'rec'
 };
 function lsJson(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
 function lsSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -2944,7 +3012,7 @@ function invitePickerHtml(kind){
       +'<button class="partner-btn" data-invite-one="'+r+'">'+label+'</button></div>';
   }).join(''):'<div class="set-note">家人還沒加入小屋，加入後就能邀他們了。</div>';
   return '<div class="invite-entry"><button class="invite-entry-btn" id="btnInviteOpen" aria-expanded="false">'
-    +'<span class="dot">'+(kind==='listen'?'♪':'▶')+'</span>'+label
+    +'<span class="dot">'+ctlIcon(kind==='listen'?'note':'play')+'</span>'+label
     +'<span class="sub">邀家人一起'+(kind==='listen'?'聽這首歌':'看這部影片')+'</span>'
     +'<span class="chev">›</span></button></div>'
     +'<div class="sheet-mask" id="inviteMask"></div>'
@@ -3074,6 +3142,25 @@ function navIcon(name){
   };
   return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||paths.home)+'</svg>';
 }
+function ctlIcon(name){
+  var filled={
+    play:'<path d="M8 5.2v13.6L19 12z"/>',
+    pause:'<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>',
+    prev:'<path d="M6 6h2.2v12H6zM19.5 6.2v11.6L9.8 12z"/>',
+    next:'<path d="M15.8 6H18v12h-2.2zM4.5 6.2v11.6L14.2 12z"/>',
+    note:'<path d="M9 18.2V6l10-2v11.4"/><circle cx="6.6" cy="18.2" r="2.6"/><circle cx="16.6" cy="15.4" r="2.6"/>',
+    dots:'<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>'
+  };
+  var stroke={
+    shuffle:'<path d="M4 6.5h3.6L17 17.5h3"/><path d="M17.5 14.8 20.2 17.5l-2.7 2.7"/><path d="M4 17.5h3.6l2.7-3.1"/><path d="M13.9 9.6 17 6.5h3"/><path d="M17.5 3.8 20.2 6.5l-2.7 2.7"/>',
+    phone:'<rect x="7" y="3" width="10" height="18" rx="2.4"/><path d="M11 17.8h2"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    chevDown:'<path d="M5.5 9.5 12 16l6.5-6.5"/>'
+  };
+  if(filled[name])return '<svg class="ctl-svg" viewBox="0 0 24 24" aria-hidden="true">'+filled[name]+'</svg>';
+  if(stroke[name])return '<svg class="ctl-svg-stroke" viewBox="0 0 24 24" aria-hidden="true">'+stroke[name]+'</svg>';
+  return navIcon(name);
+}
 function musicBottomHtml(){
   return '<div class="ncm-bottom">'+[['discover','disc','發現'],['search','search','搜索'],['messages','bubble','消息'],['mine','dot','我的']].map(function(t){
     return '<button data-music-tab="'+t[0]+'" class="'+(media.musicTab===t[0]?'on':'')+'">'+navIcon(t[1])+t[2]+'</button>'}).join('')+'</div>';
@@ -3116,7 +3203,7 @@ function showMusic(joinId){
     body='<div id="listenBar"></div>'+invitePickerHtml('listen')
       +'<div class="msg-card"><div class="ncm-sec" style="margin:0 0 6px">一起聽記錄</div>'
       +(recs.length?recs.slice(0,8).map(function(r){
-          return '<div class="partner-row"><span class="pn" style="font-size:14px">♪ '+esc(r.title||'一起聽')
+          return '<div class="partner-row"><span class="pn" style="font-size:14px"><span class="rec-note">'+ctlIcon('note')+'</span>'+esc(r.title||'一起聽')
             +'<br><span style="font-size:12px;color:#9aa0ad;font-weight:400">'+esc(r.who||'')
             +(r.ts?' · '+new Date(r.ts).toLocaleDateString('zh-TW'):'')+'</span></span></div>'}).join('')
         :'<div class="set-note">還沒有一起聽記錄，邀家人聽一首就會出現在這裡。</div>')
@@ -3140,7 +3227,7 @@ function showMusic(joinId){
       +'<button data-mine-card="coin"><b>—</b>雲貝</button></div>'
       +'<div id="listenBar" style="margin-top:12px"></div>'+invitePickerHtml('listen')
       +'<div class="mine-sheet"><div class="mine-tabs"><span class="on">音樂</span><span>播客</span><span>動態</span></div>'
-      +'<div class="liked-row"><span class="liked-cover">♥</span>'
+      +'<div class="liked-row"><span class="liked-cover">'+navIcon('heart')+'</span>'
       +'<span style="flex:1"><b>我喜歡的音樂</b><br><span style="font-size:12px;color:#9aa0ad">'+liked.length+' 首</span></span>'
       +'<button class="heart-mode-btn" id="btnHeartMode2">心動模式</button></div>'
       +'<div id="songList"></div>'
@@ -3253,7 +3340,7 @@ function renderPlaylists(list){
   if(!list.length){el.innerHTML='<div class="empty">暫時沒有歌單</div>';return}
   el.innerHTML=list.map(function(x,i){
     return '<button class="pl-card" data-playlist="'+i+'"><span class="pl-cover"><img src="'+esc(x.cover)+'" alt="">'
-      +(x.playCount?'<span class="pl-play">▶ '+fmtCount(x.playCount)+'</span>':'')
+      +(x.playCount?'<span class="pl-play">'+ctlIcon('play')+fmtCount(x.playCount)+'</span>':'')
       +(x.tag?'<span class="pl-tag">'+esc(x.tag)+'</span>':'')+'</span>'
       +'<div class="t">'+esc(x.name)+'</div><div class="pl-count">'+x.count+' 首'
       +(x.playCount?' · 播放 '+fmtCount(x.playCount):'')+'</div></button>'}).join('');
@@ -3379,14 +3466,14 @@ function renderSongList(list){
       +'<span class="mid"><span class="t">'+esc(s.name)+'</span>'
       +'<span class="s" style="display:block">'+esc(s.artist)+'</span></span>'
       +'<span style="color:#9aa0ad;font-size:12px">'+fmtSec(s.duration)+'</span>'
-      +'<button class="like'+(isLikedSong(s)?' on':'')+'" data-like="'+i+'" title="喜歡">'+(isLikedSong(s)?'♥':'♡')+'</button></div>';
+      +'<button class="like'+(isLikedSong(s)?' on':'')+'" data-like="'+i+'" title="喜歡" aria-label="喜歡">'+navIcon('heart')+'</button></div>';
   }).join('');
   Array.prototype.forEach.call(el.querySelectorAll('[data-song-row]'),function(row){
     row.onclick=function(){playSong(list[Number(row.getAttribute('data-song-row'))])};
   });
   Array.prototype.forEach.call(el.querySelectorAll('[data-like]'),function(btn){
     btn.onclick=function(e){e.stopPropagation();var song=list[Number(btn.getAttribute('data-like'))];
-      var on=toggleLikeSong(song);btn.textContent=on?'♥':'♡';btn.classList.toggle('on',on)};
+      var on=toggleLikeSong(song);btn.classList.toggle('on',on)};
   });
 }
 function playSong(song,opts){
@@ -3436,9 +3523,9 @@ function loadLyrics(id){
 function renderLyrics(){
   var el=document.getElementById('lyricsBox');
   if(!el)return;
-  el.innerHTML=media.lyrics.map(function(l,i){
+  el.innerHTML=media.lyrics.length?media.lyrics.map(function(l,i){
     return '<div data-lyric="'+i+'">'+esc(l.text)+'</div>';
-  }).join('');
+  }).join(''):'<div class="pp-lyric-empty">暫無歌詞</div>';
 }
 function nextSong(auto){
   if(!media.queue.length)return;
@@ -3481,31 +3568,41 @@ function syncPlayerPage(){
   if(!el||!el.classList.contains('on'))return;
   var s=media.song;if(!s){el.classList.remove('on');return}
   var d=new Date();
-  el.innerHTML='<div class="pp-head"><button class="ncm-icon-btn" id="ppClose">⌄</button>'
-    +'<div><div class="pp-title">Music</div><div class="pp-date">'
-    +d.toLocaleDateString('zh-TW')+' · now playing</div></div>'
-    +'<span style="width:36px"></span></div>'
+  var dateStr=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
+  el.innerHTML='<div class="pp-head"><button class="pp-close" id="ppClose" title="收起" aria-label="收起">'+ctlIcon('chevDown')+'</button>'
+    +'<div><div class="pp-title">Music</div><div class="pp-date">'+dateStr+'</div>'
+    +'<div class="pp-sub">'+navIcon('heart')+' now playing · just for me '+navIcon('heart')+'</div></div>'
+    +'<button class="pp-clock" id="ppClock" title="最近播放" aria-label="最近播放">'+navIcon('clock')+'</button></div>'
+    +'<div class="pp-stage'+(media.showLyrics?' lyrics':'')+'" id="ppStage" title="點一下切換歌詞">'
     +'<div class="pp-disc'+(media.playing?' playing':'')+'">'
     +(s.cover?'<img src="'+esc(s.cover)+'" alt="">':'')+'</div>'
+    +'<div class="pp-lyrics-view" id="lyricsBox"></div></div>'
     +'<div class="pp-meta"><div class="mid"><div class="pp-name">'+esc(s.name)+'</div>'
     +'<div class="pp-artist">'+esc(s.artist)+'</div></div>'
-    +'<button class="pp-like'+(isLikedSong(s)?' on':'')+'" id="ppLike">'+(isLikedSong(s)?'♥':'♡')+'</button></div>'
+    +'<button class="pp-like'+(isLikedSong(s)?' on':'')+'" id="ppLike" title="喜歡" aria-label="喜歡">'+navIcon('heart')+'</button></div>'
     +'<div class="seek-row"><span id="curTime">0:00</span>'
     +'<input id="seekBar" type="range" min="0" max="'+(s.duration||0)+'" value="0">'
     +'<span>'+fmtSec(s.duration)+'</span></div>'
     +'<div class="set-note" id="playerMsg"></div>'
-    +'<div class="pp-controls"><button id="ppShuffle" class="'+(media.shuffle?'on':'')+'" title="隨機">⇄</button>'
-    +'<button id="ppPrev" title="上一首">⏮</button>'
-    +'<button id="ppPlay" class="pp-play">'+(media.playing?'⏸':'▶')+'</button>'
-    +'<button id="ppNext" title="下一首">⏭</button>'
-    +'<button id="ppList" title="列表">☰</button></div>'
+    +'<div class="pp-controls"><button id="ppShuffle" class="'+(media.shuffle?'on':'')+'" title="隨機" aria-label="隨機">'+ctlIcon('shuffle')+'</button>'
+    +'<button id="ppPrev" title="上一首" aria-label="上一首">'+ctlIcon('prev')+'</button>'
+    +'<button id="ppPlay" class="pp-play" title="播放／暫停" aria-label="播放／暫停">'+ctlIcon(media.playing?'pause':'play')+'</button>'
+    +'<button id="ppNext" title="下一首" aria-label="下一首">'+ctlIcon('next')+'</button>'
+    +'<button id="ppList" title="列表" aria-label="列表">'+navIcon('list')+'</button></div>'
     +'<div class="pp-bottom">'
-    +'<button id="ppTogether">'+navIcon('people')+'一起聽</button>'
-    +'<button id="ppTimer">'+navIcon('clock')+(media.timerMin?media.timerMin+'分鐘':'定時')+'</button>'
-    +'<button id="ppHeart">'+navIcon('heart')+'心動</button>'
-    +'<button id="ppRoam">'+navIcon('disc')+'漫遊</button></div>'
-    +'<div class="pp-lyrics" id="lyricsBox"></div>';
+    +'<button id="ppPhone" title="收起回列表" aria-label="收起回列表">'+ctlIcon('phone')+'</button>'
+    +'<button id="ppTogether" title="一起聽" aria-label="一起聽">'+navIcon('people')+'</button>'
+    +'<button id="ppAdd" title="加入喜歡" aria-label="加入喜歡">'+ctlIcon('plus')+'</button>'
+    +'<button id="ppTimer" title="定時關閉" aria-label="定時關閉">'+navIcon('clock')+(media.timerMin?'<span>'+media.timerMin+'分鐘</span>':'')+'</button>'
+    +'<button id="ppMore" title="心動／漫遊" aria-label="心動／漫遊">'+ctlIcon('dots')+'</button></div>';
   document.getElementById('ppClose').onclick=closePlayerPage;
+  document.getElementById('ppPhone').onclick=closePlayerPage;
+  document.getElementById('ppClock').onclick=function(){
+    closePlayerPage();media.musicTab='mine';showMusic()};
+  document.getElementById('ppStage').onclick=function(){
+    media.showLyrics=!media.showLyrics;
+    this.classList.toggle('lyrics',media.showLyrics);
+    if(media.showLyrics){renderLyrics();onAudioTick()}};
   document.getElementById('ppPlay').onclick=togglePlay;
   document.getElementById('ppPrev').onclick=prevSong;
   document.getElementById('ppNext').onclick=function(){nextSong(false)};
@@ -3515,14 +3612,31 @@ function syncPlayerPage(){
     if(document.getElementById('inviteSheet'))openInviteSheet();
     else{closePlayerPage();media.musicTab='discover';showMusic();setTimeout(openInviteSheet,60)}};
   document.getElementById('ppTimer').onclick=cycleTimer;
-  document.getElementById('ppHeart').onclick=startHeartMode;
-  document.getElementById('ppRoam').onclick=startRoamMode;
+  document.getElementById('ppAdd').onclick=function(){
+    toggleLikeSong(s);syncPlayerPage()};
+  document.getElementById('ppMore').onclick=openPlayerMoreSheet;
   document.getElementById('ppLike').onclick=function(){
     toggleLikeSong(s);syncPlayerPage()};
   var seek=document.getElementById('seekBar');
   seek.onchange=function(){var a=ensureAudio();
     try{a.currentTime=Number(seek.value)}catch(e){}pushListenState()};
   renderLyrics();
+}
+function openPlayerMoreSheet(){
+  var old=document.getElementById('ppMoreSheet');if(old)old.remove();
+  var mask=document.getElementById('ppMoreMask');if(mask)mask.remove();
+  mask=document.createElement('div');mask.id='ppMoreMask';mask.className='sheet-mask on';
+  mask.style.zIndex=135;document.body.appendChild(mask);
+  var el=document.createElement('div');el.id='ppMoreSheet';
+  el.className='bottom-sheet';el.style.zIndex=140;
+  el.innerHTML='<div class="sheet-grip"></div><div class="sheet-title">播放模式</div>'
+    +'<div class="mode-row"><button class="mode-card heart" id="ppHeartMode"><b>心動模式</b><span>喜歡的歌 + 相似推薦</span></button>'
+    +'<button class="mode-card roam" id="ppRoamMode"><b>漫遊模式</b><span>無限推薦一直聽</span></button></div>';
+  document.body.appendChild(el);
+  function close(){el.remove();mask.remove()}
+  mask.onclick=close;
+  document.getElementById('ppHeartMode').onclick=function(){close();startHeartMode()};
+  document.getElementById('ppRoamMode').onclick=function(){close();startRoamMode()};
 }
 function openQueueSheet(){
   var old=document.getElementById('queueSheet');if(old)old.remove();
@@ -3537,7 +3651,7 @@ function openQueueSheet(){
         +(x.cover?'<img src="'+esc(x.cover)+'" alt="">':'<img alt="">')
         +'<span class="mid"><span class="t">'+esc(x.name)+'</span>'
         +'<span class="s" style="display:block">'+esc(x.artist)+'</span></span>'
-        +(i===media.queueIndex?'<span style="color:#ec4141">♪</span>':'')+'</div>'}).join('')
+        +(i===media.queueIndex?'<span class="queue-now">'+ctlIcon('note')+'</span>':'')+'</div>'}).join('')
       :'<div class="empty">列表是空的</div>');
   document.body.appendChild(el);
   function close(){el.remove();mask.remove()}
@@ -3554,10 +3668,8 @@ function togglePlay(){
   setTimeout(pushListenState,300);
 }
 function syncPlayerUI(){
-  var btn=document.getElementById('btnPlay');
-  if(btn)btn.textContent=media.playing?'⏸':'▶';
   var pp=document.getElementById('ppPlay');
-  if(pp)pp.textContent=media.playing?'⏸':'▶';
+  if(pp)pp.innerHTML=ctlIcon(media.playing?'pause':'play');
   var disc=document.querySelector('.pp-disc');
   if(disc)disc.classList.toggle('playing',!!media.playing);
 }
@@ -3574,8 +3686,8 @@ function onAudioTick(){
     Array.prototype.forEach.call(box.children,function(el,i){
       el.className=(i===idx?'on':'');
     });
-    if(idx>=0&&box.children[idx])
-      box.scrollTop=box.children[idx].offsetTop-box.clientHeight/2;
+    if(idx>=0&&box.children[idx]&&media.showLyrics)
+      box.scrollTop=box.children[idx].offsetTop-box.clientHeight/2+box.children[idx].offsetHeight/2;
   }
 }
 function ensureMiniBar(){
@@ -3584,7 +3696,7 @@ function ensureMiniBar(){
     bar=document.createElement('div');bar.id='miniBar';bar.className='mini-bar';
     bar.innerHTML='<img alt=""><div class="mid"><div class="t"></div><div class="s"></div></div>'
       +'<button id="miniTogether" class="mini-together">一起聽</button>'
-      +'<button id="miniPlay">▶</button><button id="miniList" class="mini-list">☰</button>';
+      +'<button id="miniPlay" title="播放／暫停" aria-label="播放／暫停">'+ctlIcon('play')+'</button><button id="miniList" class="mini-list" title="列表" aria-label="列表">'+navIcon('list')+'</button>';
     document.body.appendChild(bar);
     bar.querySelector('.mid').onclick=function(){openPlayerPage()};
     bar.querySelector('img').onclick=function(){openPlayerPage()};
@@ -3608,7 +3720,7 @@ function syncMiniBar(){
     bar.querySelector('img').src=media.song.cover||'';
     bar.querySelector('.t').textContent=media.song.name;
     bar.querySelector('.s').textContent=media.song.artist;
-    document.getElementById('miniPlay').textContent=media.playing?'⏸':'▶';
+    document.getElementById('miniPlay').innerHTML=ctlIcon(media.playing?'pause':'play');
   }
 }
 
@@ -3845,7 +3957,7 @@ function renderVideoList(list){
   el.innerHTML=list.map(function(v,i){
     return '<button class="bili-card" data-vid="'+i+'"><span class="bili-cover" style="display:block">'
       +(v.cover?'<img src="'+esc(v.cover)+'" alt="" referrerpolicy="no-referrer">':'')
-      +'<span class="bili-stats">▶ '+fmtCount(v.view)+'&nbsp;&nbsp;💬 '+fmtCount(v.danmaku)+'</span>'
+      +'<span class="bili-stats">'+ctlIcon('play')+fmtCount(v.view)+'&nbsp;&nbsp;<svg class="st" viewBox="0 0 24 24" aria-hidden="true">'+'<path d="M4 5.5h16v10H9l-5 4z"/></svg>'+fmtCount(v.danmaku)+'</span>'
       +(v.duration?'<span class="bili-dur">'+esc(fmtDurText(v.duration))+'</span>':'')
       +'</span><span class="bili-ctitle">'+esc(v.title)+'</span>'
       +'<span class="bili-cmeta"><span>UP '+esc(v.author||'未知')+'</span><span>⋯</span></span></button>';
@@ -3893,12 +4005,12 @@ function renderCinePlayer(){
     +' scrolling="no" frameborder="no"></iframe>'
     +'<div class="sec-title" style="margin-top:10px">'+esc(v.title||'一起看')+'</div>'
     +(v.author?'<div class="set-note" style="margin-top:-6px">UP主：'+esc(v.author)+'</div>':'')
-    +'<div class="bili-actions"><button id="btnFavVideo" class="'+(isFavVideo(v)?'on':'')+'">'+(isFavVideo(v)?'★ 已收藏':'☆ 收藏')+'</button>'
+    +'<div class="bili-actions"><button id="btnFavVideo" class="'+(isFavVideo(v)?'on':'')+'">'+navIcon('star')+(isFavVideo(v)?'已收藏':'收藏')+'</button>'
     +'<button id="btnOpenBili">在 B 站打開</button><button id="btnShareVideo">分享到家族群</button>'
     +'<button id="btnTogetherWatch">一起看 · 邀家人</button></div>'
     +(media.watch&&isHost
-      ?'<div class="watch-ctl"><button id="btnWatchPlay" class="main">▶ 同步播放</button>'
-       +'<button id="btnWatchPause">⏸ 同步暫停</button></div>'
+      ?'<div class="watch-ctl"><button id="btnWatchPlay" class="main">'+ctlIcon('play')+'同步播放</button>'
+       +'<button id="btnWatchPause">'+ctlIcon('pause')+'同步暫停</button></div>'
        +'<div class="set-note">主持人按同步播放／暫停，家人那邊會跟著；影片本身的進度以播放器為準。</div>'
       :media.watch
       ?'<div class="set-note">跟著主持人同步中，播放器裡按播放就可以一起看。</div>':'')
@@ -3906,7 +4018,7 @@ function renderCinePlayer(){
     +'<div class="danmaku-list" id="danmakuList"></div>'
     +'<div class="media-search" style="margin:8px 0 0"><input id="danmakuInput" type="text" placeholder="說一句話"><button id="btnDanmaku">送出</button></div></div>';
   var fv=document.getElementById('btnFavVideo');
-  if(fv)fv.onclick=function(){var on=toggleFavVideo(v);fv.textContent=on?'★ 已收藏':'☆ 收藏';fv.classList.toggle('on',on)};
+  if(fv)fv.onclick=function(){var on=toggleFavVideo(v);fv.innerHTML=navIcon('star')+(on?'已收藏':'收藏');fv.classList.toggle('on',on)};
   var ob=document.getElementById('btnOpenBili');
   if(ob)ob.onclick=function(){window.open('https://www.bilibili.com/video/'+(v.bvid||('av'+v.aid)),'_blank')};
   var sv=document.getElementById('btnShareVideo');
