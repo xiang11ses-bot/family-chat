@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>葙葙小屋 · 家人聊天</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#faf6f1;--card:#fff;--ink:#3d3330;--muted:#9a8b84;--accent:#c98a6b;--accent2:#a8b89a;--line:#f0e6dd;--bubble-me:#f3ddcb;--bubble-them:#fff}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+#app{max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+/* 登入 */
+.auth-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 24px;width:100%;box-shadow:0 12px 36px rgba(160,120,90,.12)}
+.auth-moon{text-align:center;font-size:30px;color:var(--accent)}
+.auth-title{text-align:center;font-size:30px;font-weight:700;letter-spacing:.12em;margin:6px 0 2px}
+.auth-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:22px}
+.tabs{display:flex;background:#f5ece3;border-radius:14px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;padding:12px;font-size:16px;border-radius:11px;color:var(--muted)}
+.tabs button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.field label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
+.field input{width:100%;padding:15px;font-size:17px;border:1px solid var(--line);border-radius:14px;background:#fdfaf7;outline:none}
+.field input:focus{border-color:var(--accent)}
+.primary{width:100%;margin-top:20px;padding:16px;border:0;border-radius:15px;background:var(--accent);color:#fff;font-size:17px;font-weight:700}
+.primary:disabled{opacity:.55}
+.msg{min-height:22px;text-align:center;font-size:14px;margin-top:14px;color:#b0524a;line-height:1.5}
+.msg.ok{color:#6d8a5f}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin-top:8px;line-height:1.6}
+/* 列表 */
+.topbar{padding:18px 18px 10px;display:flex;align-items:center;justify-content:space-between}
+.topbar h1{font-size:24px;margin:0;letter-spacing:.06em}
+.topbar .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.account{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:6px 14px 12px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.account .who{flex:1;min-width:0}
+.account .who b{font-size:16px}
+.account .who div{color:var(--muted);font-size:13px;word-break:break-all}
+.logout{border:0;background:#f5ece3;color:#8a6a55;padding:11px 16px;border-radius:12px;font-size:15px}
+.rooms{flex:1;overflow-y:auto;padding:0 14px 20px}
+.room{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff}
+.av-daughter{background:#d9a0b6}.av-dad{background:#8aa3b8}.av-mom{background:#c98a6b}.av-family{background:#a8b89a}
+.room .mid{flex:1;min-width:0}
+.room .name{font-size:18px;font-weight:700}
+.room .last{color:var(--muted);font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.room .side{text-align:right;flex:none}
+.room .time{color:var(--muted);font-size:12px}
+.badge{display:inline-block;min-width:22px;padding:2px 7px;border-radius:999px;background:#c95f4a;color:#fff;font-size:12px;font-weight:700;margin-top:6px}
+/* 聊天室 */
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.7)}
+.back{border:0;background:#f5ece3;width:44px;height:44px;border-radius:14px;font-size:20px;color:#8a6a55}
+.chat-head .avatar{width:44px;height:44px;font-size:18px}
+.chat-head b{font-size:18px}
+.chat-head .sub{color:var(--muted);font-size:12px}
+.messages{flex:1;overflow-y:auto;padding:16px 14px 10px}
+.day{text-align:center;color:var(--muted);font-size:12px;margin:10px 0}
+.row{display:flex;gap:8px;margin:8px 0;align-items:flex-end}
+.row.me{flex-direction:row-reverse}
+.row .avatar{width:34px;height:34px;font-size:14px}
+.bubble{max-width:74%;padding:12px 15px;border-radius:19px;font-size:16.5px;line-height:1.5;word-break:break-word;background:var(--bubble-them);border:1px solid var(--line);border-bottom-left-radius:6px}
+.row.me .bubble{background:var(--bubble-me);border-color:#ecd3ba;border-bottom-left-radius:19px;border-bottom-right-radius:6px}
+.sender{font-size:12px;color:var(--muted);margin:0 4px 3px}
+.row.me .sender{text-align:right}
+.mtime{font-size:11px;color:var(--muted);flex:none;padding-bottom:3px}
+.voice-btn{display:flex;align-items:center;gap:9px;border:0;background:transparent;font-size:16px;color:var(--ink);padding:2px 0;min-width:110px}
+.voice-btn .play{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.composer{display:flex;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.composer input{flex:1;padding:14px 16px;font-size:16.5px;border:1px solid var(--line);border-radius:999px;background:#fdfaf7;outline:none;min-width:0}
+.send{flex:none;border:0;background:var(--accent);color:#fff;padding:0 20px;border-radius:999px;font-size:16px;font-weight:700}
+.mic{flex:none;width:50px;border:0;border-radius:50%;background:#f5ece3;font-size:21px}
+.mic.rec{background:#c95f4a;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.rec-bar{display:none;padding:10px 16px;background:#fbeae6;color:#a34a3a;font-size:15px;text-align:center}
+.rec-bar.on{display:block}
+.empty{text-align:center;color:var(--muted);padding:44px 20px;line-height:1.8;font-size:15px}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:60px auto 14px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
+var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
+var LS_KEY='fam_auth_session_v1';
+var app=document.getElementById('app');
+var ROLE_NAME={daughter:'葙葙',dad:'爸爸',mom:'媽媽'};
+var ROOMS={
+  'daughter-dad':{members:['daughter','dad']},
+  'daughter-mom':{members:['daughter','mom']},
+  'dad-mom':{members:['dad','mom']},
+  'family':{members:['daughter','dad','mom']}
+};
+var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
+  summaries:{},reads:{},pollTimer:null,listTimer:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
+  audioCache:{},playing:null};
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lsGet(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
+function lsSet(v){try{if(v)localStorage.setItem(LS_KEY,JSON.stringify(v));else localStorage.removeItem(LS_KEY)}catch(e){}}
+function req(path,opts){
+  opts=opts||{};
+  var headers={'apikey':SB_KEY};
+  if(opts.token)headers['Authorization']='Bearer '+opts.token;
+  if(opts.json!==false)headers['Content-Type']='application/json';
+  if(opts.prefer)headers['Prefer']=opts.prefer;
+  function attempt(){
+    var ctrl=null,timer=null;
+    try{ctrl=new AbortController();timer=setTimeout(function(){ctrl.abort()},60000)}catch(e){}
+    return fetch(SB_URL+path,{method:opts.method||'GET',headers:headers,
+      body:opts.rawBody!==undefined?opts.rawBody:(opts.body?JSON.stringify(opts.body):undefined),
+      signal:ctrl?ctrl.signal:undefined})
+      .then(function(r){if(timer)clearTimeout(timer);return r.text().then(function(t){
+        var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+        return{status:r.status,json:j,text:t}})});
+  }
+  return attempt().catch(function(){
+    return new Promise(function(res){setTimeout(res,1500)}).then(attempt);
+  });
+}
+function saveSession(j,email){
+  var s={access_token:j.access_token,refresh_token:j.refresh_token,
+    expires_at:Math.floor(Date.now()/1000)+(j.expires_in||3600),
+    user_id:(j.user&&j.user.id)||'',email:email||(j.user&&j.user.email)||''};
+  lsSet(s);state.session=s;return s;
+}
+function refreshSession(){
+  var s=state.session;
+  if(!s||!s.refresh_token)return Promise.resolve(null);
+  return req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}})
+    .then(function(r){
+      if(r.status===200&&r.json&&r.json.access_token)return saveSession(r.json,s.email);
+      return null;
+    }).catch(function(){return null});
+}
+function ensureFresh(){
+  var s=state.session;
+  if(!s)return Promise.resolve(null);
+  if(s.expires_at-Math.floor(Date.now()/1000)<120)return refreshSession();
+  return Promise.resolve(s);
+}
+function api(path,opts){
+  opts=opts||{};
+  return ensureFresh().then(function(s){
+    if(!s)throw new Error('no-session');
+    opts.token=s.access_token;
+    return req(path,opts).then(function(r){
+      if(r.status===401){
+        return refreshSession().then(function(ns){
+          if(!ns)return r;
+          opts.token=ns.access_token;
+          return req(path,opts);
+        });
+      }
+      return r;
+    });
+  });
+}
+function myRole(){return state.member&&state.member.role}
+function nameOf(role){
+  var m=state.members[role];
+  return (m&&m.display_name)||ROLE_NAME[role]||role;
+}
+function roomTitle(room){
+  if(room==='family')return'我們一家';
+  var others=ROOMS[room].members.filter(function(r){return r!==myRole()});
+  return nameOf(others[0]);
+}
+function roomAvatar(room){
+  if(room==='family')return{cls:'av-family',ch:'家'};
+  var other=ROOMS[room].members.filter(function(r){return r!==myRole()})[0];
+  return{cls:'av-'+other,ch:nameOf(other).slice(0,1)};
+}
+function myRooms(){
+  return Object.keys(ROOMS).filter(function(room){
+    return ROOMS[room].members.indexOf(myRole())>=0;
+  }).sort(function(a,b){
+    if(a==='family')return 1;if(b==='family')return-1;return 0;
+  });
+}
+function fmtTime(iso){
+  var d=new Date(iso),now=new Date();
+  var hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
+  if(d.toDateString()===now.toDateString())return hh+':'+mm;
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+hh+':'+mm;
+}
+
+/* ---------- 登入 / 註冊 ---------- */
+function showAuth(mode,msg,ok){
+  stopPolling();
+  state.view='auth';
+  var isReg=mode==='register';
+  app.innerHTML='<div class="auth-wrap"><div class="auth-card">'
+    +'<div class="auth-moon">⌂</div><div class="auth-title">葙葙小屋</div>'
+    +'<div class="auth-sub">我們一家的小小聊天室</div>'
+    +'<div class="tabs"><button id="tabLogin" class="'+(isReg?'':'on')+'">登入</button>'
+    +'<button id="tabReg" class="'+(isReg?'on':'')+'">第一次來</button></div>'
+    +'<div class="field"><label>電子郵件</label><input id="fEmail" type="email" autocomplete="email" placeholder="your@email.com"></div>'
+    +'<div class="field"><label>密碼</label><input id="fPass" type="password" autocomplete="'+(isReg?'new-password':'current-password')+'" placeholder="輸入密碼"></div>'
+    +(isReg?'<div class="field"><label>邀請碼（葙葙給你的那一組）</label><input id="fCode" type="text" placeholder="FAM-XXXX-XXXX" style="text-transform:uppercase"></div>':'')
+    +'<button class="primary" id="fSubmit">'+(isReg?'加入小屋':'進入小屋')+'</button>'
+    +'<div class="msg'+(ok?' ok':'')+'" id="fMsg">'+esc(msg||'')+'</div>'
+    +'<div class="hint">'+(isReg?'密碼自己設一個記得住的，至少 6 位。':'還沒註冊過？點上面「第一次來」。')+'</div>'
+    +'</div></div>';
+  document.getElementById('tabLogin').onclick=function(){showAuth('login')};
+  document.getElementById('tabReg').onclick=function(){showAuth('register')};
+  document.getElementById('fSubmit').onclick=function(){submitAuth(mode)};
+  document.getElementById('fPass').onkeydown=function(e){if(e.key==='Enter')submitAuth(mode)};
+}
+function authErr(r,fallback){
+  var j=r.json||{},m=String(j.msg||j.message||j.error_description||j.error||'');
+  if(/invalid login credentials/i.test(m))return'郵件或密碼不對，再檢查一下';
+  if(/already registered|user already exists/i.test(m))return'這個郵件註冊過了，直接登入就好';
+  if(/password/i.test(m)&&/least|short|weak/i.test(m))return'密碼至少要 6 位';
+  if(/invalid email/i.test(m))return'電子郵件格式看起來不對';
+  if(/rate limit|too many/i.test(m))return'嘗試太頻繁了，等一下再試';
+  return fallback+(m?'（'+m+'）':'');
+}
+function submitAuth(mode){
+  var email=(document.getElementById('fEmail').value||'').trim();
+  var pass=document.getElementById('fPass').value||'';
+  var codeEl=document.getElementById('fCode');
+  var code=codeEl?(codeEl.value||'').trim().toUpperCase():'';
+  var msg=document.getElementById('fMsg'),btn=document.getElementById('fSubmit');
+  function fail(t){msg.className='msg';msg.textContent=t;btn.disabled=false;btn.textContent=mode==='register'?'加入小屋':'進入小屋'}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return fail('電子郵件格式看起來不對');
+  if(pass.length<6)return fail('密碼至少要 6 位');
+  if(mode==='register'&&!code)return fail('要填邀請碼喔，問葙葙拿');
+  btn.disabled=true;btn.textContent='請稍等…';msg.textContent='';
+  var path=mode==='register'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';
+  req(path,{method:'POST',body:{email:email,password:pass}}).then(function(r){
+    if(r.status!==200||!r.json||!r.json.access_token){
+      return fail(authErr(r,mode==='register'?'註冊失敗':'登入失敗'));
+    }
+    saveSession(r.json,email);
+    if(mode==='register'){
+      return redeem(code).then(function(res){
+        if(res&&res.ok)return enterApp();
+        fail(res&&res.reason==='used'?'這組邀請碼已經用過了，問葙葙換一組'
+          :res&&res.reason==='invalid'?'邀請碼不對，再核對一下'
+          :res&&res.reason==='role_taken'?'這個身分已經有人註冊了，問葙葙看看'
+          :'加入失敗，稍後再試');
+      });
+    }
+    return enterApp();
+  }).catch(function(){fail('連不上，檢查一下網路再試一次')});
+}
+function redeem(code){
+  return api('/rest/v1/rpc/fam_redeem_invite',{method:'POST',body:{p_code:code}})
+    .then(function(r){return r.status===200?r.json:{ok:false,reason:'server'}});
+}
+function showRedeem(msg){
+  stopPolling();state.view='redeem';
+  app.innerHTML='<div class="auth-wrap"><div class="auth-card">'
+    +'<div class="auth-moon">⌂</div><div class="auth-title">葙葙小屋</div>'
+    +'<div class="auth-sub">還差一步：輸入葙葙給你的邀請碼</div>'
+    +'<div class="field"><label>邀請碼</label><input id="fCode" type="text" placeholder="FAM-XXXX-XXXX" style="text-transform:uppercase"></div>'
+    +'<button class="primary" id="fSubmit">加入小屋</button>'
+    +'<div class="msg" id="fMsg">'+esc(msg||'')+'</div>'
+    +'<div class="hint"><a href="#" id="fLogout">換一個帳號登入</a></div>'
+    +'</div></div>';
+  document.getElementById('fSubmit').onclick=function(){
+    var code=(document.getElementById('fCode').value||'').trim().toUpperCase();
+    var m=document.getElementById('fMsg');
+    if(!code){m.textContent='要填邀請碼喔';return}
+    redeem(code).then(function(res){
+      if(res&&res.ok)enterApp();
+      else m.textContent=res&&res.reason==='used'?'這組邀請碼已經用過了，問葙葙換一組'
+        :res&&res.reason==='invalid'?'邀請碼不對，再核對一下':'加入失敗，稍後再試';
+    }).catch(function(){m.textContent='連不上，檢查一下網路再試一次'});
+  };
+  document.getElementById('fLogout').onclick=function(e){e.preventDefault();logout()};
+}
+function logout(){
+  stopPolling();lsSet(null);state.session=null;state.member=null;
+  showAuth('login');
+}
+
+/* ---------- 進入後 ---------- */
+function loadMembers(){
+  return api('/rest/v1/fam_members?select=user_id,role,display_name').then(function(r){
+    if(r.status!==200||!Array.isArray(r.json))return false;
+    state.members={};
+    r.json.forEach(function(m){state.members[m.role]=m});
+    var me=r.json.filter(function(m){return m.user_id===state.session.user_id})[0];
+    state.member=me||null;
+    return !!me;
+  });
+}
+function enterApp(){
+  app.innerHTML='<div class="spin"></div><div class="empty">正在進小屋…</div>';
+  return loadMembers().then(function(isMember){
+    if(!isMember){showRedeem();return}
+    return loadSummaries().then(function(){showList()});
+  }).catch(function(){
+    showAuth('login','連不上，檢查一下網路再登入一次');
+  });
+}
+function loadSummaries(){
+  return Promise.all([
+    api('/rest/v1/fam_messages?select=id,room,sender,kind,body,created_at&order=id.desc&limit=200'),
+    api('/rest/v1/fam_reads?select=room,last_read_id&user_id=eq.'+encodeURIComponent(state.session.user_id))
+  ]).then(function(rs){
+    var msgs=(rs[0].status===200&&Array.isArray(rs[0].json))?rs[0].json:[];
+    state.reads={};
+    if(rs[1].status===200&&Array.isArray(rs[1].json)){
+      rs[1].json.forEach(function(x){state.reads[x.room]=x.last_read_id});
+    }
+    state.summaries={};
+    myRooms().forEach(function(room){
+      var inRoom=msgs.filter(function(m){return m.room===room});
+      var last=inRoom[0]||null;
+      var readId=state.reads[room]||0;
+      var unread=inRoom.filter(function(m){
+        return m.sender!==state.session.user_id&&m.id>readId;
+      }).length;
+      state.summaries[room]={last:last,unread:unread};
+    });
+  });
+}
+function senderRole(uid){
+  var roles=Object.keys(state.members);
+  for(var i=0;i<roles.length;i++){
+    if(state.members[roles[i]].user_id===uid)return roles[i];
+  }
+  return null;
+}
+function previewText(m){
+  if(!m)return'還沒有訊息，說句話吧';
+  var who=m.sender===state.session.user_id?'我':nameOf(senderRole(m.sender)||'');
+  var body=m.kind==='voice'?'語音訊息':(m.body||'');
+  return who+'：'+body;
+}
+function showList(){
+  stopPolling();state.view='list';state.room=null;
+  var rooms=myRooms();
+  var html='<div class="topbar"><div><h1>葙葙小屋</h1><div class="sub">我們一家的小小聊天室</div></div></div>'
+    +'<div class="account"><div class="avatar av-'+myRole()+'">'+esc(nameOf(myRole()).slice(0,1))+'</div>'
+    +'<div class="who"><b>'+esc(nameOf(myRole()))+'</b><div>'+esc(state.session.email)+'</div></div>'
+    +'<button class="logout" id="btnLogout">登出</button></div>'
+    +'<div class="rooms">';
+  rooms.forEach(function(room){
+    var av=roomAvatar(room),sum=state.summaries[room]||{};
+    html+='<button class="room" data-room="'+room+'">'
+      +'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>'
+      +'<div class="mid"><div class="name">'+esc(roomTitle(room))+'</div>'
+      +'<div class="last">'+esc(previewText(sum.last))+'</div></div>'
+      +'<div class="side"><div class="time">'+(sum.last?fmtTime(sum.last.created_at):'')+'</div>'
+      +(sum.unread?'<span class="badge">'+sum.unread+'</span>':'')
+      +'</div></button>';
+  });
+  html+='</div>';
+  app.innerHTML=html;
+  document.getElementById('btnLogout').onclick=function(){
+    if(confirm('確定要登出嗎？'))logout();
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('.room'),function(el){
+    el.onclick=function(){openRoom(el.getAttribute('data-room'))};
+  });
+  state.listTimer=setInterval(function(){
+    if(state.view!=='list')return;
+    loadSummaries().then(function(){if(state.view==='list')showList()}).catch(function(){});
+  },5000);
+}
+
+/* ---------- 聊天室 ---------- */
+function openRoom(room){
+  stopPolling();state.view='room';state.room=room;state.messages=[];state.lastId=0;
+  var av=roomAvatar(room);
+  app.innerHTML='<div class="chat-head"><button class="back" id="btnBack">‹</button>'
+    +'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>'
+    +'<div><b>'+esc(roomTitle(room))+'</b><div class="sub">'
+    +(room==='family'?'葙葙、爸爸、媽媽':'一對一聊天')+'</div></div></div>'
+    +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
+    +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
+    +'<div class="composer"><button class="mic" id="btnMic" title="語音">🎙</button>'
+    +'<input id="txtInput" type="text" placeholder="輸入訊息" autocomplete="off">'
+    +'<button class="send" id="btnSend">送出</button></div>';
+  document.getElementById('btnBack').onclick=function(){
+    loadSummaries().then(showList).catch(showList);
+  };
+  document.getElementById('btnSend').onclick=sendText;
+  document.getElementById('txtInput').onkeydown=function(e){if(e.key==='Enter')sendText()};
+  document.getElementById('btnMic').onclick=toggleRecord;
+  fetchMessages(true).then(function(){markRead()});
+  state.pollTimer=setInterval(function(){
+    if(state.view==='room')fetchMessages(false).then(markRead).catch(function(){});
+  },2000);
+}
+function fetchMessages(first){
+  var q='/rest/v1/fam_messages?select=id,room,sender,kind,body,audio_path,duration_sec,created_at'
+    +'&room=eq.'+encodeURIComponent(state.room)
+    +(first?'&order=id.desc&limit=100':'&id=gt.'+state.lastId+'&order=id.asc&limit=100');
+  return api(q).then(function(r){
+    if(r.status!==200||!Array.isArray(r.json))return;
+    var rows=first?r.json.slice().reverse():r.json;
+    var known={};
+    state.messages.forEach(function(m){known[m.id]=1});
+    var added=0;
+    rows.forEach(function(m){
+      if(!known[m.id]){state.messages.push(m);added++}
+      if(m.id>state.lastId)state.lastId=m.id;
+    });
+    if(first||added)renderMessages(first);
+  });
+}
+function renderMessages(scrollBottom){
+  var box=document.getElementById('msgBox');
+  if(!box)return;
+  var nearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<140;
+  if(!state.messages.length){
+    box.innerHTML='<div class="empty">還沒有訊息<br>說第一句話吧</div>';
+    return;
+  }
+  var html='',lastDay='';
+  state.messages.forEach(function(m){
+    var d=new Date(m.created_at),day=d.toLocaleDateString('zh-TW');
+    if(day!==lastDay){html+='<div class="day">'+esc(day)+'</div>';lastDay=day}
+    var mine=m.sender===state.session.user_id;
+    var role=mine?myRole():(senderRole(m.sender)||'family');
+    var inner;
+    if(m.kind==='voice'){
+      var dur=m.duration_sec?Math.max(1,Math.round(m.duration_sec))+'″':'';
+      inner='<button class="voice-btn" data-voice="'+esc(m.audio_path||'')+'">'
+        +'<span class="play">▶</span><span>語音 '+dur+'</span></button>';
+    }else{
+      inner=esc(m.body||'');
+    }
+    html+='<div class="row'+(mine?' me':'')+'">'
+      +'<div class="avatar av-'+role+'">'+esc(nameOf(role).slice(0,1))+'</div>'
+      +'<div><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
+      +'<div class="bubble">'+inner+'</div></div>'
+      +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
+  });
+  box.innerHTML=html;
+  Array.prototype.forEach.call(box.querySelectorAll('[data-voice]'),function(el){
+    el.onclick=function(){playVoice(el.getAttribute('data-voice'),el)};
+  });
+  if(scrollBottom||nearBottom)box.scrollTop=box.scrollHeight;
+}
+function markRead(){
+  if(state.view!=='room'||!state.lastId)return Promise.resolve();
+  if(state.reads[state.room]===state.lastId)return Promise.resolve();
+  state.reads[state.room]=state.lastId;
+  return api('/rest/v1/fam_reads',{method:'POST',
+    prefer:'resolution=merge-duplicates',
+    body:{user_id:state.session.user_id,room:state.room,last_read_id:state.lastId}})
+    .catch(function(){});
+}
+function insertMessage(payload){
+  payload.room=state.room;
+  payload.sender=state.session.user_id;
+  return api('/rest/v1/fam_messages',{method:'POST',prefer:'return=representation',body:payload})
+    .then(function(r){
+      if((r.status===200||r.status===201)&&Array.isArray(r.json)&&r.json[0]){
+        var m=r.json[0];
+        if(!state.messages.some(function(x){return x.id===m.id}))state.messages.push(m);
+        if(m.id>state.lastId)state.lastId=m.id;
+        renderMessages(true);markRead();
+        return m;
+      }
+      throw new Error('insert-'+r.status);
+    });
+}
+function sendText(){
+  var input=document.getElementById('txtInput');
+  var text=(input.value||'').trim();
+  if(!text)return;
+  input.value='';
+  insertMessage({kind:'text',body:text}).catch(function(){
+    input.value=text;
+    alert('訊息沒送出去，檢查一下網路再試一次');
+  });
+}
+
+/* ---------- 語音 ---------- */
+function pickMime(){
+  var cands=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'];
+  if(!window.MediaRecorder)return'';
+  for(var i=0;i<cands.length;i++){
+    if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(cands[i]))return cands[i];
+  }
+  return'';
+}
+function toggleRecord(){
+  if(state.recorder&&state.recorder.state==='recording'){stopRecord();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+    alert('這個瀏覽器不支援錄音，換 Safari 或 Chrome 試試');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var mime=pickMime();
+    var rec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+    state.recorder=rec;state.recChunks=[];state.recStart=Date.now();
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)state.recChunks.push(e.data)};
+    rec.onstop=function(){
+      stream.getTracks().forEach(function(t){t.stop()});
+      document.getElementById('btnMic').classList.remove('rec');
+      document.getElementById('recBar').classList.remove('on');
+      clearTimeout(state.recTimer);
+      var dur=(Date.now()-state.recStart)/1000;
+      var blob=new Blob(state.recChunks,{type:rec.mimeType||mime||'audio/webm'});
+      state.recorder=null;
+      if(dur<0.6||blob.size<800){alert('錄太短了，再試一次');return}
+      uploadVoice(blob,dur);
+    };
+    rec.start();
+    document.getElementById('btnMic').classList.add('rec');
+    var bar=document.getElementById('recBar');
+    bar.classList.add('on');bar.textContent='正在錄音…再按一次麥克風送出（最多 60 秒）';
+    state.recTimer=setTimeout(stopRecord,60000);
+  }).catch(function(){
+    alert('沒有麥克風權限，請在瀏覽器設定裡允許使用麥克風');
+  });
+}
+function stopRecord(){
+  if(state.recorder&&state.recorder.state==='recording')state.recorder.stop();
+}
+function uploadVoice(blob,dur){
+  var ext=blob.type.indexOf('mp4')>=0?'m4a':blob.type.indexOf('ogg')>=0?'ogg':'webm';
+  var path=state.session.user_id+'/'+Date.now()+'.'+ext;
+  var bar=document.getElementById('recBar');
+  bar.classList.add('on');bar.textContent='語音上傳中…';
+  ensureFresh().then(function(s){
+    return req('/storage/v1/object/fam-voice/'+path,{
+      method:'POST',token:s.access_token,json:false,rawBody:blob,
+      prefer:''
+    });
+  }).then(function(r){
+    if(r.status!==200&&r.status!==201)throw new Error('upload-'+r.status);
+    return insertMessage({kind:'voice',body:'',audio_path:path,duration_sec:Math.round(dur*10)/10});
+  }).then(function(){
+    bar.classList.remove('on');
+  }).catch(function(){
+    bar.classList.remove('on');
+    alert('語音沒送出去，檢查一下網路再試一次');
+  });
+}
+function playVoice(path,el){
+  if(!path)return;
+  var btn=el.querySelector('.play');
+  function play(url){
+    if(state.playing){state.playing.pause();state.playing=null}
+    var audio=new Audio(url);
+    state.playing=audio;
+    if(btn)btn.textContent='⏸';
+    audio.onended=audio.onpause=function(){if(btn)btn.textContent='▶'};
+    audio.play().catch(function(){if(btn)btn.textContent='▶';alert('播放失敗，再點一次試試')});
+  }
+  if(state.audioCache[path]){play(state.audioCache[path]);return}
+  if(btn)btn.textContent='…';
+  api('/storage/v1/object/sign/fam-voice/'+path,{method:'POST',body:{expiresIn:3600}})
+    .then(function(r){
+      if(r.status!==200||!r.json||!r.json.signedURL)throw new Error('sign');
+      var url=SB_URL+'/storage/v1'+r.json.signedURL;
+      state.audioCache[path]=url;
+      play(url);
+    }).catch(function(){
+      if(btn)btn.textContent='▶';
+      alert('語音載入失敗，檢查一下網路再試一次');
+    });
+}
+function stopPolling(){
+  if(state.pollTimer)clearInterval(state.pollTimer);
+  if(state.listTimer)clearInterval(state.listTimer);
+  state.pollTimer=null;state.listTimer=null;
+}
+
+/* ---------- 開機 ---------- */
+state.session=lsGet();
+if(state.session&&state.session.access_token){
+  enterApp();
+}else{
+  showAuth('login');
+}
+window.__famReady=true;
+})();
+</script>
+</body>
+</html>
