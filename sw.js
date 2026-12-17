@@ -1,6 +1,6 @@
 /* 葙葙小屋 service worker
    index.html 一律 network-first，自動更新機制照常運作，不會被快取卡住舊版。 */
-var CACHE = 'fam-shell-v6';
+var CACHE = 'fam-shell-v9';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -52,6 +52,46 @@ self.addEventListener('fetch', function (e) {
         return res;
       }).catch(function () { return hit; });
       return hit || net;
+    })
+  );
+});
+
+/* 真推播：網站關掉時系統也會跳通知 */
+self.addEventListener('push', function (e) {
+  var data = {};
+  try { data = e.data ? e.data.json() : {}; } catch (err) {
+    try { data = { body: e.data ? e.data.text() : '' }; } catch (e2) {}
+  }
+  var title = data.title || '葙葙小屋';
+  var opts = {
+    body: data.body || '家人傳了新訊息',
+    icon: 'icon-192.png',
+    badge: 'icon-192.png',
+    tag: data.tag || 'fam-message',
+    renotify: true,
+    data: { room: data.room || 'family', channel: data.channel || 'wechat', url: data.url || './index.html' }
+  };
+  e.waitUntil(self.registration.showNotification(title, opts));
+});
+
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var d = e.notification.data || {};
+  var target = d.url || './index.html';
+  e.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var c = list[i];
+        if (c.url.indexOf(self.location.origin) === 0 && 'focus' in c) {
+          c.postMessage({ type: 'fam-open-room', room: d.room, channel: d.channel });
+          return c.focus();
+        }
+      }
+      if (clients.openWindow) {
+        var sep = target.indexOf('?') >= 0 ? '&' : '?';
+        return clients.openWindow(target + sep + 'room=' + encodeURIComponent(d.room || 'family')
+          + '&channel=' + encodeURIComponent(d.channel || 'wechat'));
+      }
     })
   );
 });

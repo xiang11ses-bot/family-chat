@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-8">
-<!-- FAM_VERSION:20261217-8 -->
+<meta name="fam-version" content="20261217-9">
+<!-- FAM_VERSION:20261217-9 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -290,8 +290,9 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-8';
+const FAM_VERSION='20261217-9';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
+var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var LS_KEY='fam_auth_session_v1';
 var WALL_KEY='fam_wallpaper_v1';
@@ -308,7 +309,7 @@ var ROOMS={
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
   summaries:{},reads:{},roomReads:{},readsReady:false,channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,noticeTimer:null,noticeReady:false,lastNoticeIds:{},deferredInstall:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
-  audioCache:{},avatarUrls:{},playing:null,wallet:null,txs:{},txList:[],moneyReady:null};
+  audioCache:{},avatarUrls:{},playing:null,wallet:null,txs:{},txClaims:{},txList:[],moneyReady:null,pushState:'unknown'};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
@@ -544,7 +545,15 @@ function enterApp(){
   app.innerHTML='<div class="spin"></div><div class="empty">正在進小屋…</div>';
   return loadMembers().then(function(isMember){
     if(!isMember){showRedeem();return}
-    return loadSummaries().then(function(){showLock();startNoticePoll();maybeNotifyPrompt()});
+    return loadSummaries().then(function(){
+      startNoticePoll();maybeNotifyPrompt();
+      var q=new URLSearchParams(location.search);
+      var pr=q.get('room'),pc=q.get('channel')||'wechat';
+      if(pr&&ROOMS[pr]&&ROOMS[pr].members.indexOf(myRole())>=0&&CHANNELS[pc]){
+        try{history.replaceState(null,'',location.pathname)}catch(e){}
+        openRoom(pr,pc);
+      }else showLock();
+    });
   }).catch(function(){
     showAuth('login','連不上，檢查一下網路再登入一次');
   });
@@ -830,7 +839,9 @@ function showSettings(){
     +'<div class="set-card"><h2>訊息提醒</h2>'
     +'<div class="set-note" id="notifyStatus" style="margin-top:0">'+esc(notifyStatusText())+'</div>'
     +'<button class="set-btn" id="btnNotify">開啟訊息提醒</button>'
-    +'<div class="set-note">網站開著（或在背景）時，新訊息會跳出提醒，點一下直接進聊天室。網站完全關掉時暫時還收不到。</div></div>'
+    +'<button class="set-btn" id="btnPush">開啟關閉網站也能收到的通知</button>'
+    +'<div class="set-note" id="pushStatus">推播狀態確認中…</div>'
+    +'<div class="set-note">開啟推播後，就算把網站退到後台或關掉，家人傳訊息也會跳系統通知，點一下直接進聊天室。iPhone 要先把小屋加入主畫面，再從桌面圖標打開來開啟（iOS 16.4 以上）。</div></div>'
     +'<div class="set-card"><h2>加入桌面</h2>'
     +(state.deferredInstall?'<button class="set-btn" id="btnInstall">安裝到桌面</button>':'')
     +'<ol class="set-steps">'
@@ -934,7 +945,9 @@ function showSettings(){
     });
   }
   renderIconList();
-  document.getElementById('btnNotify').onclick=function(){requestNotifyPermission()};
+  document.getElementById('btnNotify').onclick=function(){requestNotifyPermission().then(function(){enablePush()})};
+  document.getElementById('btnPush').onclick=function(){enablePush()};
+  refreshPushStatus();
   var installBtn=document.getElementById('btnInstall');
   if(installBtn)installBtn.onclick=function(){promptInstall()};
   document.getElementById('btnLock').onclick=function(){showLock()};
@@ -1175,6 +1188,8 @@ function insertMessage(payload){
         if(!state.messages.some(function(x){return x.id===m.id}))state.messages.push(m);
         if(m.id>state.lastId)state.lastId=m.id;
         renderMessages(true);markRead();
+        notifyPush(payload.room,payload.channel||state.channel,
+          payload.kind==='voice'?'傳了一則語音訊息':(payload.body||''));
         return m;
       }
       throw new Error('insert-'+r.status);
@@ -1376,7 +1391,9 @@ function showWallet(){
       var st={pending:'待領取',claimed:'已領取',declined:'已退回',expired:'已過期退回'}[t.status]||t.status;
       html+='<div class="tx-row"><div class="t-ico">'+(t.kind==='mall'?'🛍':t.kind==='redpacket'?'🧧':'💸')+'</div>'
         +'<div class="t-mid"><div class="t-title">'+esc(title)+'</div>'
-        +'<div class="t-sub">'+esc(fmtTime(t.created_at))+' · '+st+(t.note&&t.kind!=='mall'?' · '+esc(t.note):'')+'</div></div>'
+        +'<div class="t-sub">'+esc(fmtTime(t.created_at))+' · '+st
+        +((t.shares_total||1)>1?' · 已領 '+(t.shares_claimed||0)+'/'+t.shares_total:'')
+        +(t.note&&t.kind!=='mall'?' · '+esc(t.note):'')+'</div></div>'
         +'<div class="t-amt '+(out?'minus':'plus')+'">'+(out?'−':'+')+fmtMoney(t.amount)+'</div></div>';
     });
     box.innerHTML=html;
@@ -1442,6 +1459,7 @@ function buyProduct(id){
           api('/rest/v1/fam_messages',{method:'POST',body:{
             room:'family',channel:'wechat',sender:state.session.user_id,kind:'text',
             body:'我在仿商城買了'+p.ico+p.name+'（'+fmtMoney(p.price)+'，娛樂用）'}})
+            .then(function(){notifyPush('family','wechat','我在仿商城買了'+p.name)})
             .catch(function(){});
         }
         showMall();
@@ -1454,13 +1472,21 @@ function openMoneySheet(kind){
   closeSheet();
   var others=ROOMS[state.room].members.filter(function(r){return r!==myRole()});
   var needPick=kind==='transfer'&&others.length>1;
+  var isGroupPacket=kind==='redpacket'&&others.length>1;
   var d=document.createElement('div');d.id='famModal';d.className='fam-modal';
   d.innerHTML='<div class="fam-sheet"><h2>'+(kind==='redpacket'?'🧧 發紅包':'💸 轉帳')+'</h2>'
     +'<div class="sub">仿錢娛樂用，不是真錢。'
-    +(kind==='redpacket'&&others.length>1?'群聊紅包先搶先得，一人領走。':'')+'</div>'
+    +(isGroupPacket?'群聊紅包可以設定幾個人搶，每人搶一份。':'')+'</div>'
     +(needPick?'<label>轉給誰</label><select id="moneyTo">'
       +others.map(function(r){return '<option value="'+r+'">'+esc(nameOf(r))+'</option>'}).join('')+'</select>':'')
     +'<label>金額（仿錢）</label><input id="moneyAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="例如 8.88">'
+    +(isGroupPacket?'<label>幾個人搶（最多 '+others.length+' 人）</label>'
+      +'<select id="moneyShares">'
+      +others.map(function(_,i){var n=i+1;return '<option value="'+n+'"'+(n===others.length?' selected':'')+'>'+n+' 人</option>'}).join('')
+      +'</select>'
+      +'<label>怎麼分</label><select id="moneySplit">'
+      +'<option value="random" selected>拼手氣（隨機）</option>'
+      +'<option value="equal">平均分</option></select>':'')
     +'<label>留言</label><input id="moneyNote" type="text" maxlength="40" placeholder="'
     +(kind==='redpacket'?'恭喜發財':'給你的')+'">'
     +'<div class="err" id="moneyErr"></div>'
@@ -1475,25 +1501,39 @@ function openMoneySheet(kind){
     var err=document.getElementById('moneyErr');
     if(!amt||amt<=0)return err.textContent='金額要大於 0';
     if(amt>10000)return err.textContent='一次最多 ¥10000 仿錢';
+    var shares=isGroupPacket?parseInt(document.getElementById('moneyShares').value,10)||1:1;
+    var split=isGroupPacket?document.getElementById('moneySplit').value:'random';
+    if(amt<shares*0.01)return err.textContent=shares+' 人搶，金額至少要 ¥'+(shares*0.01).toFixed(2);
     var toRole=needPick?document.getElementById('moneyTo').value
       :(others.length===1?others[0]:null);
     var toUser=(kind==='transfer'||others.length===1)
       ?(state.members[toRole]&&state.members[toRole].user_id):null;
     if(kind==='transfer'&&!toUser)return err.textContent='對方還沒加入小屋，等他註冊好再轉';
     var btn=document.getElementById('moneyGo');btn.disabled=true;btn.textContent='送出中…';
-    api('/rest/v1/rpc/fam_send_money',{method:'POST',body:{
-      p_kind:kind,p_amount:amt,p_note:note,p_room:state.room,
-      p_channel:state.channelReady?state.channel:'wechat',p_to_user:toUser}})
+    var sendBody={p_kind:kind,p_amount:amt,p_note:note,p_room:state.room,
+      p_channel:state.channelReady?state.channel:'wechat',p_to_user:toUser,
+      p_shares:shares,p_split:split};
+    api('/rest/v1/rpc/fam_send_money',{method:'POST',body:sendBody})
+      .then(function(r){
+        if((r.status===400||r.status===404)&&shares===1){
+          var oldBody={p_kind:kind,p_amount:amt,p_note:note,p_room:state.room,
+            p_channel:sendBody.p_channel,p_to_user:toUser};
+          return api('/rest/v1/rpc/fam_send_money',{method:'POST',body:oldBody});
+        }
+        return r;
+      })
       .then(function(r){
         var j=r.json||{};
         if(r.status===200&&j.ok){
           state.wallet=Number(j.balance);closeSheet();
           var panel=document.getElementById('plusPanel');if(panel)panel.classList.remove('on');
+          notifyPush(state.room,state.channelReady?state.channel:'wechat',
+            kind==='redpacket'?'傳了一個仿紅包，快去搶':'傳了一筆仿轉帳給你');
           fetchMessages(false).then(function(){markRead();loadWallet()});
         }else if(j.reason==='insufficient'){btn.disabled=false;btn.textContent='再試一次';
           err.textContent='仿錢不夠了，餘額 '+fmtMoney(j.balance||0);}
         else if(r.status===400||r.status===404){btn.disabled=false;
-          err.textContent='還沒開通，請葙葙先貼仿錢包那段設定';}
+          err.textContent=shares>1?'多人搶紅包還沒開通，請葙葙先貼群紅包那段設定':'還沒開通，請葙葙先貼仿錢包那段設定';}
         else{btn.disabled=false;err.textContent='沒送出去，檢查一下網路再試一次';}
       }).catch(function(){btn.disabled=false;err.textContent='沒送出去，檢查一下網路再試一次'});
   };
@@ -1505,7 +1545,13 @@ function moneyCardHtml(m,mine){
   var amount=data.amount||(tx&&tx.amount)||0;
   var note=data.note||(tx&&tx.note)||'';
   var status=tx?tx.status:'pending';
+  var sharesTotal=Number((tx&&tx.shares_total)||data.shares||1);
+  var sharesClaimed=Number((tx&&tx.shares_claimed)||0);
+  var myClaim=state.txClaims&&data.tx?state.txClaims[data.tx+':'+state.session.user_id]:null;
   var stText={pending:mine?'待領取':'點開領取',claimed:'已領取',declined:'已退回',expired:'已過期'}[status]||'';
+  if(kind==='redpacket'&&sharesTotal>1){
+    stText='已領 '+sharesClaimed+'/'+sharesTotal+(myClaim?' · 你搶到 '+fmtMoney(myClaim.amount):'');
+  }
   return '<button class="money-card'+(kind==='transfer'?' tf':'')+(status!=='pending'?' done':'')
     +'" data-money="'+esc(String(data.tx||''))+'">'
     +'<span class="mc-top"><span class="mc-ico">'+(kind==='redpacket'?'🧧':'💸')+'</span>'
@@ -1517,21 +1563,30 @@ function moneyCardHtml(m,mine){
 function tapMoney(txId){
   var tx=state.txs&&state.txs[txId];
   if(!tx){loadWallet().then(function(){renderMessages(false)});return}
+  var sharesTotal=Number(tx.shares_total||1),sharesClaimed=Number(tx.shares_claimed||0);
+  var myClaim=state.txClaims&&state.txClaims[txId+':'+state.session.user_id];
   if(tx.from_user===state.session.user_id){
-    alert(tx.status==='pending'?'等家人領取中（仿錢娛樂用）'
+    alert(tx.status==='pending'
+      ?(sharesTotal>1?'已領 '+sharesClaimed+'/'+sharesTotal+'，等家人來搶（仿錢娛樂用）':'等家人領取中（仿錢娛樂用）')
       :tx.status==='claimed'?'已被領取':'已退回你的仿錢包');
     return;
   }
+  if(myClaim){alert('你已經搶到 '+fmtMoney(myClaim.amount)+' 仿錢了');return}
   if(tx.status!=='pending'){alert('這個已經處理過了');return}
   var label=tx.kind==='redpacket'?'領紅包':'收款';
-  var msg='要'+label+' '+fmtMoney(tx.amount)+' 仿錢嗎？（娛樂用，不是真錢）';
+  var msg=sharesTotal>1
+    ?'要搶這個紅包嗎？共 '+fmtMoney(tx.amount)+'、'+sharesTotal+' 人搶，已領 '+sharesClaimed+'/'+sharesTotal+'。（娛樂用，不是真錢）'
+    :'要'+label+' '+fmtMoney(tx.amount)+' 仿錢嗎？（娛樂用，不是真錢）';
   if(tx.kind==='transfer')msg+='\n按取消就不收、退回去。';
   if(confirm(msg)){
     api('/rest/v1/rpc/fam_claim_money',{method:'POST',body:{p_tx:Number(txId)}})
       .then(function(r){
         var j=r.json||{};
         if(r.status===200&&j.ok){state.wallet=Number(j.balance);
+          if(j.amount!=null)alert('搶到了 '+fmtMoney(j.amount)+' 仿錢！');
+          notifyPush(state.room,state.channelReady?state.channel:'wechat','領了紅包');
           fetchMessages(false).then(function(){loadWallet().then(function(){renderMessages(false)})});}
+        else if(j.reason==='already')alert('你已經搶過這個紅包了');
         else if(j.reason==='taken')alert('手慢了，已經被領走了');
         else if(j.reason==='expired')alert('過期了，已經退回給對方');
         else alert('沒領成，檢查一下網路再試一次');
@@ -1545,13 +1600,23 @@ function tapMoney(txId){
 function loadRoomTxs(){
   var ids=state.messages.filter(function(m){return m.kind==='money'})
     .map(function(m){try{return JSON.parse(m.body||'{}').tx}catch(e){return null}})
-    .filter(function(x){return x&&!(state.txs&&state.txs[x])});
+    .filter(function(x){return x});
   if(!ids.length)return Promise.resolve(false);
-  return api('/rest/v1/fam_tx?select=*&id=in.('+ids.join(',')+')').then(function(r){
-    if(r.status!==200||!Array.isArray(r.json))return false;
-    state.txs=state.txs||{};
-    r.json.forEach(function(t){state.txs[t.id]=t});
-    return true;
+  var before=JSON.stringify(ids.map(function(id){var t=state.txs&&state.txs[id];
+    return t?[t.status,t.shares_claimed||0]:null}));
+  return Promise.all([
+    api('/rest/v1/fam_tx?select=*&id=in.('+ids.join(',')+')'),
+    api('/rest/v1/fam_tx_claims?select=tx_id,user_id,amount&tx_id=in.('+ids.join(',')+')')
+  ]).then(function(rs){
+    if(rs[0].status!==200||!Array.isArray(rs[0].json))return false;
+    state.txs=state.txs||{};state.txClaims=state.txClaims||{};
+    rs[0].json.forEach(function(t){state.txs[t.id]=t});
+    if(rs[1].status===200&&Array.isArray(rs[1].json)){
+      rs[1].json.forEach(function(c){state.txClaims[c.tx_id+':'+c.user_id]=c});
+    }
+    var after=JSON.stringify(ids.map(function(id){var t=state.txs[id];
+      return t?[t.status,t.shares_claimed||0]:null}));
+    return before!==after;
   }).catch(function(){return false});
 }
 window.__famMoney={showWallet:showWallet,showMall:showMall,openMoneySheet:openMoneySheet,
@@ -1651,8 +1716,88 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',function(){
     try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
   });
+  try{navigator.serviceWorker.addEventListener('message',function(e){
+    var d=e.data||{};
+    if(d.type==='fam-open-room'&&state.member&&ROOMS[d.room]
+       &&ROOMS[d.room].members.indexOf(myRole())>=0){
+      openRoom(d.room,CHANNELS[d.channel]?d.channel:'wechat');
+    }
+  })}catch(e){}
 }
-window.__famNotify={show:showNewMessageNotice,request:requestNotifyPermission,
+
+/* ---------- 真推播 Web Push（關掉網站也能收到） ---------- */
+function urlBase64ToUint8Array(b64){
+  var pad='='.repeat((4-b64.length%4)%4);
+  var raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  var out=new Uint8Array(raw.length);
+  for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);
+  return out;
+}
+function pushSupported(){
+  return 'serviceWorker' in navigator&&'PushManager' in window&&typeof Notification!=='undefined';
+}
+function pushStatusText(){
+  if(!pushSupported())return '這個瀏覽器還不支援關閉網站的推播（iPhone 請先加入主畫面、從桌面圖標打開，iOS 16.4 以上）。網站裡的彈窗提醒照常。';
+  if(Notification.permission==='denied')return '通知被瀏覽器擋住了，到瀏覽器網站設定允許通知後再回來開啟。';
+  if(state.pushState==='on')return '推播已開啟：退到後台或關掉網站，家人傳訊息也會跳系統通知。';
+  if(state.pushState==='off')return '推播還沒開啟，點上面的按鈕開啟，關掉網站也能收到提醒。';
+  return '推播狀態確認中…';
+}
+function refreshPushStatus(){
+  var el=document.getElementById('pushStatus');
+  function paint(){if(el)el.textContent=pushStatusText()}
+  if(!pushSupported()){state.pushState='unsupported';paint();return Promise.resolve()}
+  return navigator.serviceWorker.ready.then(function(reg){
+    return reg.pushManager.getSubscription();
+  }).then(function(sub){
+    state.pushState=sub?'on':'off';paint();
+  }).catch(function(){state.pushState='off';paint()});
+}
+function enablePush(){
+  var el=document.getElementById('pushStatus');
+  function say(t){if(el)el.textContent=t}
+  if(!pushSupported()){say(pushStatusText());return Promise.resolve(false)}
+  return requestNotifyPermission().then(function(){
+    if(Notification.permission!=='granted'){say(pushStatusText());return false}
+    say('正在開啟推播…');
+    return navigator.serviceWorker.register('sw.js')
+      .then(function(){return navigator.serviceWorker.ready})
+      .then(function(reg){
+        return reg.pushManager.getSubscription().then(function(existing){
+          if(existing)return existing;
+          return reg.pushManager.subscribe({
+            userVisibleOnly:true,
+            applicationServerKey:urlBase64ToUint8Array(FAM_VAPID_PUBLIC)
+          });
+        });
+      })
+      .then(function(sub){
+        var j=sub.toJSON();
+        return api('/rest/v1/fam_push_subs?on_conflict=endpoint',{
+          method:'POST',prefer:'resolution=merge-duplicates,return=minimal',
+          body:{user_id:state.session.user_id,endpoint:j.endpoint,keys:j.keys}});
+      })
+      .then(function(r){
+        if(r.status===200||r.status===201||r.status===204){
+          state.pushState='on';say(pushStatusText());return true;
+        }
+        say('推播還沒開通，請葙葙先貼推播那段設定，再回來點一次。');return false;
+      });
+  }).catch(function(){
+    say('推播開啟失敗，檢查一下網路再試一次。');return false;
+  });
+}
+function notifyPush(room,channel,preview){
+  if(!state.session||!state.member)return;
+  try{
+    api('/functions/v1/fam-push',{method:'POST',body:{
+      room:room,channel:channel||'wechat',
+      preview:String(preview||'').slice(0,120),
+      sender_name:nameOf(myRole())
+    }}).catch(function(){});
+  }catch(e){}
+}
+window.__famNotify={show:showNewMessageNotice,request:requestNotifyPermission,enablePush:enablePush,notifyPush:notifyPush,pushStatus:pushStatusText,
   status:notifyStatusText,prompt:maybeNotifyPrompt};
 
 /* ---------- 自動更新（桌面圖標版不用手動刷新） ---------- */
@@ -1678,8 +1823,12 @@ function famDoReload(v){
   window.__famReloadAttempt=url;
   setTimeout(function(){try{location.replace(url)}catch(e){}},600);
 }
+function famVerNum(v){
+  var m=String(v||'').match(/^(\d+)-(\d+)$/);
+  return m?Number(m[1])*1000+Number(m[2]):0;
+}
 function famMaybeReload(v){
-  if(!v||v<=FAM_VERSION)return;
+  if(!v||famVerNum(v)<=famVerNum(FAM_VERSION))return;
   try{if(sessionStorage.getItem('fam_reloaded_version')===v)return}catch(e){}
   famPendingVersion=v;
   if(famBusy()){
