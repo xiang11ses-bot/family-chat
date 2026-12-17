@@ -39,7 +39,8 @@ input{font-family:inherit}
 .logout{border:0;background:#f5ece3;color:#8a6a55;padding:11px 16px;border-radius:12px;font-size:15px}
 .rooms{flex:1;overflow-y:auto;padding:0 14px 20px}
 .room{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
-.avatar{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .av-daughter{background:#d9a0b6}.av-dad{background:#8aa3b8}.av-mom{background:#c98a6b}.av-family{background:#a8b89a}
 .room .mid{flex:1;min-width:0}
 .room .name{font-size:18px;font-weight:700}
@@ -78,6 +79,57 @@ input{font-family:inherit}
 .empty{text-align:center;color:var(--muted);padding:44px 20px;line-height:1.8;font-size:15px}
 .spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin:60px auto 14px;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* 手機外殼：鎖屏 / 桌面 / 佔位 / 設定 */
+.shell{flex:1;display:flex;flex-direction:column;position:relative;overflow:hidden;background:linear-gradient(160deg,#f7e8d8 0%,#f3d9c8 38%,#e8cdb8 68%,#dcc7b4 100%)}
+.shell.has-wall{background-size:cover;background-position:center}
+.shell::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.28);top:-120px;right:-90px;pointer-events:none}
+.shell::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(201,138,107,.18);bottom:-90px;left:-70px;pointer-events:none}
+.shell>*{position:relative;z-index:1}
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;padding:calc(34px + env(safe-area-inset-top)) 24px calc(30px + env(safe-area-inset-bottom));border:0;background:transparent;color:#5b4636;width:100%;text-align:center}
+.lock-date{font-size:17px;font-weight:600;letter-spacing:.08em;text-shadow:0 1px 8px rgba(255,255,255,.65)}
+.lock-clock{font-size:76px;font-weight:200;line-height:1.05;letter-spacing:.02em;text-shadow:0 2px 14px rgba(255,255,255,.7)}
+.lock-home{margin-top:18px;font-size:21px;font-weight:700;letter-spacing:.28em;text-shadow:0 1px 8px rgba(255,255,255,.65)}
+.lock-who{margin-top:8px;font-size:15px;color:#7a5f4c}
+.lock-spacer{flex:1}
+.lock-tap{font-size:16px;font-weight:600;background:rgba(255,255,255,.55);padding:13px 30px;border-radius:999px;box-shadow:0 4px 18px rgba(120,85,60,.16)}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 22px 4px;color:#5b4636;font-weight:700;font-size:15px;text-shadow:0 1px 8px rgba(255,255,255,.6)}
+.widget{margin:14px 18px 6px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.7);border-radius:24px;padding:18px 20px;box-shadow:0 8px 26px rgba(120,85,60,.14)}
+.widget .w-date{font-size:14px;color:#8a6a55}
+.widget .w-hello{font-size:22px;font-weight:700;color:#5b4636;margin-top:3px}
+.widget .w-sub{font-size:14px;color:#8a6a55;margin-top:4px}
+.widget .set-row .avatar{width:52px;height:52px}
+.lock .avatar{width:74px;height:74px;font-size:30px;margin-top:22px;box-shadow:0 8px 24px rgba(120,85,60,.25)}
+.icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 8px;padding:22px 18px}
+.app-icon{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:7px;padding:2px 0;color:#5b4636;font-size:14px;font-weight:600;text-shadow:0 1px 6px rgba(255,255,255,.7)}
+.app-icon .glyph{position:relative;width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-size:30px;box-shadow:0 6px 16px rgba(120,85,60,.2)}
+.app-icon .badge{position:absolute;top:-7px;right:-7px;margin:0}
+.g-chat{background:linear-gradient(145deg,#f6c9a8,#e29a72)}
+.g-music{background:linear-gradient(145deg,#f2b8c6,#d98aa5)}
+.g-cinema{background:linear-gradient(145deg,#b9c4de,#8fa3c8)}
+.g-moments{background:linear-gradient(145deg,#bcd3ae,#8fb27e)}
+.g-notes{background:linear-gradient(145deg,#f7e3a1,#ecc96f)}
+.g-album{background:linear-gradient(145deg,#cde3dd,#93bfb2)}
+.g-settings{background:linear-gradient(145deg,#e3ddd6,#bdb2a6)}
+.dock{margin:auto 18px calc(18px + env(safe-area-inset-bottom));background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.65);border-radius:28px;padding:12px 18px;display:flex;justify-content:space-around}
+.dock .app-icon{font-size:12px}
+.dock .app-icon .glyph{width:56px;height:56px;font-size:27px}
+.page-head{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 10px}
+.page-head h1{font-size:22px;margin:0}
+.soon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.soon .glyph{width:88px;height:88px;border-radius:24px;display:grid;place-items:center;font-size:44px;box-shadow:0 8px 22px rgba(120,85,60,.18)}
+.soon h2{font-size:24px;margin:20px 0 8px}
+.soon p{color:var(--muted);font-size:16px;line-height:1.7;margin:0;max-width:300px}
+.set-body{flex:1;overflow-y:auto;padding:6px 16px 28px}
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.set-card h2{font-size:16px;margin:0 0 12px;color:#8a6a55}
+.set-row{display:flex;align-items:center;gap:12px}
+.set-row .who{flex:1;min-width:0}
+.set-row .who b{font-size:17px}
+.set-row .who div{color:var(--muted);font-size:13px;word-break:break-all;margin-top:2px}
+.wall-preview{height:120px;border-radius:16px;background:linear-gradient(160deg,#f7e8d8,#e8cdb8);background-size:cover;background-position:center;border:1px solid var(--line);margin-bottom:12px}
+.set-btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:#f5ece3;color:#8a6a55;font-size:16px;font-weight:700;margin-top:10px;text-align:center}
+.set-btn.danger{background:#fbeae6;color:#a34a3a}
+.set-note{color:var(--muted);font-size:13px;line-height:1.6;margin-top:10px}
 </style>
 </head>
 <body>
@@ -88,6 +140,7 @@ input{font-family:inherit}
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var LS_KEY='fam_auth_session_v1';
+var WALL_KEY='fam_wallpaper_v1';
 var app=document.getElementById('app');
 var ROLE_NAME={daughter:'葙葙',dad:'爸爸',mom:'媽媽'};
 var ROOMS={
@@ -97,8 +150,8 @@ var ROOMS={
   'family':{members:['daughter','dad','mom']}
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
-  summaries:{},reads:{},pollTimer:null,listTimer:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
-  audioCache:{},playing:null};
+  summaries:{},reads:{},pollTimer:null,listTimer:null,clockTimer:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
+  audioCache:{},avatarUrls:{},playing:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
@@ -166,15 +219,41 @@ function nameOf(role){
   var m=state.members[role];
   return (m&&m.display_name)||ROLE_NAME[role]||role;
 }
+function avatarInner(role){
+  var url=state.avatarUrls[role];
+  if(url)return '<img src="'+esc(url)+'" alt="">';
+  return esc(nameOf(role).slice(0,1));
+}
+function avatarHtml(role){
+  return '<div class="avatar av-'+role+'" data-avatar-role="'+role+'">'+avatarInner(role)+'</div>';
+}
+function refreshAvatars(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-avatar-role]'),function(el){
+    el.innerHTML=avatarInner(el.getAttribute('data-avatar-role'));
+  });
+}
+function loadAvatarUrls(){
+  var jobs=Object.keys(state.members).map(function(role){
+    var m=state.members[role];
+    if(!m.avatar_path||state.avatarUrls[role])return Promise.resolve();
+    return api('/storage/v1/object/sign/fam-voice/'+m.avatar_path,{method:'POST',body:{expiresIn:86400}})
+      .then(function(r){
+        if(r.status===200&&r.json&&r.json.signedURL){
+          state.avatarUrls[role]=SB_URL+'/storage/v1'+r.json.signedURL;
+        }
+      }).catch(function(){});
+  });
+  return Promise.all(jobs).then(refreshAvatars);
+}
 function roomTitle(room){
   if(room==='family')return'我們一家';
   var others=ROOMS[room].members.filter(function(r){return r!==myRole()});
   return nameOf(others[0]);
 }
 function roomAvatar(room){
-  if(room==='family')return{cls:'av-family',ch:'家'};
+  if(room==='family')return{cls:'av-family',ch:'家',role:null};
   var other=ROOMS[room].members.filter(function(r){return r!==myRole()})[0];
-  return{cls:'av-'+other,ch:nameOf(other).slice(0,1)};
+  return{cls:'av-'+other,ch:nameOf(other).slice(0,1),role:other};
 }
 function myRooms(){
   return Object.keys(ROOMS).filter(function(room){
@@ -283,20 +362,27 @@ function logout(){
 
 /* ---------- 進入後 ---------- */
 function loadMembers(){
-  return api('/rest/v1/fam_members?select=user_id,role,display_name').then(function(r){
+  function apply(r){
     if(r.status!==200||!Array.isArray(r.json))return false;
     state.members={};
     r.json.forEach(function(m){state.members[m.role]=m});
     var me=r.json.filter(function(m){return m.user_id===state.session.user_id})[0];
     state.member=me||null;
+    if(me)loadAvatarUrls();
     return !!me;
-  });
+  }
+  return api('/rest/v1/fam_members?select=user_id,role,display_name,avatar_path')
+    .then(function(r){
+      if(r.status===200)return apply(r);
+      /* avatar_path 欄位 SQL 還沒跑時，退回舊查詢，聊天照常 */
+      return api('/rest/v1/fam_members?select=user_id,role,display_name').then(apply);
+    });
 }
 function enterApp(){
   app.innerHTML='<div class="spin"></div><div class="empty">正在進小屋…</div>';
   return loadMembers().then(function(isMember){
     if(!isMember){showRedeem();return}
-    return loadSummaries().then(function(){showList()});
+    return loadSummaries().then(function(){showLock()});
   }).catch(function(){
     showAuth('login','連不上，檢查一下網路再登入一次');
   });
@@ -336,18 +422,225 @@ function previewText(m){
   var body=m.kind==='voice'?'語音訊息':(m.body||'');
   return who+'：'+body;
 }
+/* ---------- 手機外殼：鎖屏 / 桌面 / 佔位 / 設定 ---------- */
+var APPS=[
+  {id:'chat',name:'聊天',glyph:'💬',cls:'g-chat'},
+  {id:'music',name:'音樂',glyph:'🎵',cls:'g-music',soon:'之後可以在這裡邀爸爸或媽媽一起聽歌，正在做，快好了。'},
+  {id:'cinema',name:'影廳',glyph:'🎬',cls:'g-cinema',soon:'之後可以在這裡邀爸爸、媽媽，或三個人一起看，正在做，快好了。'},
+  {id:'moments',name:'朋友圈',glyph:'🌿',cls:'g-moments',soon:'之後可以在這裡分享一家人的日常，正在做，快好了。'},
+  {id:'notes',name:'備忘錄',glyph:'📝',cls:'g-notes',soon:'之後可以在這裡記一家人的大小事，正在做，快好了。'},
+  {id:'album',name:'相冊',glyph:'🖼',cls:'g-album',soon:'之後可以在這裡放一家人的照片，正在做，快好了。'},
+  {id:'settings',name:'設定',glyph:'⚙',cls:'g-settings'}
+];
+function wallpaper(){
+  try{
+    var w=localStorage.getItem(WALL_KEY);
+    return (w&&w.indexOf('data:image/')===0)?w:'';
+  }catch(e){return''}
+}
+function shellAttrs(){
+  var w=wallpaper();
+  return 'class="shell'+(w?' has-wall':'')+'"'
+    +(w?' style="background-image:url('+w+')"':'');
+}
+function clockText(){
+  var d=new Date();
+  return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function dateText(){
+  var d=new Date(),wk=['日','一','二','三','四','五','六'][d.getDay()];
+  return (d.getMonth()+1)+'月'+d.getDate()+'日 星期'+wk;
+}
+function unreadTotal(){
+  var n=0;
+  Object.keys(state.summaries).forEach(function(r){n+=(state.summaries[r].unread||0)});
+  return n;
+}
+function tickClock(){
+  var c=document.getElementById('shellClock');
+  if(c)c.textContent=clockText();
+  var dt=document.getElementById('shellDate');
+  if(dt)dt.textContent=dateText();
+}
+function showLock(){
+  stopPolling();state.view='lock';state.room=null;
+  app.innerHTML='<div '+shellAttrs()+'>'
+    +'<button class="lock" id="lockTap" aria-label="點一下進入葙葙小屋">'
+    +'<div class="lock-date" id="shellDate">'+dateText()+'</div>'
+    +'<div class="lock-clock" id="shellClock">'+clockText()+'</div>'
+    +'<div class="lock-home">葙葙小屋</div>'
+    +avatarHtml(myRole())
+    +'<div class="lock-who">'+esc(nameOf(myRole()))+'，歡迎回家</div>'
+    +'<div class="lock-spacer"></div>'
+    +'<div class="lock-tap">點一下進入</div>'
+    +'</button></div>';
+  document.getElementById('lockTap').onclick=function(){showDesktop()};
+  state.clockTimer=setInterval(tickClock,10000);
+}
+function appIcon(a){
+  var badge=(a.id==='chat'&&unreadTotal())?'<span class="badge">'+unreadTotal()+'</span>':'';
+  return '<button class="app-icon" data-app="'+a.id+'">'
+    +'<span class="glyph '+a.cls+'">'+a.glyph+badge+'</span>'+a.name+'</button>';
+}
+function openApp(id){
+  if(id==='chat'){
+    loadSummaries().then(showList).catch(showList);
+    return;
+  }
+  if(id==='settings'){showSettings();return}
+  var a=APPS.filter(function(x){return x.id===id})[0];
+  if(a)showPlaceholder(a);
+}
+function bindAppIcons(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-app]'),function(el){
+    el.onclick=function(){openApp(el.getAttribute('data-app'))};
+  });
+}
+function showDesktop(){
+  stopPolling();state.view='desktop';state.room=null;
+  var unread=unreadTotal();
+  app.innerHTML='<div '+shellAttrs()+'>'
+    +'<div class="statusbar"><span id="shellClock">'+clockText()+'</span><span>葙葙小屋</span></div>'
+    +'<div class="widget"><div class="set-row">'+avatarHtml(myRole())
+    +'<div class="who"><div class="w-date" id="shellDate">'+dateText()+'</div>'
+    +'<div class="w-hello">'+esc(nameOf(myRole()))+'，你好</div>'
+    +'<div class="w-sub">'+(unread?'有 '+unread+' 則新訊息，點「聊天」看看':'我們一家的小小手機')+'</div></div></div></div>'
+    +'<div class="icon-grid">'+APPS.map(appIcon).join('')+'</div>'
+    +'<div class="dock">'+appIcon(APPS[0])+appIcon(APPS[6])+'</div>'
+    +'</div>';
+  bindAppIcons();
+  state.clockTimer=setInterval(tickClock,10000);
+  loadSummaries().then(function(){
+    if(state.view==='desktop')showDesktopBadge();
+  }).catch(function(){});
+}
+function showDesktopBadge(){
+  /* 只更新未讀徽章與小部件文字，不重繪整個桌面，避免閃爍 */
+  var unread=unreadTotal();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-app="chat"] .glyph'),function(g){
+    var b=g.querySelector('.badge');
+    if(unread&&!b){
+      var s=document.createElement('span');s.className='badge';s.textContent=unread;g.appendChild(s);
+    }else if(unread&&b){b.textContent=unread}
+    else if(b){b.remove()}
+  });
+  var sub=document.querySelector('.widget .w-sub');
+  if(sub)sub.textContent=unread?'有 '+unread+' 則新訊息，點「聊天」看看':'我們一家的小小手機';
+}
+function showPlaceholder(a){
+  stopPolling();state.view='placeholder';state.room=null;
+  app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button>'
+    +'<h1>'+esc(a.name)+'</h1></div>'
+    +'<div class="soon"><div class="glyph '+a.cls+'">'+a.glyph+'</div>'
+    +'<h2>快好了</h2><p>'+esc(a.soon||'正在做，快好了。')+'</p></div>';
+  document.getElementById('btnBack').onclick=function(){showDesktop()};
+}
+function uploadAvatar(file){
+  var msg=document.getElementById('avatarMsg');
+  function fail(t){if(msg)msg.textContent=t}
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var side=Math.min(img.width,img.height),size=256;
+      var c=document.createElement('canvas');c.width=size;c.height=size;
+      c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+      c.toBlob(function(blob){
+        if(!blob)return fail('這張圖處理不了，換一張試試');
+        var path='avatars/'+state.session.user_id+'/'+Date.now()+'.jpg';
+        if(msg)msg.textContent='頭像上傳中…';
+        ensureFresh().then(function(s){
+          return req('/storage/v1/object/fam-voice/'+path,{
+            method:'POST',token:s.access_token,json:false,rawBody:blob});
+        }).then(function(r){
+          if(r.status!==200&&r.status!==201)throw new Error('upload');
+          return api('/rest/v1/fam_members?user_id=eq.'+encodeURIComponent(state.session.user_id),
+            {method:'PATCH',prefer:'return=representation',body:{avatar_path:path}});
+        }).then(function(r){
+          if(r.status!==200||!Array.isArray(r.json)||!r.json.length){
+            return fail('頭像還沒開通，請葙葙先貼頭像設定那段 SQL 再試');
+          }
+          state.member.avatar_path=path;
+          if(state.members[myRole()])state.members[myRole()].avatar_path=path;
+          state.avatarUrls[myRole()]=c.toDataURL('image/jpeg',0.85);
+          refreshAvatars();
+          if(msg)msg.textContent='換好了，家人都看得到新頭像';
+        }).catch(function(){fail('頭像沒傳上去，檢查一下網路再試一次')});
+      },'image/jpeg',0.85);
+    };
+    img.onerror=function(){fail('這張圖讀不出來，換一張試試')};
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function showSettings(){
+  stopPolling();state.view='settings';state.room=null;
+  var w=wallpaper();
+  app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button><h1>設定</h1></div>'
+    +'<div class="set-body">'
+    +'<div class="set-card"><h2>目前帳號</h2><div class="set-row">'
+    +avatarHtml(myRole())
+    +'<div class="who"><b>'+esc(nameOf(myRole()))+'</b><div>'+esc(state.session.email)+'</div></div>'
+    +'</div>'
+    +'<label class="set-btn" for="avatarInput">換我的頭像</label>'
+    +'<input id="avatarInput" type="file" accept="image/*" style="display:none">'
+    +'<div class="set-note" id="avatarMsg">只能換自己的頭像，換好家人都看得到。</div></div>'
+    +'<div class="set-card"><h2>桌面壁紙</h2>'
+    +'<div class="wall-preview"'+(w?' style="background-image:url('+w+')"':'')+'></div>'
+    +'<label class="set-btn" for="wallInput">換一張壁紙</label>'
+    +'<input id="wallInput" type="file" accept="image/*" style="display:none">'
+    +(w?'<button class="set-btn" id="wallReset">恢復預設壁紙</button>':'')
+    +'<div class="set-note">壁紙只存在這台手機裡，不會傳給家人，每個人可以放自己喜歡的。</div></div>'
+    +'<div class="set-card"><h2>小屋</h2>'
+    +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
+    +'<button class="set-btn danger" id="btnLogout">登出</button></div>'
+    +'</div>';
+  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  document.getElementById('btnLock').onclick=function(){showLock()};
+  document.getElementById('btnLogout').onclick=function(){
+    if(confirm('確定要登出嗎？'))logout();
+  };
+  var reset=document.getElementById('wallReset');
+  if(reset)reset.onclick=function(){
+    try{localStorage.removeItem(WALL_KEY)}catch(e){}
+    showSettings();
+  };
+  document.getElementById('avatarInput').onchange=function(){
+    var f=this.files&&this.files[0];
+    if(f)uploadAvatar(f);
+  };
+  document.getElementById('wallInput').onchange=function(){
+    var f=this.files&&this.files[0];
+    if(!f)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        var max=1080,scale=Math.min(1,max/Math.max(img.width,img.height));
+        var c=document.createElement('canvas');
+        c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        try{
+          localStorage.setItem(WALL_KEY,c.toDataURL('image/jpeg',0.82));
+          showSettings();
+        }catch(e){alert('這張圖太大了，換一張小一點的試試')}
+      };
+      img.onerror=function(){alert('這張圖讀不出來，換一張試試')};
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(f);
+  };
+}
 function showList(){
   stopPolling();state.view='list';state.room=null;
   var rooms=myRooms();
-  var html='<div class="topbar"><div><h1>葙葙小屋</h1><div class="sub">我們一家的小小聊天室</div></div></div>'
-    +'<div class="account"><div class="avatar av-'+myRole()+'">'+esc(nameOf(myRole()).slice(0,1))+'</div>'
-    +'<div class="who"><b>'+esc(nameOf(myRole()))+'</b><div>'+esc(state.session.email)+'</div></div>'
-    +'<button class="logout" id="btnLogout">登出</button></div>'
+  var html='<div class="page-head"><button class="back" id="btnDesktop">‹</button>'
+    +'<div><h1>聊天</h1><div class="sub" style="color:var(--muted);font-size:13px">葙葙小屋</div></div></div>'
     +'<div class="rooms">';
   rooms.forEach(function(room){
     var av=roomAvatar(room),sum=state.summaries[room]||{};
     html+='<button class="room" data-room="'+room+'">'
-      +'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>'
+      +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
       +'<div class="mid"><div class="name">'+esc(roomTitle(room))+'</div>'
       +'<div class="last">'+esc(previewText(sum.last))+'</div></div>'
       +'<div class="side"><div class="time">'+(sum.last?fmtTime(sum.last.created_at):'')+'</div>'
@@ -356,9 +649,7 @@ function showList(){
   });
   html+='</div>';
   app.innerHTML=html;
-  document.getElementById('btnLogout').onclick=function(){
-    if(confirm('確定要登出嗎？'))logout();
-  };
+  document.getElementById('btnDesktop').onclick=function(){showDesktop()};
   Array.prototype.forEach.call(document.querySelectorAll('.room'),function(el){
     el.onclick=function(){openRoom(el.getAttribute('data-room'))};
   });
@@ -373,7 +664,7 @@ function openRoom(room){
   stopPolling();state.view='room';state.room=room;state.messages=[];state.lastId=0;
   var av=roomAvatar(room);
   app.innerHTML='<div class="chat-head"><button class="back" id="btnBack">‹</button>'
-    +'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>'
+    +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
     +'<div><b>'+esc(roomTitle(room))+'</b><div class="sub">'
     +(room==='family'?'葙葙、爸爸、媽媽':'一對一聊天')+'</div></div></div>'
     +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
@@ -432,7 +723,7 @@ function renderMessages(scrollBottom){
       inner=esc(m.body||'');
     }
     html+='<div class="row'+(mine?' me':'')+'">'
-      +'<div class="avatar av-'+role+'">'+esc(nameOf(role).slice(0,1))+'</div>'
+      +avatarHtml(role)
       +'<div class="msgwrap"><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
       +'<div class="bubble">'+inner+'</div></div>'
       +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
@@ -568,7 +859,8 @@ function playVoice(path,el){
 function stopPolling(){
   if(state.pollTimer)clearInterval(state.pollTimer);
   if(state.listTimer)clearInterval(state.listTimer);
-  state.pollTimer=null;state.listTimer=null;
+  if(state.clockTimer)clearInterval(state.clockTimer);
+  state.pollTimer=null;state.listTimer=null;state.clockTimer=null;
 }
 
 /* ---------- 開機 ---------- */
