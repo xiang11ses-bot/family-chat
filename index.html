@@ -130,6 +130,66 @@ input{font-family:inherit}
 .set-btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:#f5ece3;color:#8a6a55;font-size:16px;font-weight:700;margin-top:10px;text-align:center}
 .set-btn.danger{background:#fbeae6;color:#a34a3a}
 .set-note{color:var(--muted);font-size:13px;line-height:1.6;margin-top:10px}
+
+/* phase2.5: 整體縮小 + 四個聊天 App 皮膚 */
+html,body{font-size:15px}
+.auth-card{padding:22px 18px;border-radius:20px}.auth-title{font-size:24px}.auth-moon{font-size:24px}
+.tabs button{padding:9px;font-size:15px}.field input{padding:11px 12px;font-size:16px;border-radius:11px}
+.primary{padding:12px;font-size:16px;border-radius:12px}
+.page-head{padding:calc(10px + env(safe-area-inset-top)) 12px 8px;gap:9px}.page-head h1{font-size:18px}
+.back{width:36px;height:36px;border-radius:11px;font-size:17px}
+.rooms{padding:0 10px 16px}.room{gap:11px;border-radius:15px;padding:11px 12px;margin-bottom:9px}
+.avatar{width:44px;height:44px;font-size:17px}.room .name{font-size:16px}.room .last{font-size:13px}
+.badge{min-width:19px;padding:1px 6px;font-size:11px;margin-top:4px}
+.chat-head{gap:8px;padding:9px 11px 8px}.chat-head .avatar{width:36px;height:36px;font-size:15px}.chat-head b{font-size:16px}
+.messages{padding:11px 11px 8px}.row{gap:6px;margin:6px 0}.row .avatar{width:30px;height:30px;font-size:12px}
+.bubble{padding:8px 11px;border-radius:15px;font-size:15px;line-height:1.45}
+.sender{font-size:11px}.voice-btn{font-size:15px;min-width:96px}.voice-btn .play{width:28px;height:28px;font-size:12px}
+.composer{gap:7px;padding:7px 9px calc(7px + env(safe-area-inset-bottom))}
+.composer input{padding:10px 13px;font-size:16px}.send{padding:0 15px;font-size:15px}.mic{width:41px;font-size:18px}
+.rec-bar{padding:7px 12px;font-size:14px}.empty{padding:32px 16px;font-size:14px}
+.lock{padding:calc(26px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.lock-date{font-size:15px}.lock-clock{font-size:60px}.lock-home{font-size:18px;margin-top:12px}
+.lock .avatar{width:60px;height:60px;font-size:24px;margin-top:16px}.lock-who{font-size:14px}
+.lock-tap{font-size:15px;padding:10px 24px}
+.statusbar{padding:calc(10px + env(safe-area-inset-top)) 18px 2px;font-size:14px}
+.widget{margin:10px 14px 4px;border-radius:19px;padding:13px 15px}
+.widget .w-date{font-size:12px}.widget .w-hello{font-size:18px}.widget .w-sub{font-size:13px}
+.widget .set-row .avatar{width:42px;height:42px}
+.icon-grid{gap:15px 6px;padding:16px 14px}
+.app-icon{gap:5px;font-size:12.5px}.app-icon .glyph{width:53px;height:53px;border-radius:14px;font-size:25px}
+.dock{margin:auto 14px calc(13px + env(safe-area-inset-bottom));border-radius:23px;padding:9px 14px}
+.dock .app-icon .glyph{width:48px;height:48px;font-size:23px}
+.soon .glyph{width:70px;height:70px;border-radius:19px;font-size:35px}.soon h2{font-size:20px}.soon p{font-size:15px}
+.set-body{padding:4px 12px 22px}.set-card{border-radius:16px;padding:14px;margin-bottom:11px}
+.set-card h2{font-size:14px}.set-row .who b{font-size:15px}.wall-preview{height:96px}
+.set-btn{padding:11px;border-radius:11px;font-size:15px}
+.g-wechat{background:linear-gradient(145deg,#2fbf5a,#07c160);color:#fff}
+.g-moru{background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(196,214,232,.75));color:#5a7186;backdrop-filter:blur(6px)}
+.g-ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);color:#fff}
+.g-imessage{background:linear-gradient(145deg,#5ac8fa,#0a84ff);color:#fff}
+.chat-skin{flex:1;display:flex;flex-direction:column;min-height:0}
+.skin-wechat{background:#ededed}.skin-wechat .chat-head{background:#ededed;border-bottom-color:#dcdcdc}
+.skin-wechat .bubble{background:#fff;border-color:#e2e2e2;border-radius:6px;position:relative}
+.skin-wechat .row.me .bubble{background:#95ec69;border-color:#95ec69;border-radius:6px}
+.skin-wechat .composer{background:#f7f7f7}.skin-wechat .composer input{background:#fff;border-radius:6px}
+.skin-wechat .send{background:#07c160;border-radius:6px}
+.skin-moru{background:linear-gradient(165deg,#dfe9f2,#f3e9e4 60%,#e9e2f0)}
+.skin-moru .chat-head{background:rgba(255,255,255,.45);backdrop-filter:blur(10px);border-bottom-color:rgba(255,255,255,.6)}
+.skin-moru .bubble{background:rgba(255,255,255,.5);border-color:rgba(255,255,255,.65);backdrop-filter:blur(8px);border-radius:17px}
+.skin-moru .row.me .bubble{background:rgba(180,205,228,.55);border-color:rgba(255,255,255,.65)}
+.skin-moru .composer{background:rgba(255,255,255,.45);backdrop-filter:blur(10px)}
+.skin-ig{background:#fff}.skin-ig .chat-head{background:#fff}
+.skin-ig .bubble{background:#efefef;border-color:#efefef;border-radius:19px}
+.skin-ig .row.me .bubble{background:linear-gradient(45deg,#a83bd8,#e0407a);border-color:transparent;color:#fff}
+.skin-ig .row.me .voice-btn{color:#fff}.skin-ig .send{background:#0095f6}
+.skin-imessage{background:#fff}.skin-imessage .chat-head{background:#f6f6f6}
+.skin-imessage .bubble{background:#e9e9eb;border-color:#e9e9eb;border-radius:18px}
+.skin-imessage .row.me .bubble{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.skin-imessage .row.me .voice-btn{color:#fff}.skin-imessage .send{background:#0a84ff}
+.list-wechat{background:#ededed}.list-moru{background:linear-gradient(165deg,#dfe9f2,#f3e9e4)}
+.list-ig,.list-imessage{background:#fff}
+.notice{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted);line-height:1.7;font-size:15px}
 </style>
 </head>
 <body>
@@ -150,7 +210,7 @@ var ROOMS={
   'family':{members:['daughter','dad','mom']}
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
-  summaries:{},reads:{},pollTimer:null,listTimer:null,clockTimer:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
+  summaries:{},reads:{},channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
   audioCache:{},avatarUrls:{},playing:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -387,25 +447,52 @@ function enterApp(){
     showAuth('login','連不上，檢查一下網路再登入一次');
   });
 }
+function sumKey(channel,room){return channel+'|'+room}
+function unreadFor(channel){
+  var n=0;
+  myRooms().forEach(function(room){
+    var s=state.summaries[sumKey(channel,room)];
+    if(s)n+=(s.unread||0);
+  });
+  return n;
+}
 function loadSummaries(){
-  return Promise.all([
-    api('/rest/v1/fam_messages?select=id,room,sender,kind,body,created_at&order=id.desc&limit=200'),
-    api('/rest/v1/fam_reads?select=room,last_read_id&user_id=eq.'+encodeURIComponent(state.session.user_id))
-  ]).then(function(rs){
-    var msgs=(rs[0].status===200&&Array.isArray(rs[0].json))?rs[0].json:[];
+  var uid=encodeURIComponent(state.session.user_id);
+  function build(msgs,reads,withChannel){
     state.reads={};
-    if(rs[1].status===200&&Array.isArray(rs[1].json)){
-      rs[1].json.forEach(function(x){state.reads[x.room]=x.last_read_id});
-    }
+    reads.forEach(function(x){state.reads[sumKey(withChannel?x.channel:'wechat',x.room)]=x.last_read_id});
     state.summaries={};
-    myRooms().forEach(function(room){
-      var inRoom=msgs.filter(function(m){return m.room===room});
-      var last=inRoom[0]||null;
-      var readId=state.reads[room]||0;
-      var unread=inRoom.filter(function(m){
-        return m.sender!==state.session.user_id&&m.id>readId;
-      }).length;
-      state.summaries[room]={last:last,unread:unread};
+    ['wechat','moru','ig','imessage'].forEach(function(channel){
+      myRooms().forEach(function(room){
+        var inRoom=msgs.filter(function(m){
+          return m.room===room&&((withChannel?m.channel:'wechat')===channel);
+        });
+        var last=inRoom[0]||null;
+        var readId=state.reads[sumKey(channel,room)]||0;
+        var unread=inRoom.filter(function(m){
+          return m.sender!==state.session.user_id&&m.id>readId;
+        }).length;
+        state.summaries[sumKey(channel,room)]={last:last,unread:unread};
+      });
+    });
+  }
+  return Promise.all([
+    api('/rest/v1/fam_messages?select=id,room,channel,sender,kind,body,created_at&order=id.desc&limit=400'),
+    api('/rest/v1/fam_reads?select=room,channel,last_read_id&user_id=eq.'+uid)
+  ]).then(function(rs){
+    if(rs[0].status===200&&rs[1].status===200){
+      state.channelReady=true;
+      build(Array.isArray(rs[0].json)?rs[0].json:[],Array.isArray(rs[1].json)?rs[1].json:[],true);
+      return;
+    }
+    /* channel 欄位 SQL 還沒跑：退回舊查詢，微信照常，其他 App 顯示提示 */
+    state.channelReady=false;
+    return Promise.all([
+      api('/rest/v1/fam_messages?select=id,room,sender,kind,body,created_at&order=id.desc&limit=200'),
+      api('/rest/v1/fam_reads?select=room,last_read_id&user_id=eq.'+uid)
+    ]).then(function(old){
+      build((old[0].status===200&&Array.isArray(old[0].json))?old[0].json:[],
+            (old[1].status===200&&Array.isArray(old[1].json))?old[1].json:[],false);
     });
   });
 }
@@ -423,8 +510,17 @@ function previewText(m){
   return who+'：'+body;
 }
 /* ---------- 手機外殼：鎖屏 / 桌面 / 佔位 / 設定 ---------- */
+var CHANNELS={
+  wechat:{name:'微信',glyph:'💬',cls:'g-wechat'},
+  moru:{name:'moru',glyph:'🫧',cls:'g-moru'},
+  ig:{name:'Instagram',glyph:'◎',cls:'g-ig'},
+  imessage:{name:'iMessage',glyph:'💬',cls:'g-imessage'}
+};
 var APPS=[
-  {id:'chat',name:'聊天',glyph:'💬',cls:'g-chat'},
+  {id:'wechat',name:'微信',glyph:'💬',cls:'g-wechat',chat:true},
+  {id:'moru',name:'moru',glyph:'🫧',cls:'g-moru',chat:true},
+  {id:'ig',name:'Instagram',glyph:'◎',cls:'g-ig',chat:true},
+  {id:'imessage',name:'iMessage',glyph:'💬',cls:'g-imessage',chat:true},
   {id:'music',name:'音樂',glyph:'🎵',cls:'g-music',soon:'之後可以在這裡邀爸爸或媽媽一起聽歌，正在做，快好了。'},
   {id:'cinema',name:'影廳',glyph:'🎬',cls:'g-cinema',soon:'之後可以在這裡邀爸爸、媽媽，或三個人一起看，正在做，快好了。'},
   {id:'moments',name:'朋友圈',glyph:'🌿',cls:'g-moments',soon:'之後可以在這裡分享一家人的日常，正在做，快好了。'},
@@ -453,7 +549,7 @@ function dateText(){
 }
 function unreadTotal(){
   var n=0;
-  Object.keys(state.summaries).forEach(function(r){n+=(state.summaries[r].unread||0)});
+  ['wechat','moru','ig','imessage'].forEach(function(c){n+=unreadFor(c)});
   return n;
 }
 function tickClock(){
@@ -478,13 +574,14 @@ function showLock(){
   state.clockTimer=setInterval(tickClock,10000);
 }
 function appIcon(a){
-  var badge=(a.id==='chat'&&unreadTotal())?'<span class="badge">'+unreadTotal()+'</span>':'';
+  var badge=(a.chat&&unreadFor(a.id))?'<span class="badge">'+unreadFor(a.id)+'</span>':'';
   return '<button class="app-icon" data-app="'+a.id+'">'
     +'<span class="glyph '+a.cls+'">'+a.glyph+badge+'</span>'+a.name+'</button>';
 }
 function openApp(id){
-  if(id==='chat'){
-    loadSummaries().then(showList).catch(showList);
+  if(CHANNELS[id]){
+    state.channel=id;
+    loadSummaries().then(function(){showList(id)}).catch(function(){showList(id)});
     return;
   }
   if(id==='settings'){showSettings();return}
@@ -504,9 +601,9 @@ function showDesktop(){
     +'<div class="widget"><div class="set-row">'+avatarHtml(myRole())
     +'<div class="who"><div class="w-date" id="shellDate">'+dateText()+'</div>'
     +'<div class="w-hello">'+esc(nameOf(myRole()))+'，你好</div>'
-    +'<div class="w-sub">'+(unread?'有 '+unread+' 則新訊息，點「聊天」看看':'我們一家的小小手機')+'</div></div></div></div>'
+    +'<div class="w-sub">'+(unread?'有 '+unread+' 則新訊息，點聊天 App 看看':'我們一家的小小手機')+'</div></div></div></div>'
     +'<div class="icon-grid">'+APPS.map(appIcon).join('')+'</div>'
-    +'<div class="dock">'+appIcon(APPS[0])+appIcon(APPS[6])+'</div>'
+    +'<div class="dock">'+appIcon(APPS[0])+appIcon(APPS[APPS.length-1])+'</div>'
     +'</div>';
   bindAppIcons();
   state.clockTimer=setInterval(tickClock,10000);
@@ -515,17 +612,19 @@ function showDesktop(){
   }).catch(function(){});
 }
 function showDesktopBadge(){
-  /* 只更新未讀徽章與小部件文字，不重繪整個桌面，避免閃爍 */
-  var unread=unreadTotal();
-  Array.prototype.forEach.call(document.querySelectorAll('[data-app="chat"] .glyph'),function(g){
-    var b=g.querySelector('.badge');
-    if(unread&&!b){
-      var s=document.createElement('span');s.className='badge';s.textContent=unread;g.appendChild(s);
-    }else if(unread&&b){b.textContent=unread}
-    else if(b){b.remove()}
+  ['wechat','moru','ig','imessage'].forEach(function(channel){
+    var unread=unreadFor(channel);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-app="'+channel+'"] .glyph'),function(g){
+      var b=g.querySelector('.badge');
+      if(unread&&!b){
+        var s=document.createElement('span');s.className='badge';s.textContent=unread;g.appendChild(s);
+      }else if(unread&&b){b.textContent=unread}
+      else if(b){b.remove()}
+    });
   });
+  var total=unreadTotal();
   var sub=document.querySelector('.widget .w-sub');
-  if(sub)sub.textContent=unread?'有 '+unread+' 則新訊息，點「聊天」看看':'我們一家的小小手機';
+  if(sub)sub.textContent=total?'有 '+total+' 則新訊息，點聊天 App 看看':'我們一家的小小手機';
 }
 function showPlaceholder(a){
   stopPolling();state.view='placeholder';state.room=null;
@@ -631,14 +730,26 @@ function showSettings(){
     reader.readAsDataURL(f);
   };
 }
-function showList(){
+function showList(channel){
+  channel=channel||state.channel||'wechat';
+  state.channel=channel;
   stopPolling();state.view='list';state.room=null;
+  var meta=CHANNELS[channel];
+  if(channel!=='wechat'&&state.channelReady===false){
+    app.innerHTML='<div class="chat-skin skin-'+channel+'">'
+      +'<div class="page-head"><button class="back" id="btnDesktop">‹</button>'
+      +'<div><h1>'+esc(meta.name)+'</h1></div></div>'
+      +'<div class="notice">這個 App 快好了<br>請葙葙先貼一段設定，四個聊天 App 就能各聊各的。<br>在那之前，微信可以照常聊天。</div></div>';
+    document.getElementById('btnDesktop').onclick=function(){showDesktop()};
+    return;
+  }
   var rooms=myRooms();
-  var html='<div class="page-head"><button class="back" id="btnDesktop">‹</button>'
-    +'<div><h1>聊天</h1><div class="sub" style="color:var(--muted);font-size:13px">葙葙小屋</div></div></div>'
+  var html='<div class="chat-skin skin-'+channel+' list-'+channel+'">'
+    +'<div class="page-head"><button class="back" id="btnDesktop">‹</button>'
+    +'<div><h1>'+esc(meta.name)+'</h1><div class="sub" style="color:var(--muted);font-size:12px">葙葙小屋</div></div></div>'
     +'<div class="rooms">';
   rooms.forEach(function(room){
-    var av=roomAvatar(room),sum=state.summaries[room]||{};
+    var av=roomAvatar(room),sum=state.summaries[sumKey(channel,room)]||{};
     html+='<button class="room" data-room="'+room+'">'
       +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
       +'<div class="mid"><div class="name">'+esc(roomTitle(room))+'</div>'
@@ -647,23 +758,26 @@ function showList(){
       +(sum.unread?'<span class="badge">'+sum.unread+'</span>':'')
       +'</div></button>';
   });
-  html+='</div>';
+  html+='</div></div>';
   app.innerHTML=html;
   document.getElementById('btnDesktop').onclick=function(){showDesktop()};
   Array.prototype.forEach.call(document.querySelectorAll('.room'),function(el){
-    el.onclick=function(){openRoom(el.getAttribute('data-room'))};
+    el.onclick=function(){openRoom(el.getAttribute('data-room'),channel)};
   });
   state.listTimer=setInterval(function(){
-    if(state.view!=='list')return;
-    loadSummaries().then(function(){if(state.view==='list')showList()}).catch(function(){});
+    if(state.view!=='list'||state.channel!==channel)return;
+    loadSummaries().then(function(){
+      if(state.view==='list'&&state.channel===channel)showList(channel);
+    }).catch(function(){});
   },5000);
 }
 
 /* ---------- 聊天室 ---------- */
-function openRoom(room){
+function openRoom(room,channel){
+  channel=channel||state.channel||'wechat';state.channel=channel;
   stopPolling();state.view='room';state.room=room;state.messages=[];state.lastId=0;
   var av=roomAvatar(room);
-  app.innerHTML='<div class="chat-head"><button class="back" id="btnBack">‹</button>'
+  app.innerHTML='<div class="chat-skin skin-'+channel+'"><div class="chat-head"><button class="back" id="btnBack">‹</button>'
     +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
     +'<div><b>'+esc(roomTitle(room))+'</b><div class="sub">'
     +(room==='family'?'葙葙、爸爸、媽媽':'一對一聊天')+'</div></div></div>'
@@ -671,9 +785,9 @@ function openRoom(room){
     +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
     +'<div class="composer"><button class="mic" id="btnMic" title="語音">🎙</button>'
     +'<input id="txtInput" type="text" placeholder="輸入訊息" autocomplete="off">'
-    +'<button class="send" id="btnSend">送出</button></div>';
+    +'<button class="send" id="btnSend">送出</button></div></div>';
   document.getElementById('btnBack').onclick=function(){
-    loadSummaries().then(showList).catch(showList);
+    loadSummaries().then(function(){showList(channel)}).catch(function(){showList(channel)});
   };
   document.getElementById('btnSend').onclick=sendText;
   document.getElementById('txtInput').onkeydown=function(e){if(e.key==='Enter')sendText()};
@@ -684,8 +798,9 @@ function openRoom(room){
   },2000);
 }
 function fetchMessages(first){
-  var q='/rest/v1/fam_messages?select=id,room,sender,kind,body,audio_path,duration_sec,created_at'
+  var q='/rest/v1/fam_messages?select=id,room,'+(state.channelReady?'channel,':'')+'sender,kind,body,audio_path,duration_sec,created_at'
     +'&room=eq.'+encodeURIComponent(state.room)
+    +(state.channelReady?'&channel=eq.'+encodeURIComponent(state.channel):'')
     +(first?'&order=id.desc&limit=100':'&id=gt.'+state.lastId+'&order=id.asc&limit=100');
   return api(q).then(function(r){
     if(r.status!==200||!Array.isArray(r.json))return;
@@ -736,15 +851,17 @@ function renderMessages(scrollBottom){
 }
 function markRead(){
   if(state.view!=='room'||!state.lastId)return Promise.resolve();
-  if(state.reads[state.room]===state.lastId)return Promise.resolve();
-  state.reads[state.room]=state.lastId;
+  var rk=sumKey(state.channel,state.room);
+  if(state.reads[rk]===state.lastId)return Promise.resolve();
+  state.reads[rk]=state.lastId;
   return api('/rest/v1/fam_reads',{method:'POST',
     prefer:'resolution=merge-duplicates',
-    body:{user_id:state.session.user_id,room:state.room,last_read_id:state.lastId}})
+    body:(function(b){if(state.channelReady)b.channel=state.channel;return b})({user_id:state.session.user_id,room:state.room,last_read_id:state.lastId})})
     .catch(function(){});
 }
 function insertMessage(payload){
   payload.room=state.room;
+  if(state.channelReady)payload.channel=state.channel;
   payload.sender=state.session.user_id;
   return api('/rest/v1/fam_messages',{method:'POST',prefer:'return=representation',body:payload})
     .then(function(r){
