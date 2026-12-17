@@ -58,7 +58,9 @@ input{font-family:inherit}
 .row{display:flex;gap:8px;margin:8px 0;align-items:flex-end}
 .row.me{flex-direction:row-reverse}
 .row .avatar{width:34px;height:34px;font-size:14px}
-.bubble{max-width:74%;padding:12px 15px;border-radius:19px;font-size:16.5px;line-height:1.5;word-break:break-word;background:var(--bubble-them);border:1px solid var(--line);border-bottom-left-radius:6px}
+.row .msgwrap{max-width:74%;min-width:0}
+.bubble{max-width:100%;width:fit-content;padding:12px 15px;border-radius:19px;font-size:16.5px;line-height:1.5;word-break:break-word;background:var(--bubble-them);border:1px solid var(--line);border-bottom-left-radius:6px}
+.row.me .bubble{margin-left:auto}
 .row.me .bubble{background:var(--bubble-me);border-color:#ecd3ba;border-bottom-left-radius:19px;border-bottom-right-radius:6px}
 .sender{font-size:12px;color:var(--muted);margin:0 4px 3px}
 .row.me .sender{text-align:right}
@@ -431,7 +433,7 @@ function renderMessages(scrollBottom){
     }
     html+='<div class="row'+(mine?' me':'')+'">'
       +'<div class="avatar av-'+role+'">'+esc(nameOf(role).slice(0,1))+'</div>'
-      +'<div><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
+      +'<div class="msgwrap"><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
       +'<div class="bubble">'+inner+'</div></div>'
       +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
   });
