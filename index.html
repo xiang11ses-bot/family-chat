@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-9">
-<!-- FAM_VERSION:20261217-9 -->
+<meta name="fam-version" content="20261217-11">
+<!-- FAM_VERSION:20261217-11 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -269,6 +269,7 @@ html,body{font-size:15px}
 .mall-item .p-desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;min-height:34px}
 .mall-item .p-price{color:#c96a2e;font-weight:800;margin:7px 0 9px}
 .mall-item button{width:100%;border:0;border-radius:11px;padding:10px;background:#e56b8c;color:#fff;font-weight:700;font-size:14.5px}
+.balance-set{display:flex;gap:9px;margin:0 0 12px}.balance-set input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}.balance-set button{border:0;border-radius:12px;padding:0 16px;background:#d97f36;color:#fff;font-weight:800}.mall-recipient{display:flex;align-items:center;gap:9px;margin:0 2px 11px;font-size:14px;color:var(--muted)}.mall-recipient select{flex:1;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:15px;font-family:inherit}
 .sec-title{font-size:16px;font-weight:800;margin:18px 2px 10px}
 .swatch-row{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 6px}
 .swatch{width:42px;height:42px;border-radius:13px;border:2px solid transparent;padding:0}
@@ -283,6 +284,56 @@ html,body{font-size:15px}
 .icon-set-row label,.icon-set-row button{border:0;background:#f5ece3;color:#8a6a55;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer}
 .set-select{width:100%;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fdfaf7;font-size:15px;font-family:inherit;margin:4px 0 9px}
 .set-textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fdfaf7;font-size:13.5px;font-family:ui-monospace,monospace;min-height:64px}
+
+/* 微信四分頁（跟自用站一樣：微信/通訊錄/發現/我，錢包商城在微信裡） */
+.wx-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#ededed}
+.wx-topbar{position:relative;display:flex;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#ededed;border-bottom:1px solid #dcdcdc}
+.wx-topbar h1{font-size:17px;margin:0;font-weight:600}
+.wx-topbar .back{position:absolute;left:10px;background:transparent;width:36px;height:36px;font-size:22px;color:#333}
+.wx-topbar .wx-plus{position:absolute;right:12px;border:0;background:transparent;font-size:22px;color:#333;width:36px;height:36px}
+.wx-scroll{flex:1;overflow-y:auto;min-height:0}
+.wx-room{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #e6e6e6;padding:11px 14px}
+.wx-room .avatar{width:48px;height:48px;border-radius:7px;font-size:19px}
+.wx-room .mid{flex:1;min-width:0}
+.wx-room .name{font-size:16px;color:#111}
+.wx-room .last{color:#999;font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-room .side{text-align:right;flex:none}
+.wx-room .time{color:#b2b2b2;font-size:11.5px}
+.wx-room .badge{background:#fa5151}
+.wx-tabbar{display:flex;background:#f7f7f7;border-top:1px solid #dcdcdc;padding-bottom:env(safe-area-inset-bottom)}
+.wx-tabbar button{flex:1;border:0;background:transparent;padding:7px 0 6px;font-size:11.5px;color:#666;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.wx-tabbar .wico{font-size:21px;line-height:1.15}
+.wx-tabbar button.on{color:#07c160}
+.wx-tabbar .badge{position:absolute;top:3px;right:calc(50% - 22px);margin:0;background:#fa5151}
+.wx-group-label{padding:14px 14px 6px;color:#888;font-size:13px}
+.wx-cell{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #e6e6e6;padding:14px;font-size:16px;color:#111}
+.wx-cell .c-ico{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;font-size:17px;color:#fff;flex:none}
+.wx-cell .c-name{flex:1}
+.wx-cell .c-sub{color:#999;font-size:13.5px}
+.wx-cell .c-chev{color:#c7c7cc;font-size:17px}
+.wx-gap{height:10px}
+.wx-profile{display:flex;align-items:center;gap:14px;background:#fff;padding:26px 16px 22px}
+.wx-profile .avatar{width:62px;height:62px;border-radius:9px;font-size:25px}
+.wx-profile .p-name{font-size:21px;font-weight:600;color:#111}
+.wx-profile .p-sub{color:#999;font-size:13px;margin-top:4px;word-break:break-all}
+.skin-wechat .chat-head{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+.skin-wechat .chat-head .back{background:transparent;color:#333;font-size:22px;width:36px;height:36px}
+.skin-wechat .chat-head .avatar,.skin-wechat .chat-head .sub{display:none}
+.skin-wechat .chat-head .wx-head-title{text-align:center}
+.skin-wechat .chat-head b{font-size:16.5px;font-weight:600;color:#111}
+.wx-dots{border:0;background:transparent;font-size:19px;letter-spacing:1px;color:#333;width:38px;height:36px}
+.wx-menu{position:absolute;top:calc(52px + env(safe-area-inset-top));right:10px;background:#4c4c4c;border-radius:9px;z-index:50;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wx-menu button{display:block;width:100%;border:0;background:transparent;color:#fff;font-size:14.5px;padding:12px 20px;text-align:left;border-bottom:1px solid rgba(255,255,255,.14)}
+.wx-menu button:last-child{border-bottom:0}
+.skin-wechat .bubble{position:relative}
+.skin-wechat .row:not(.me) .bubble::before{content:"";position:absolute;left:-5px;top:12px;border:5px solid transparent;border-right-color:#fff;border-left:0}
+.skin-wechat .row.me .bubble::after{content:"";position:absolute;right:-5px;top:12px;border:5px solid transparent;border-left-color:#95ec69;border-right:0}
+.skin-wechat .sender{color:#999}
+.skin-wechat .composer{align-items:center}
+.skin-wechat .plus-btn{background:#fff;border:1px solid #d9d9d9;color:#666}
+.skin-wechat .mic{background:#fff;border:1px solid #d9d9d9}
+.wx-page{background:#ededed}
+.wx-page .page-head{background:#ededed}
 </style>
 </head>
 <body>
@@ -290,7 +341,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-9';
+const FAM_VERSION='20261217-11';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -309,7 +360,7 @@ var ROOMS={
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
   summaries:{},reads:{},roomReads:{},readsReady:false,channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,noticeTimer:null,noticeReady:false,lastNoticeIds:{},deferredInstall:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
-  audioCache:{},avatarUrls:{},playing:null,wallet:null,txs:{},txClaims:{},txList:[],moneyReady:null,pushState:'unknown'};
+  audioCache:{},avatarUrls:{},playing:null,wallet:null,txs:{},txClaims:{},txList:[],moneyReady:null,pushState:'unknown',wxTab:'chats',settingsBack:null,walletBack:null,mallBack:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
@@ -647,8 +698,6 @@ var APPS=[
   {id:'moments',name:'朋友圈',glyph:'🌿',cls:'g-moments',soon:'之後可以在這裡分享一家人的日常，正在做，快好了。'},
   {id:'notes',name:'備忘錄',glyph:'📝',cls:'g-notes',soon:'之後可以在這裡記一家人的大小事，正在做，快好了。'},
   {id:'album',name:'相冊',glyph:'🖼',cls:'g-album',soon:'之後可以在這裡放一家人的照片，正在做，快好了。'},
-  {id:'wallet',name:'仿錢包',glyph:'👛',cls:'g-wallet'},
-  {id:'mall',name:'仿商城',glyph:'🛍',cls:'g-mall'},
   {id:'settings',name:'設定',glyph:'⚙',cls:'g-settings'}
 ];
 function wallpaper(){
@@ -709,9 +758,9 @@ function openApp(id){
     loadSummaries().then(function(){showList(id)}).catch(function(){showList(id)});
     return;
   }
-  if(id==='settings'){showSettings();return}
-  if(id==='wallet'){showWallet();return}
-  if(id==='mall'){showMall();return}
+  if(id==='settings'){state.settingsBack=null;showSettings();return}
+  if(id==='wallet'){showWallet(function(){showWeChat('me')});return}
+  if(id==='mall'){showMall(function(){showWeChat('discover')});return}
   var a=APPS.filter(function(x){return x.id===id})[0];
   if(a)showPlaceholder(a);
 }
@@ -799,7 +848,8 @@ function uploadAvatar(file){
   };
   reader.readAsDataURL(file);
 }
-function showSettings(){
+function showSettings(back){
+  if(back)state.settingsBack=back;
   stopPolling();state.view='settings';state.room=null;
   var w=wallpaper();
   app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button><h1>設定</h1></div>'
@@ -851,7 +901,7 @@ function showSettings(){
     +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
     +'<button class="set-btn danger" id="btnLogout">登出</button></div>'
     +'</div>';
-  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  document.getElementById('btnBack').onclick=function(){(state.settingsBack||showDesktop)()};
   /* 氣泡設定 */
   var bCfg=bubbleCfgOf(myRole());
   var swBox=document.getElementById('bubbleSwatches');
@@ -985,6 +1035,129 @@ function showSettings(){
     reader.readAsDataURL(f);
   };
 }
+
+/* ---------- 微信四分頁：微信 / 通訊錄 / 發現 / 我 ---------- */
+function wxTabBar(active){
+  var unread=unreadFor('wechat');
+  var tabs=[['chats','💬','微信'],['contacts','👥','通訊錄'],['discover','🧭','發現'],['me','👤','我']];
+  return '<nav class="wx-tabbar">'+tabs.map(function(t){
+    return '<button data-wxtab="'+t[0]+'"'+(active===t[0]?' class="on"':'')+'>'
+      +'<span class="wico">'+t[1]+'</span><span>'+t[2]+'</span>'
+      +(t[0]==='chats'&&unread?'<span class="badge">'+unread+'</span>':'')
+      +'</button>';
+  }).join('')+'</nav>';
+}
+function bindWxTabs(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-wxtab]'),function(el){
+    el.onclick=function(){showWeChat(el.getAttribute('data-wxtab'))};
+  });
+  var d=document.getElementById('btnDesktop');
+  if(d)d.onclick=function(){showDesktop()};
+}
+function showWeChat(tab){
+  tab=tab||state.wxTab||'chats';state.wxTab=tab;state.channel='wechat';
+  if(tab==='chats'){showList('wechat');return}
+  stopPolling();state.room=null;
+  if(tab==='contacts')return showWxContacts();
+  if(tab==='discover')return showWxDiscover();
+  return showWxMe();
+}
+function wxTopBar(title){
+  return '<div class="wx-topbar"><button class="back" id="btnDesktop" aria-label="返回桌面">‹</button>'
+    +'<h1>'+esc(title)+'</h1></div>';
+}
+function pairRoom(role){
+  var me=myRole();
+  return Object.keys(ROOMS).filter(function(r){
+    var m=ROOMS[r].members;
+    return m.length===2&&m.indexOf(me)>=0&&m.indexOf(role)>=0;
+  })[0];
+}
+function showWxContacts(){
+  state.view='wx-contacts';
+  var others=Object.keys(ROLE_NAME).filter(function(r){return r!==myRole()});
+  var html='<div class="wx-wrap skin-wechat">'+wxTopBar('通訊錄')
+    +'<div class="wx-scroll"><div class="wx-group-label">我們一家</div>';
+  others.forEach(function(role){
+    var joined=!!state.members[role];
+    html+='<button class="wx-room" data-contact="'+role+'">'+avatarHtml(role)
+      +'<div class="mid"><div class="name">'+esc(nameOf(role))+'</div>'
+      +'<div class="last">'+(joined?'點一下跟他聊天':'還沒加入小屋')+'</div></div>'
+      +'<div class="side"><span class="c-chev" style="color:#c7c7cc">›</span></div></button>';
+  });
+  html+='<div class="wx-gap"></div>'
+    +'<button class="wx-room" data-contact="family">'
+    +'<div class="avatar av-family">家</div>'
+    +'<div class="mid"><div class="name">我們一家</div>'
+    +'<div class="last">四個人的群聊</div></div>'
+    +'<div class="side"><span style="color:#c7c7cc">›</span></div></button>'
+    +'</div>'+wxTabBar('contacts')+'</div>';
+  app.innerHTML=html;bindWxTabs();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-contact]'),function(el){
+    el.onclick=function(){
+      var role=el.getAttribute('data-contact');
+      if(role==='family'){openRoom('family','wechat');return}
+      if(!state.members[role]){alert(nameOf(role)+'還沒加入小屋，等他註冊好就能聊天了');return}
+      openRoom(pairRoom(role),'wechat');
+    };
+  });
+}
+function showWxDiscover(){
+  state.view='wx-discover';
+  app.innerHTML='<div class="wx-wrap skin-wechat">'+wxTopBar('發現')
+    +'<div class="wx-scroll"><div class="wx-gap"></div>'
+    +'<button class="wx-cell" id="wxMoments"><span class="c-ico" style="background:#8fb27e">🌿</span>'
+    +'<span class="c-name">朋友圈</span><span class="c-chev">›</span></button>'
+    +'<div class="wx-gap"></div>'
+    +'<button class="wx-cell" id="wxMall"><span class="c-ico" style="background:#e56b8c">🛍</span>'
+    +'<span class="c-name">仿商城</span><span class="c-sub">買給家人</span><span class="c-chev">›</span></button>'
+    +'</div>'+wxTabBar('discover')+'</div>';
+  bindWxTabs();
+  document.getElementById('wxMall').onclick=function(){showMall(function(){showWeChat('discover')})};
+  document.getElementById('wxMoments').onclick=function(){
+    stopPolling();state.view='wx-moments';
+    app.innerHTML='<div class="wx-wrap skin-wechat">'+wxTopBar('朋友圈')
+      +'<div class="soon"><div class="glyph g-moments">🌿</div><h2>快好了</h2>'
+      +'<p>之後可以在這裡分享一家人的日常，正在做，快好了。</p></div>'
+      +wxTabBar('discover')+'</div>';
+    bindWxTabs();
+    document.getElementById('btnDesktop').onclick=function(){showWeChat('discover')};
+  };
+}
+function showWxMe(){
+  state.view='wx-me';
+  app.innerHTML='<div class="wx-wrap skin-wechat">'+wxTopBar('我')
+    +'<div class="wx-scroll">'
+    +'<div class="wx-profile">'+avatarHtml(myRole())
+    +'<div><div class="p-name">'+esc(nameOf(myRole()))+'</div>'
+    +'<div class="p-sub">'+esc(state.session.email||'')+'</div>'
+    +'<div class="p-sub">葙葙小屋 · 我們一家</div></div></div>'
+    +'<div class="wx-gap"></div>'
+    +'<button class="wx-cell" id="wxWallet"><span class="c-ico" style="background:#e8a35c">👛</span>'
+    +'<span class="c-name">仿錢包</span><span class="c-sub" id="wxWalletBal">餘額 …</span><span class="c-chev">›</span></button>'
+    +'<div class="wx-gap"></div>'
+    +'<button class="wx-cell" id="wxFav"><span class="c-ico" style="background:#f0b429">⭐</span>'
+    +'<span class="c-name">收藏</span><span class="c-chev">›</span></button>'
+    +'<button class="wx-cell" id="wxSettings"><span class="c-ico" style="background:#8e8e93">⚙</span>'
+    +'<span class="c-name">設定</span><span class="c-chev">›</span></button>'
+    +'</div>'+wxTabBar('me')+'</div>';
+  bindWxTabs();
+  document.getElementById('wxWallet').onclick=function(){showWallet(function(){showWeChat('me')})};
+  document.getElementById('wxSettings').onclick=function(){showSettings(function(){showWeChat('me')})};
+  document.getElementById('wxFav').onclick=function(){
+    stopPolling();state.view='wx-fav';
+    app.innerHTML='<div class="wx-wrap skin-wechat">'+wxTopBar('收藏')
+      +'<div class="soon"><div class="glyph" style="background:#f7e3a1">⭐</div><h2>快好了</h2>'
+      +'<p>之後可以把家人說的話收藏在這裡，正在做，快好了。</p></div>'
+      +wxTabBar('me')+'</div>';
+    bindWxTabs();
+    document.getElementById('btnDesktop').onclick=function(){showWeChat('me')};
+  };
+  loadWallet().then(function(ok){
+    var el=document.getElementById('wxWalletBal');
+    if(el&&state.view==='wx-me')el.textContent=ok?('餘額 '+fmtMoney(state.wallet)):'點開看看';
+  }).catch(function(){});
+}
 function showList(channel){
   channel=channel||state.channel||'wechat';
   state.channel=channel;
@@ -999,13 +1172,20 @@ function showList(channel){
     return;
   }
   var rooms=myRooms();
-  var html='<div class="chat-skin skin-'+channel+' list-'+channel+'">'
+  var isWx=channel==='wechat';
+  if(isWx)state.wxTab='chats';
+  var html=isWx
+    ?'<div class="wx-wrap skin-wechat">'
+      +'<div class="wx-topbar"><button class="back" id="btnDesktop" aria-label="返回桌面">‹</button>'
+      +'<h1>微信</h1><button class="wx-plus" id="wxPlus" aria-label="通訊錄">＋</button></div>'
+      +'<div class="wx-scroll">'
+    :'<div class="chat-skin skin-'+channel+' list-'+channel+'">'
     +'<div class="page-head"><button class="back" id="btnDesktop">‹</button>'
     +'<div><h1>'+esc(meta.name)+'</h1><div class="sub" style="color:var(--muted);font-size:12px">葙葙小屋</div></div></div>'
     +'<div class="rooms">';
   rooms.forEach(function(room){
     var av=roomAvatar(room),sum=state.summaries[sumKey(channel,room)]||{};
-    html+='<button class="room" data-room="'+room+'">'
+    html+='<button class="'+(isWx?'wx-room':'room')+'" data-room="'+room+'">'
       +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
       +'<div class="mid"><div class="name">'+esc(roomTitle(room))+'</div>'
       +'<div class="last">'+esc(previewText(sum.last))+'</div></div>'
@@ -1013,10 +1193,11 @@ function showList(channel){
       +(sum.unread?'<span class="badge">'+sum.unread+'</span>':'')
       +'</div></button>';
   });
-  html+='</div></div>';
+  html+=isWx?'</div>'+wxTabBar('chats')+'</div>':'</div></div>';
   app.innerHTML=html;
   document.getElementById('btnDesktop').onclick=function(){showDesktop()};
-  Array.prototype.forEach.call(document.querySelectorAll('.room'),function(el){
+  if(isWx){bindWxTabs();var wp=document.getElementById('wxPlus');if(wp)wp.onclick=function(){showWeChat('contacts')}}
+  Array.prototype.forEach.call(document.querySelectorAll('[data-room]'),function(el){
     el.onclick=function(){openRoom(el.getAttribute('data-room'),channel)};
   });
   state.listTimer=setInterval(function(){
@@ -1034,8 +1215,13 @@ function openRoom(room,channel){
   var av=roomAvatar(room);
   app.innerHTML='<div class="chat-skin skin-'+channel+'"><div class="chat-head"><button class="back" id="btnBack">‹</button>'
     +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
-    +'<div><b>'+esc(roomTitle(room))+'</b><div class="sub">'
-    +(room==='family'?'葙葙、爸爸、媽媽、弟弟':'一對一聊天')+'</div></div></div>'
+    +'<div class="wx-head-title"><b>'+esc(roomTitle(room))+'</b><div class="sub">'
+    +(room==='family'?'葙葙、爸爸、媽媽、弟弟':'一對一聊天')+'</div></div>'
+    +(channel==='wechat'?'<button class="wx-dots" id="btnWxDots" aria-label="更多">···</button>':'')+'</div>'
+    +(channel==='wechat'?'<div class="wx-menu" id="wxMenu" style="display:none">'
+      +'<button id="wxMenuWallet">👛 仿錢包</button>'
+      +'<button id="wxMenuContacts">👥 通訊錄</button>'
+      +'<button id="wxMenuSettings">⚙ 設定</button></div>':'')
     +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
     +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
     +'<div class="plus-panel" id="plusPanel">'
@@ -1056,7 +1242,12 @@ function openRoom(room,channel){
     document.getElementById('plusPanel').classList.toggle('on')};
   document.getElementById('btnRedPacket').onclick=function(){openMoneySheet('redpacket')};
   document.getElementById('btnTransfer').onclick=function(){openMoneySheet('transfer')};
-  document.getElementById('btnWallet2').onclick=function(){showWallet()};
+  document.getElementById('btnWallet2').onclick=function(){showWallet(function(){openRoom(room,channel)})};
+  var dots=document.getElementById('btnWxDots');
+  if(dots){dots.onclick=function(){var m=document.getElementById('wxMenu');m.style.display=m.style.display==='none'?'block':'none'};
+    document.getElementById('wxMenuWallet').onclick=function(){showWallet(function(){openRoom(room,channel)})};
+    document.getElementById('wxMenuContacts').onclick=function(){showWeChat('contacts')};
+    document.getElementById('wxMenuSettings').onclick=function(){showSettings(function(){openRoom(room,channel)})};}
   state.roomReads={};state.readsReady=false;
   fetchMessages(true).then(function(){if(state.view==='room'&&state.room===room&&state.channel===channel){markRead();loadRoomReads()}});
   state.pollTimer=setInterval(function(){
@@ -1365,11 +1556,12 @@ function fmtMoney(n){return '¥'+Number(n||0).toFixed(2).replace(/\.00$/,'')}
 function moneyNoticeHtml(what){
   return '<div class="notice">'+what+'快好了<br>請葙葙先貼一段設定（仿錢包那段），紅包、轉帳、商城就會開通。<br>在那之前聊天照常。</div>';
 }
-function showWallet(){
+function showWallet(back){
+  if(back)state.walletBack=back;
   stopPolling();state.view='wallet';state.room=null;
-  app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button><h1>仿錢包</h1></div>'
-    +'<div class="page-scroll" id="walletBody"><div class="empty">載入中…</div></div>';
-  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  app.innerHTML='<div class="chat-skin wx-page"><div class="page-head"><button class="back" id="btnBack">‹</button><h1>仿錢包</h1></div>'
+    +'<div class="page-scroll" id="walletBody"><div class="empty">載入中…</div></div></div>';
+  document.getElementById('btnBack').onclick=function(){(state.walletBack||function(){showWeChat('me')})()};
   loadWallet().then(function(ok){
     if(state.view!=='wallet')return;
     var box=document.getElementById('walletBody');
@@ -1379,25 +1571,56 @@ function showWallet(){
     });
     var html='<div class="wallet-hero"><div class="w-label">仿錢包餘額（娛樂用，不是真錢）</div>'
       +'<div class="w-bal">'+fmtMoney(state.wallet)+'</div>'
-      +'<div class="w-note">這是小屋裡玩的仿錢，每個人一開始有 ¥1000。發紅包、轉帳、逛仿商城都用它，不會動到真的錢。</div></div>'
+      +'<div class="w-note">這是小屋裡玩的仿錢，每個人一開始有 ¥1000，餘額可以自己設定（只能改自己的）。發紅包、轉帳、逛仿商城都用它，不會動到真的錢。</div></div>'
+      +'<div class="sec-title" style="margin-top:2px">設定我的餘額</div>'
+      +'<div class="balance-set"><input id="balanceInput" type="number" inputmode="decimal" min="0" max="100000" step="0.01" value="'+Number(state.wallet||0)+'" aria-label="設定我的仿錢包餘額">'
+      +'<button id="btnSetBalance">設定餘額</button></div>'
+      +'<div class="set-note" id="balanceMsg" style="margin:-4px 2px 12px">只能設定自己的仿錢餘額，範圍 ¥0–¥100000，娛樂用，不是真錢。</div>'
       +'<button class="set-btn" id="btnGoMall">去仿商城逛逛</button>'
       +'<div class="sec-title">交易紀錄</div>';
     if(!mine.length)html+='<div class="empty">還沒有紀錄<br>去聊天裡發個紅包吧</div>';
     mine.forEach(function(t){
       var out=t.from_user===state.session.user_id;
       var otherRole=senderRole(out?(t.claimed_by||t.to_user):t.from_user);
-      var title=t.kind==='mall'?'仿商城：'+(t.note||'商品')
+      var mallGift=t.kind==='mall'&&t.to_user;
+      var title=t.kind==='adjust'?'設定餘額'
+        :t.kind==='mall'?'仿商城：'+(t.note||'商品')+(mallGift?(out?' · 送給'+nameOf(otherRole):' · '+nameOf(otherRole)+'送的'):'')
         :(t.kind==='redpacket'?'紅包':'轉帳')+(otherRole?' · '+nameOf(otherRole):'');
-      var st={pending:'待領取',claimed:'已領取',declined:'已退回',expired:'已過期退回'}[t.status]||t.status;
-      html+='<div class="tx-row"><div class="t-ico">'+(t.kind==='mall'?'🛍':t.kind==='redpacket'?'🧧':'💸')+'</div>'
+      var st=t.kind==='adjust'?'已設定':t.kind==='mall'?(mallGift?(out?'已送出':'已收到'):'已買下')
+        :({pending:'待領取',claimed:'已領取',declined:'已退回',expired:'已過期退回'}[t.status]||t.status);
+      var amtHtml=t.kind==='adjust'?fmtMoney(t.amount)
+        :'<span class="'+(out?'minus':'plus')+'">'+(out?'−':'+')+fmtMoney(t.amount)+'</span>';
+      html+='<div class="tx-row"><div class="t-ico">'+(t.kind==='mall'?'🛍':t.kind==='redpacket'?'🧧':t.kind==='adjust'?'👛':'💸')+'</div>'
         +'<div class="t-mid"><div class="t-title">'+esc(title)+'</div>'
         +'<div class="t-sub">'+esc(fmtTime(t.created_at))+' · '+st
         +((t.shares_total||1)>1?' · 已領 '+(t.shares_claimed||0)+'/'+t.shares_total:'')
-        +(t.note&&t.kind!=='mall'?' · '+esc(t.note):'')+'</div></div>'
-        +'<div class="t-amt '+(out?'minus':'plus')+'">'+(out?'−':'+')+fmtMoney(t.amount)+'</div></div>';
+        +(t.note&&t.kind!=='mall'&&t.kind!=='adjust'?' · '+esc(t.note):'')+'</div></div>'
+        +'<div class="t-amt">'+amtHtml+'</div></div>';
     });
     box.innerHTML=html;
-    document.getElementById('btnGoMall').onclick=function(){showMall()};
+    document.getElementById('btnGoMall').onclick=function(){showMall(function(){showWallet()})};
+    document.getElementById('btnSetBalance').onclick=function(){setOwnBalance()};
+  });
+}
+function setOwnBalance(){
+  var inp=document.getElementById('balanceInput'),msg=document.getElementById('balanceMsg');
+  var amt=Number(inp&&inp.value);
+  if(!isFinite(amt)||amt<0||amt>100000){
+    if(msg)msg.textContent='請輸入 ¥0–¥100000 之間的仿錢金額。';return Promise.resolve(false);
+  }
+  amt=Math.round(amt*100)/100;
+  if(msg)msg.textContent='設定中…';
+  return api('/rest/v1/rpc/fam_set_balance',{method:'POST',body:{p_amount:amt}}).then(function(r){
+    var j=r.json||{};
+    if(r.status===200&&j.ok){
+      state.wallet=Number(j.balance);
+      showWallet();return true;
+    }
+    if(msg)msg.textContent=(r.status===400||r.status===404)
+      ?'設定餘額還沒開通，請葙葙先貼錢包設定那段 SQL。':'沒設定好，檢查一下網路再試一次。';
+    return false;
+  }).catch(function(){
+    if(msg)msg.textContent='沒設定好，檢查一下網路再試一次。';return false;
   });
 }
 var MALL_PRODUCTS=[
@@ -1414,17 +1637,24 @@ var MALL_PRODUCTS=[
   {id:'ticket',ico:'🎬',name:'電影票',desc:'全家一起看',price:250},
   {id:'star',ico:'⭐',name:'一顆星星',desc:'掛在小屋屋頂上',price:520}
 ];
-function showMall(){
+function showMall(back){
+  if(back)state.mallBack=back;
   stopPolling();state.view='mall';state.room=null;
-  app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button><h1>仿商城</h1></div>'
-    +'<div class="page-scroll" id="mallBody"><div class="empty">載入中…</div></div>';
-  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  app.innerHTML='<div class="chat-skin wx-page"><div class="page-head"><button class="back" id="btnBack">‹</button><h1>仿商城</h1></div>'
+    +'<div class="page-scroll" id="mallBody"><div class="empty">載入中…</div></div></div>';
+  document.getElementById('btnBack').onclick=function(){(state.mallBack||function(){showWeChat('discover')})()};
   loadWallet().then(function(ok){
     if(state.view!=='mall')return;
     var box=document.getElementById('mallBody');
     if(!ok){box.innerHTML=moneyNoticeHtml('仿商城');return}
-    var orders=state.txList.filter(function(t){return t.kind==='mall'&&t.from_user===state.session.user_id});
-    var html='<div class="set-note" style="margin:2px 2px 11px">仿商城 · 娛樂用，不是真錢。餘額 <b id="mallBal">'+fmtMoney(state.wallet)+'</b>，買東西扣仿錢。</div>'
+    var orders=state.txList.filter(function(t){return t.kind==='mall'
+      &&(t.from_user===state.session.user_id||t.to_user===state.session.user_id)});
+    var giftRoles=Object.keys(ROLE_NAME).filter(function(r){return r!==myRole()&&state.members[r]});
+    var html='<div class="set-note" style="margin:2px 2px 11px">仿商城 · 娛樂用，不是真錢。餘額 <b id="mallBal">'+fmtMoney(state.wallet)+'</b>，買東西扣自己的仿錢，也可以買給家人。</div>'
+      +'<label class="mall-recipient">買給<select id="mallRecipient" aria-label="選擇商城禮物收件人">'
+      +'<option value="">自己</option>'
+      +giftRoles.map(function(r){return '<option value="'+r+'">'+esc(nameOf(r))+'</option>'}).join('')
+      +'</select></label>'
       +'<div class="mall-grid">'
       +MALL_PRODUCTS.map(function(p){
         return '<div class="mall-item"><div class="p-ico">'+p.ico+'</div>'
@@ -1434,10 +1664,13 @@ function showMall(){
       }).join('')+'</div>'
       +'<div class="sec-title">我的訂單</div><div id="mallOrders">'
       +(orders.length?orders.map(function(t){
+          var out=t.from_user===state.session.user_id;
+          var otherRole=senderRole(out?t.to_user:t.from_user);
+          var label=t.to_user?(out?'送給'+nameOf(otherRole):nameOf(otherRole)+'送的'):'買給自己';
           return '<div class="tx-row"><div class="t-ico">🛍</div><div class="t-mid">'
-            +'<div class="t-title">'+esc(t.note||'商品')+'</div>'
-            +'<div class="t-sub">'+esc(fmtTime(t.created_at))+' · 已買下（仿）</div></div>'
-            +'<div class="t-amt minus">−'+fmtMoney(t.amount)+'</div></div>';
+            +'<div class="t-title">'+esc(t.note||'商品')+' · '+esc(label)+'</div>'
+            +'<div class="t-sub">'+esc(fmtTime(t.created_at))+' · '+(out?'已買下（仿）':'已收到（仿）')+'</div></div>'
+            +'<div class="t-amt '+(out?'minus':'plus')+'">'+(out?'−':'+')+fmtMoney(t.amount)+'</div></div>';
         }).join(''):'<div class="empty">還沒有訂單</div>')
       +'</div>';
     box.innerHTML=html;
@@ -1446,26 +1679,49 @@ function showMall(){
     });
   });
 }
-function buyProduct(id){
+function buyProduct(id,recipientRole){
   var p=MALL_PRODUCTS.filter(function(x){return x.id===id})[0];
-  if(!p)return;
-  if(!confirm('用仿錢 '+fmtMoney(p.price)+' 買「'+p.name+'」嗎？（娛樂用，不是真錢）'))return;
-  api('/rest/v1/rpc/fam_mall_buy',{method:'POST',body:{p_item:p.id,p_price:p.price,p_name:p.name}})
-    .then(function(r){
+  if(!p)return Promise.resolve(false);
+  if(recipientRole===undefined){
+    var sel=document.getElementById('mallRecipient');
+    recipientRole=sel?sel.value:'';
+  }
+  var recipient=recipientRole?state.members[recipientRole]:null;
+  if(recipientRole&&(!recipient||recipientRole===myRole())){
+    alert('這位家人還沒加入小屋，先買給自己或選其他家人。');return Promise.resolve(false);
+  }
+  var giftName=recipient?nameOf(recipientRole):'自己';
+  if(!confirm('用自己的仿錢 '+fmtMoney(p.price)+' 買「'+p.name+'」給'+giftName+'嗎？（娛樂用，不是真錢）'))
+    return Promise.resolve(false);
+  var body={p_item:p.id,p_price:p.price,p_name:p.name,
+    p_to_user:recipient?recipient.user_id:null};
+  return api('/rest/v1/rpc/fam_mall_buy',{method:'POST',body:body}).then(function(r){
+    if((r.status===400||r.status===404)&&!recipient){
+      return api('/rest/v1/rpc/fam_mall_buy',{method:'POST',
+        body:{p_item:p.id,p_price:p.price,p_name:p.name}});
+    }
+    return r;
+  }).then(function(r){
       var j=r.json||{};
       if(r.status===200&&j.ok){
         state.wallet=Number(j.balance);
+        var shareText=recipient
+          ?'我在仿商城買了'+p.ico+p.name+'送給'+giftName+'（'+fmtMoney(p.price)+'，娛樂用）'
+          :'我在仿商城買了'+p.ico+p.name+'（'+fmtMoney(p.price)+'，娛樂用）';
         if(confirm('買好了！要分享到「我們一家」群聊嗎？')){
           api('/rest/v1/fam_messages',{method:'POST',body:{
             room:'family',channel:'wechat',sender:state.session.user_id,kind:'text',
-            body:'我在仿商城買了'+p.ico+p.name+'（'+fmtMoney(p.price)+'，娛樂用）'}})
-            .then(function(){notifyPush('family','wechat','我在仿商城買了'+p.name)})
+            body:shareText}})
+            .then(function(){notifyPush('family','wechat',shareText)})
             .catch(function(){});
         }
-        showMall();
+        showMall();return true;
       }else if(j.reason==='insufficient')alert('仿錢不夠了，餘額 '+fmtMoney(j.balance||state.wallet));
+      else if(recipient&&(r.status===400||r.status===404))
+        alert('買給家人還沒開通，請葙葙先貼錢包設定那段 SQL。');
       else alert('沒買成，檢查一下網路再試一次');
-    }).catch(function(){alert('沒買成，檢查一下網路再試一次')});
+      return false;
+    }).catch(function(){alert('沒買成，檢查一下網路再試一次');return false});
 }
 function closeSheet(){var m=document.getElementById('famModal');if(m)m.remove()}
 function openMoneySheet(kind){
@@ -1619,7 +1875,7 @@ function loadRoomTxs(){
     return before!==after;
   }).catch(function(){return false});
 }
-window.__famMoney={showWallet:showWallet,showMall:showMall,openMoneySheet:openMoneySheet,
+window.__famMoney={showWallet:showWallet,showMall:showMall,setOwnBalance:setOwnBalance,buyProduct:buyProduct,openMoneySheet:openMoneySheet,
   tapMoney:tapMoney,loadWallet:loadWallet,sanitizeCss:sanitizeCss,bubbleStyleFor:bubbleStyleFor,
   buyProduct:buyProduct,products:MALL_PRODUCTS};
 
