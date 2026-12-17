@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-19">
-<!-- FAM_VERSION:20261217-19 -->
+<meta name="fam-version" content="20261217-20">
+<!-- FAM_VERSION:20261217-20 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -648,6 +648,18 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 .rec-note{display:inline-grid;place-items:center;color:#ec4141;vertical-align:-3px;margin-right:5px}
 .rec-note svg{width:14px;height:14px;fill:currentColor}
 
+/* cinema dedicated player page -20 */
+.cine-player-page{position:fixed;inset:0;z-index:90;background:#fff;display:none;flex-direction:column;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom))}
+.cine-player-page.on{display:flex}
+.cine-player-top{display:flex;align-items:center;gap:10px;padding:2px 0 12px}
+.cine-player-top .back{background:#fff0f4;color:#fb7299}
+.cine-player-top .t{font-weight:800;color:#fb7299;font-size:17px}
+.cine-player-top .sub{flex:1;min-width:0;font-size:12.5px;color:#9499a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch-entry{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid #ffd7e4;background:#fff7fa;color:#8a4a5e;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;margin-bottom:12px;box-sizing:border-box}
+.watch-entry .mid{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch-entry .sub{display:block;font-size:12px;font-weight:400;color:#c48a9c;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watch-entry .chev{color:#fb7299;font-size:17px;flex:none}
+.session-bar .watch-entry{flex:1;margin:0}
 /* together listen/watch header -19 */
 .together-head{position:relative;text-align:center;margin:14px auto 2px;max-width:340px}
 .tg-arc{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:min(78vw,300px);height:104px;pointer-events:none}
@@ -688,7 +700,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-19';
+const FAM_VERSION='20261217-20';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -1124,7 +1136,7 @@ function bindAppIcons(){
   });
 }
 function showDesktop(){
-  stopPolling();state.view='desktop';state.room=null;
+  stopPolling();closeCinePlayerPage();state.view='desktop';state.room=null;
   var unread=unreadTotal();
   app.innerHTML='<div '+shellAttrs()+'>'
     +'<div class="statusbar"><span id="shellClock">'+clockText()+'</span><span>葙葙小屋</span></div>'
@@ -3356,6 +3368,7 @@ function leaveTogether(kind){
     renderListenBar();syncPlayerPage();syncMiniBar();
   }else{
     media.watch=null;stopSessionPoll();
+    closeCinePlayerPage();
     renderWatchBar();renderCinePlayer();
   }
 }
@@ -3415,7 +3428,7 @@ function bindMusicTabs(){
   });
 }
 function showMusic(joinId){
-  stopPolling();stopSessionPoll();state.view='music';state.room=null;
+  stopPolling();stopSessionPoll();closeCinePlayerPage();state.view='music';state.room=null;
   ensureAudio();
   var tab=media.musicTab||'discover';
   if(['recent','liked'].indexOf(tab)>=0)tab=media.musicTab='mine';
@@ -4051,7 +4064,7 @@ function bindCineTabs(){
   });
 }
 function showCinema(joinId){
-  stopPolling();stopSessionPoll();state.view='cinema';state.room=null;
+  stopPolling();stopSessionPoll();closeCinePlayerPage();state.view='cinema';state.room=null;
   var tab=media.cineTab||'home';
   var cats=[['rec','推薦'],['hot','熱門'],['anime','動畫'],['film','影視'],['live','直播']];
   var content='';
@@ -4071,14 +4084,13 @@ function showCinema(joinId){
       +'<div class="nm">'+esc(nameOf(myRole()))+'</div><div class="sig">和家人一起看</div>'
       +'<div class="ncm-stats"><span><b>'+hist.length+'</b>歷史</span><span><b>'+fav.length+'</b>收藏</span><span><b>'+Object.keys(state.members).length+'</b>家人</span></div></div>'
       +'<div class="ncm-sheet"><div class="ncm-sec">繼續觀看</div><div id="continueBox"></div>'
-      +invitePickerHtml('watch')
       +'<div class="set-note">歷史記錄和收藏只存在這台手機，每位家人各自的。</div></div>';
   }
   app.innerHTML='<div class="media-page bili-page">'
     +'<div class="bili-top"><button class="back" id="btnBack">‹</button><div class="bili-logo">影廳</div>'
     +'<div class="bili-search"><span>⌕</span><input id="vidKw" type="text" placeholder="搜影片，或貼 B 站連結 / BV 號"><button id="btnVidSearch">搜尋</button></div></div>'
-    +'<div class="bili-scroll" id="cineScroll"><div id="watchBar"></div><div id="cinePlayer"></div>'
-    +(tab==='home'?invitePickerHtml('watch'):'')+content+'</div>'+cineBottomHtml()+'</div>';
+    +'<div class="bili-scroll" id="cineScroll"><div id="watchBar"></div>'
+    +invitePickerHtml('watch')+content+'</div>'+cineBottomHtml()+'</div>';
   document.getElementById('btnBack').onclick=function(){stopSessionPoll();showDesktop()};
   document.getElementById('btnVidSearch').onclick=function(){
     var kw=document.getElementById('vidKw').value.trim();if(!kw)return;
@@ -4094,7 +4106,6 @@ function showCinema(joinId){
   });
   var inv=document.getElementById('btnInvite');if(inv)inv.onclick=inviteWatch;bindInviteSheet('watch');
   bindCineTabs();renderWatchBar();renderContinue();syncMiniBar();
-  if(media.video)renderCinePlayer();
   if(tab==='home')loadRecommendVideos();
   else if(tab==='history'){renderHistoryList();
     var ch=document.getElementById('btnClearHistory');
@@ -4127,7 +4138,26 @@ function renderHistoryList(){
 }
 function renderWatchBar(){
   var el=document.getElementById('watchBar');
-  if(el)el.innerHTML=sessionBarHtml('watch',media.watch);
+  if(el){
+    if(media.watch){
+      var wt=media.watch.title||(media.watch.payload&&media.watch.payload.title)
+        ||(media.video&&media.video.title)||'';
+      var hostRole=senderRole(media.watch.host);
+      var mine=media.watch.host===state.session.user_id;
+      el.innerHTML='<div class="session-bar" style="padding:6px">'
+        +'<button class="watch-entry" id="btnWatchEntry"><span class="mid">正在一起看'
+        +(wt?'《'+esc(wt)+'》':'')
+        +'<span class="sub">'+(mine?'你主持中':esc(nameOf(hostRole||''))+' 主持中')
+        +' · 點一下回到一起看頁面</span></span><span class="chev">›</span></button>'
+        +'<button id="btnLeaveSession">離開</button></div>';
+    }else if(media.video){
+      el.innerHTML='<button class="watch-entry" id="btnWatchEntry"><span class="mid">正在看'
+        +(media.video.title?'《'+esc(media.video.title)+'》':'')
+        +'<span class="sub">點一下回到播放頁面</span></span><span class="chev">›</span></button>';
+    }else el.innerHTML='';
+    var we=document.getElementById('btnWatchEntry');
+    if(we)we.onclick=function(){openCinePlayerPage()};
+  }
   var lv=document.getElementById('btnLeaveSession');
   if(lv)lv.onclick=function(){leaveTogether('watch')};
   var head=document.getElementById('tgHeadWatch');
@@ -4144,7 +4174,7 @@ function inviteWatch(){
   if(!media.video){if(msg)msg.textContent='先選一部影片播放，再邀家人一起看';return}
   if(msg)msg.textContent='邀請發送中…';
   createSession('watch',roles,media.video,media.video.title).then(function(sess){
-    media.watch=sess;togetherTrackStart('watch',sess);renderWatchBar();renderCinePlayer();startWatchPoll();closeInviteSheet();
+    media.watch=sess;togetherTrackStart('watch',sess);renderWatchBar();openCinePlayerPage();startWatchPoll();closeInviteSheet();
     if(msg)msg.textContent='邀請已發到聊天室，家人點卡片就能加入';
   }).catch(function(){
     if(msg)msg.innerHTML=mediaNoticeHtml('一起看');
@@ -4158,9 +4188,9 @@ function joinWatch(id){
       (p.aid&&String(p.aid)===String(media.video.aid)));
     if((p.bvid||p.aid)&&!same)
       playVideo(p,{guest:sess.host!==state.session.user_id});
-    renderCinePlayer();
+    else openCinePlayerPage();
   }).catch(function(err){
-    togetherFlush('watch',true);media.watch=null;stopSessionPoll();renderCinePlayer();
+    togetherFlush('watch',true);media.watch=null;stopSessionPoll();closeCinePlayerPage();renderCinePlayer();
     var el=document.getElementById('watchBar');
     if(el)el.innerHTML=inviteNoticeHtml('watch',err&&err.reason);
   });
@@ -4178,7 +4208,7 @@ function startWatchPoll(){
       var old=media.watch;media.watch=sess;renderWatchBar();
       var p=sess.payload||{},op=old.payload||{};
       if((p.bvid||p.aid)&&(p.bvid!==op.bvid||String(p.aid)!==String(op.aid))){
-        playVideo(p,{guest:true});
+        playVideo(p,{guest:true,noOpen:true});
       }else if(sess.playing!==old.playing||
           Math.abs(expectedPos(sess)-expectedPos(old))>4){
         renderCinePlayer();
@@ -4245,9 +4275,8 @@ function playVideo(video,opts){
   opts=opts||{};
   media.video=video;
   pushHistory('fam_watch_history',video,vidKey,80);
-  renderCinePlayer();
-  var scroll=document.getElementById('cineScroll');
-  if(scroll)scroll.scrollTop=0;
+  if(opts.noOpen){renderCinePlayer();renderWatchBar()}
+  else openCinePlayerPage();
   if(!video.cid){
     var qs=video.bvid?'bvid='+encodeURIComponent(video.bvid)
                      :'aid='+encodeURIComponent(video.aid);
@@ -4268,13 +4297,33 @@ function playVideo(video,opts){
   }
   if(!opts.guest)pushWatchState(true,0);
 }
+function ensureCinePlayerPage(){
+  var el=document.getElementById('cinePlayerPage');
+  if(!el){el=document.createElement('div');el.id='cinePlayerPage';
+    el.className='cine-player-page';
+    el.innerHTML='<div id="cinePlayer"></div>';
+    document.body.appendChild(el)}
+  return el;
+}
+function openCinePlayerPage(){
+  if(!media.video)return;
+  ensureCinePlayerPage().classList.add('on');
+  renderCinePlayer();
+}
+function closeCinePlayerPage(){
+  var el=document.getElementById('cinePlayerPage');
+  if(el)el.classList.remove('on');
+}
 function renderCinePlayer(){
   var el=document.getElementById('cinePlayer');
-  if(!el)return;
+  if(!el){if(!media.video)return;ensureCinePlayerPage();el=document.getElementById('cinePlayer')}
   var v=media.video;
   if(!v){el.innerHTML='';return}
   var isHost=!media.watch||media.watch.host===state.session.user_id;
-  el.innerHTML=(media.watch?togetherHeaderHtml('watch',media.watch):'')
+  el.innerHTML='<div class="cine-player-top"><button class="back" id="btnCineBack" aria-label="回影廳主頁">‹</button>'
+    +'<span class="t">'+(media.watch?'一起看':'影廳')+'</span>'
+    +'<span class="sub">'+(media.watch?'回主頁搜尋不會中斷一起看':'回主頁可以繼續搜尋')+'</span></div>'
+    +(media.watch?togetherHeaderHtml('watch',media.watch):'')
     +'<iframe class="cine-frame" id="cineFrame" src="'+esc(biliEmbedUrl(v))+'"'
     +' allowfullscreen="true" allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write; web-share"'
     +' referrerpolicy="strict-origin-when-cross-origin" playsinline="true" webkit-playsinline="true"'
@@ -4294,6 +4343,8 @@ function renderCinePlayer(){
     +'<div class="danmaku-list" id="danmakuList"></div>'
     +'<div class="media-search" style="margin:8px 0 0"><input id="danmakuInput" type="text" placeholder="說一句話"><button id="btnDanmaku">送出</button></div></div>';
   bindTogetherHeader('watch');
+  var cb=document.getElementById('btnCineBack');
+  if(cb)cb.onclick=function(){closeCinePlayerPage();renderWatchBar()};
   var fv=document.getElementById('btnFavVideo');
   if(fv)fv.onclick=function(){var on=toggleFavVideo(v);fv.innerHTML=navIcon('star')+(on?'已收藏':'收藏');fv.classList.toggle('on',on)};
   var ob=document.getElementById('btnOpenBili');
@@ -4354,7 +4405,8 @@ window.__famMedia={showMusic:showMusic,showCinema:showCinema,parseBili:parseBili
   embed:biliEmbedUrl,expectedPos:expectedPos,media:media,playSong:playSong,
   playVideo:playVideo,searchSongs:searchSongs,searchVideos:searchVideos,
   togetherHeaderHtml:togetherHeaderHtml,fmtTogether:fmtTogether,
-  togetherTotalMs:togetherTotalMs,leaveTogether:leaveTogether,syncMiniBar:syncMiniBar};
+  togetherTotalMs:togetherTotalMs,leaveTogether:leaveTogether,syncMiniBar:syncMiniBar,
+  openCinePlayerPage:openCinePlayerPage,closeCinePlayerPage:closeCinePlayerPage};
 
 
 /* ---------- 自動更新（桌面圖標版不用手動刷新） ---------- */
