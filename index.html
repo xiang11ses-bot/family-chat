@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-6">
-<!-- FAM_VERSION:20261217-6 -->
+<meta name="fam-version" content="20261217-7">
+<!-- FAM_VERSION:20261217-7 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -220,6 +220,67 @@ html,body{font-size:15px}
 #famNotifyPrompt .yes{background:var(--accent);color:#fff}
 #famNotifyPrompt .no{background:#f5ece3;color:#8a6a55}
 .set-steps{margin:8px 0 0;padding-left:19px;color:var(--muted);font-size:13.5px;line-height:1.75}
+
+/* phase: 仿錢包/紅包轉帳/仿商城/氣泡/圖標 */
+.g-wallet{background:linear-gradient(145deg,#f6c177,#e08e45);color:#fff}
+.g-mall{background:linear-gradient(145deg,#f2a7bb,#e56b8c);color:#fff}
+.app-icon .glyph img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.plus-btn{flex:none;width:41px;border:0;border-radius:50%;background:#f5ece3;font-size:20px;color:#8a6a55}
+.plus-panel{display:none;gap:10px;padding:10px 12px;background:rgba(255,255,255,.92);border-top:1px solid var(--line)}
+.plus-panel.on{display:flex}
+.plus-panel button{flex:1;border:0;border-radius:14px;padding:13px 6px;font-size:15px;font-weight:700;background:#f5ece3;color:#8a6a55}
+.plus-panel .pp-rp{background:#fbe3d9;color:#b04a2f}
+.money-card{display:block;width:218px;max-width:100%;text-align:left;border:0;border-radius:13px;padding:12px 14px;color:#fff;background:linear-gradient(140deg,#e86a4e,#d84a35);box-shadow:0 4px 14px rgba(200,80,50,.28)}
+.money-card.tf{background:linear-gradient(140deg,#f0a04b,#e07f2e)}
+.money-card.done{opacity:.62}
+.money-card .mc-top{display:flex;align-items:center;gap:10px}
+.money-card .mc-ico{font-size:26px}
+.money-card .mc-amt{font-size:20px;font-weight:800}
+.money-card .mc-note{font-size:13px;opacity:.92;margin-top:5px;word-break:break-word}
+.money-card .mc-foot{font-size:11.5px;opacity:.85;border-top:1px solid rgba(255,255,255,.35);margin-top:9px;padding-top:6px;display:flex;justify-content:space-between}
+.sys-pill{text-align:center;margin:8px 0}
+.sys-pill span{display:inline-block;background:rgba(0,0,0,.14);color:#fff;font-size:12px;padding:4px 11px;border-radius:999px}
+.skin-ig .sys-pill span,.skin-imessage .sys-pill span{background:#e5e5e5;color:#777}
+.fam-modal{position:fixed;inset:0;background:rgba(61,51,48,.45);z-index:9996;display:flex;align-items:flex-end;justify-content:center}
+.fam-sheet{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.fam-sheet h2{margin:0 0 4px;font-size:19px}
+.fam-sheet .sub{color:var(--muted);font-size:13px;line-height:1.55}
+.fam-sheet label{display:block;font-size:13.5px;color:var(--muted);margin:13px 0 5px}
+.fam-sheet input,.fam-sheet select,.fam-sheet textarea{width:100%;padding:12px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fdfaf7;outline:none;font-family:inherit}
+.fam-sheet .row2{display:flex;gap:10px;margin-top:16px}
+.fam-sheet .row2 button{flex:1;border:0;border-radius:13px;padding:13px;font-size:15.5px;font-weight:700}
+.fam-sheet .go{background:#d84a35;color:#fff}.fam-sheet .cancel{background:#f5ece3;color:#8a6a55}
+.fam-sheet .err{color:#b0524a;font-size:13.5px;min-height:19px;margin-top:9px;text-align:center}
+.page-scroll{flex:1;overflow-y:auto;padding:4px 12px 24px;min-height:0}
+.wallet-hero{background:linear-gradient(145deg,#e8a35c,#d97f36);color:#fff;border-radius:20px;padding:20px;margin-bottom:12px}
+.wallet-hero .w-label{font-size:13px;opacity:.9}
+.wallet-hero .w-bal{font-size:36px;font-weight:800;margin:4px 0}
+.wallet-hero .w-note{font-size:12.5px;opacity:.92;line-height:1.55}
+.tx-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 13px;margin-bottom:9px}
+.tx-row .t-ico{font-size:22px}.tx-row .t-mid{flex:1;min-width:0}
+.tx-row .t-title{font-size:14.5px;font-weight:700}
+.tx-row .t-sub{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-row .t-amt{font-weight:800;font-size:15px}.tx-row .t-amt.plus{color:#5d8a4f}.tx-row .t-amt.minus{color:#b04a2f}
+.mall-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.mall-item{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px 13px;text-align:center}
+.mall-item .p-ico{font-size:42px}.mall-item .p-name{font-weight:700;font-size:15px;margin-top:7px}
+.mall-item .p-desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;min-height:34px}
+.mall-item .p-price{color:#c96a2e;font-weight:800;margin:7px 0 9px}
+.mall-item button{width:100%;border:0;border-radius:11px;padding:10px;background:#e56b8c;color:#fff;font-weight:700;font-size:14.5px}
+.sec-title{font-size:16px;font-weight:800;margin:18px 2px 10px}
+.swatch-row{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 6px}
+.swatch{width:42px;height:42px;border-radius:13px;border:2px solid transparent;padding:0}
+.swatch.on{border-color:#8a6a55;box-shadow:0 0 0 2px #fff inset}
+.bubble-preview{background:#ededed;border-radius:14px;padding:14px;margin:10px 0}
+.bubble-preview .bubble{margin-left:auto}
+.icon-set-row{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--line)}
+.icon-set-row:last-child{border-bottom:0}
+.icon-set-row .glyph{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:20px;overflow:hidden;flex:none}
+.icon-set-row .glyph img{width:100%;height:100%;object-fit:cover}
+.icon-set-row .i-name{flex:1;font-size:14.5px;font-weight:600}
+.icon-set-row label,.icon-set-row button{border:0;background:#f5ece3;color:#8a6a55;border-radius:9px;padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.set-select{width:100%;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fdfaf7;font-size:15px;font-family:inherit;margin:4px 0 9px}
+.set-textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fdfaf7;font-size:13.5px;font-family:ui-monospace,monospace;min-height:64px}
 </style>
 </head>
 <body>
@@ -227,7 +288,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-6';
+const FAM_VERSION='20261217-7';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var LS_KEY='fam_auth_session_v1';
@@ -245,7 +306,7 @@ var ROOMS={
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
   summaries:{},reads:{},channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,noticeTimer:null,noticeReady:false,lastNoticeIds:{},deferredInstall:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
-  audioCache:{},avatarUrls:{},playing:null};
+  audioCache:{},avatarUrls:{},playing:null,wallet:null,txs:{},txList:[],moneyReady:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
@@ -467,11 +528,14 @@ function loadMembers(){
     if(me)loadAvatarUrls();
     return !!me;
   }
-  return api('/rest/v1/fam_members?select=user_id,role,display_name,avatar_path')
+  return api('/rest/v1/fam_members?select=user_id,role,display_name,avatar_path,bubble_css')
     .then(function(r){
       if(r.status===200)return apply(r);
-      /* avatar_path 欄位 SQL 還沒跑時，退回舊查詢，聊天照常 */
-      return api('/rest/v1/fam_members?select=user_id,role,display_name').then(apply);
+      return api('/rest/v1/fam_members?select=user_id,role,display_name,avatar_path')
+        .then(function(r2){
+          if(r2.status===200)return apply(r2);
+          return api('/rest/v1/fam_members?select=user_id,role,display_name').then(apply);
+        });
     });
 }
 function enterApp(){
@@ -549,7 +613,10 @@ function senderRole(uid){
 function previewText(m){
   if(!m)return'還沒有訊息，說句話吧';
   var who=m.sender===state.session.user_id?'我':nameOf(senderRole(m.sender)||'');
-  var body=m.kind==='voice'?'語音訊息':(m.body||'');
+  var body=m.kind==='voice'?'語音訊息'
+    :m.kind==='money'?(function(){try{var d=JSON.parse(m.body||'{}');
+      return (d.kind==='transfer'?'[轉帳] ':'[紅包] ')+fmtMoney(d.amount||0)}catch(e){return'[紅包]'}})()
+    :m.kind==='system'?(m.body||''):(m.body||'');
   return who+'：'+body;
 }
 /* ---------- 手機外殼：鎖屏 / 桌面 / 佔位 / 設定 ---------- */
@@ -569,6 +636,8 @@ var APPS=[
   {id:'moments',name:'朋友圈',glyph:'🌿',cls:'g-moments',soon:'之後可以在這裡分享一家人的日常，正在做，快好了。'},
   {id:'notes',name:'備忘錄',glyph:'📝',cls:'g-notes',soon:'之後可以在這裡記一家人的大小事，正在做，快好了。'},
   {id:'album',name:'相冊',glyph:'🖼',cls:'g-album',soon:'之後可以在這裡放一家人的照片，正在做，快好了。'},
+  {id:'wallet',name:'仿錢包',glyph:'👛',cls:'g-wallet'},
+  {id:'mall',name:'仿商城',glyph:'🛍',cls:'g-mall'},
   {id:'settings',name:'設定',glyph:'⚙',cls:'g-settings'}
 ];
 function wallpaper(){
@@ -618,8 +687,10 @@ function showLock(){
 }
 function appIcon(a){
   var badge=(a.chat&&unreadFor(a.id))?'<span class="badge">'+unreadFor(a.id)+'</span>':'';
+  var custom=appIcons()[a.id];
+  var inner=custom?'<img src="'+custom+'" alt="">':a.glyph;
   return '<button class="app-icon" data-app="'+a.id+'">'
-    +'<span class="glyph '+a.cls+'">'+a.glyph+badge+'</span>'+a.name+'</button>';
+    +'<span class="glyph '+a.cls+'">'+inner+badge+'</span>'+a.name+'</button>';
 }
 function openApp(id){
   if(CHANNELS[id]){
@@ -628,6 +699,8 @@ function openApp(id){
     return;
   }
   if(id==='settings'){showSettings();return}
+  if(id==='wallet'){showWallet();return}
+  if(id==='mall'){showMall();return}
   var a=APPS.filter(function(x){return x.id===id})[0];
   if(a)showPlaceholder(a);
 }
@@ -733,6 +806,25 @@ function showSettings(){
     +'<input id="wallInput" type="file" accept="image/*" style="display:none">'
     +(w?'<button class="set-btn" id="wallReset">恢復預設壁紙</button>':'')
     +'<div class="set-note">壁紙只存在這台手機裡，不會傳給家人，每個人可以放自己喜歡的。</div></div>'
+    +'<div class="set-card"><h2>我的氣泡</h2>'
+    +'<div class="set-note" style="margin-top:0">只能改自己的氣泡，改好家人看你的訊息就是這個樣子。</div>'
+    +'<div class="swatch-row" id="bubbleSwatches"></div>'
+    +'<label class="set-note">每個 App 可以不一樣（選「跟上面一樣」就用上面的）</label>'
+    +['wechat','moru','ig','imessage'].map(function(c){
+        return '<div class="set-note">'+CHANNELS[c].name+'</div>'
+          +'<select class="set-select" data-bubble-app="'+c+'">'
+          +'<option value="">跟上面一樣</option>'
+          +Object.keys(BUBBLE_PRESETS).map(function(k){
+              return '<option value="'+k+'">'+BUBBLE_PRESETS[k].name+'</option>'}).join('')
+          +'</select>'}).join('')
+    +'<label class="set-note">自訂 CSS（進階，可留空；例如 background:#ffe3c2;border-radius:20px）</label>'
+    +'<textarea class="set-textarea" id="bubbleCss" maxlength="500" placeholder="background:#ffe3c2;color:#7a4a22"></textarea>'
+    +'<div class="bubble-preview"><div class="bubble" id="bubblePreview">這樣好看嗎</div></div>'
+    +'<button class="set-btn" id="btnBubbleSave">儲存我的氣泡</button>'
+    +'<div class="set-note" id="bubbleMsg"></div></div>'
+    +'<div class="set-card"><h2>桌面圖標</h2>'
+    +'<div class="set-note" style="margin-top:0">上傳圖片換掉桌面 App 圖標，只存在這台手機，每個人可以放自己的。</div>'
+    +'<div id="iconSetList"></div></div>'
     +'<div class="set-card"><h2>訊息提醒</h2>'
     +'<div class="set-note" id="notifyStatus" style="margin-top:0">'+esc(notifyStatusText())+'</div>'
     +'<button class="set-btn" id="btnNotify">開啟訊息提醒</button>'
@@ -747,6 +839,99 @@ function showSettings(){
     +'<button class="set-btn danger" id="btnLogout">登出</button></div>'
     +'</div>';
   document.getElementById('btnBack').onclick=function(){showDesktop()};
+  /* 氣泡設定 */
+  var bCfg=bubbleCfgOf(myRole());
+  var swBox=document.getElementById('bubbleSwatches');
+  swBox.innerHTML=Object.keys(BUBBLE_PRESETS).map(function(k){
+    var p=BUBBLE_PRESETS[k];
+    return '<button class="swatch'+(bCfg.preset===k?' on':'')+'" data-preset="'+k
+      +'" title="'+p.name+'" style="background:'+(p.sw||'#f3ddcb')+'"></button>';
+  }).join('');
+  var curPreset=bCfg.preset||'default';
+  document.getElementById('bubbleCss').value=bCfg.css||'';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bubble-app]'),function(sel){
+    sel.value=(bCfg.apps&&bCfg.apps[sel.getAttribute('data-bubble-app')])||'';
+    sel.onchange=previewBubble;
+  });
+  function collectBubble(){
+    var apps={};
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bubble-app]'),function(sel){
+      if(sel.value)apps[sel.getAttribute('data-bubble-app')]=sel.value;
+    });
+    return{preset:curPreset,css:document.getElementById('bubbleCss').value.trim(),apps:apps};
+  }
+  function previewBubble(){
+    var cfg=collectBubble();
+    var parts=[];
+    if(BUBBLE_PRESETS[cfg.preset]&&BUBBLE_PRESETS[cfg.preset].css)parts.push(BUBBLE_PRESETS[cfg.preset].css);
+    var custom=sanitizeCss(cfg.css);if(custom)parts.push(custom);
+    document.getElementById('bubblePreview').setAttribute('style',parts.join(';'));
+  }
+  Array.prototype.forEach.call(swBox.querySelectorAll('[data-preset]'),function(el){
+    el.onclick=function(){
+      curPreset=el.getAttribute('data-preset');
+      Array.prototype.forEach.call(swBox.querySelectorAll('.swatch'),function(x){x.classList.remove('on')});
+      el.classList.add('on');previewBubble();
+    };
+  });
+  document.getElementById('bubbleCss').oninput=previewBubble;
+  previewBubble();
+  document.getElementById('btnBubbleSave').onclick=function(){
+    var cfg=collectBubble();
+    cfg.css=sanitizeCss(cfg.css);
+    var msg=document.getElementById('bubbleMsg');msg.textContent='儲存中…';
+    api('/rest/v1/fam_members?user_id=eq.'+encodeURIComponent(state.session.user_id),
+      {method:'PATCH',prefer:'return=representation',body:{bubble_css:JSON.stringify(cfg)}})
+      .then(function(r){
+        if(r.status===200&&Array.isArray(r.json)&&r.json.length){
+          if(state.members[myRole()])state.members[myRole()].bubble_css=JSON.stringify(cfg);
+          if(state.member)state.member.bubble_css=JSON.stringify(cfg);
+          msg.textContent='儲存好了，家人看你的氣泡就是新樣子';
+        }else msg.textContent='氣泡還沒開通，請葙葙先貼仿錢包那段設定再試';
+      }).catch(function(){msg.textContent='沒存好，檢查一下網路再試一次'});
+  };
+  /* 圖標設定 */
+  var iconList=document.getElementById('iconSetList');
+  function renderIconList(){
+    var icons=appIcons();
+    iconList.innerHTML=APPS.map(function(a){
+      var custom=icons[a.id];
+      return '<div class="icon-set-row"><span class="glyph '+a.cls+'">'
+        +(custom?'<img src="'+custom+'" alt="">':a.glyph)+'</span>'
+        +'<span class="i-name">'+esc(a.name)+'</span>'
+        +'<label for="iconInput-'+a.id+'">上傳</label>'
+        +'<input id="iconInput-'+a.id+'" type="file" accept="image/*" style="display:none" data-icon-app="'+a.id+'">'
+        +(custom?'<button data-icon-reset="'+a.id+'">恢復</button>':'')
+        +'</div>';
+    }).join('');
+    Array.prototype.forEach.call(iconList.querySelectorAll('[data-icon-app]'),function(inp){
+      inp.onchange=function(){
+        var f=inp.files&&inp.files[0];if(!f)return;
+        var appId=inp.getAttribute('data-icon-app');
+        var reader=new FileReader();
+        reader.onload=function(){
+          var img=new Image();
+          img.onload=function(){
+            var side=Math.min(img.width,img.height),size=192;
+            var c=document.createElement('canvas');c.width=size;c.height=size;
+            c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+            var icons2=appIcons();icons2[appId]=c.toDataURL('image/png');
+            saveAppIcons(icons2);renderIconList();
+          };
+          img.onerror=function(){alert('這張圖讀不出來，換一張試試')};
+          img.src=reader.result;
+        };
+        reader.readAsDataURL(f);
+      };
+    });
+    Array.prototype.forEach.call(iconList.querySelectorAll('[data-icon-reset]'),function(btn){
+      btn.onclick=function(){
+        var icons2=appIcons();delete icons2[btn.getAttribute('data-icon-reset')];
+        saveAppIcons(icons2);renderIconList();
+      };
+    });
+  }
+  renderIconList();
   document.getElementById('btnNotify').onclick=function(){requestNotifyPermission()};
   var installBtn=document.getElementById('btnInstall');
   if(installBtn)installBtn.onclick=function(){promptInstall()};
@@ -838,8 +1023,13 @@ function openRoom(room,channel){
     +(room==='family'?'葙葙、爸爸、媽媽、弟弟':'一對一聊天')+'</div></div></div>'
     +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
     +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
+    +'<div class="plus-panel" id="plusPanel">'
+    +'<button class="pp-rp" id="btnRedPacket">🧧 紅包</button>'
+    +'<button id="btnTransfer">💸 轉帳</button>'
+    +'<button id="btnWallet2">👛 仿錢包</button></div>'
     +'<div class="composer"><button class="mic" id="btnMic" title="語音">🎙</button>'
     +'<input id="txtInput" type="text" placeholder="輸入訊息" autocomplete="off">'
+    +'<button class="plus-btn" id="btnPlus" title="更多">＋</button>'
     +'<button class="send" id="btnSend">送出</button></div></div>';
   document.getElementById('btnBack').onclick=function(){
     loadSummaries().then(function(){showList(channel)}).catch(function(){showList(channel)});
@@ -847,6 +1037,11 @@ function openRoom(room,channel){
   document.getElementById('btnSend').onclick=sendText;
   document.getElementById('txtInput').onkeydown=function(e){if(e.key==='Enter')sendText()};
   document.getElementById('btnMic').onclick=toggleRecord;
+  document.getElementById('btnPlus').onclick=function(){
+    document.getElementById('plusPanel').classList.toggle('on')};
+  document.getElementById('btnRedPacket').onclick=function(){openMoneySheet('redpacket')};
+  document.getElementById('btnTransfer').onclick=function(){openMoneySheet('transfer')};
+  document.getElementById('btnWallet2').onclick=function(){showWallet()};
   fetchMessages(true).then(function(){markRead()});
   state.pollTimer=setInterval(function(){
     if(state.view==='room')fetchMessages(false).then(markRead).catch(function(){});
@@ -888,24 +1083,35 @@ function renderMessages(scrollBottom){
     if(day!==lastDay){html+='<div class="day">'+esc(day)+'</div>';lastDay=day}
     var mine=m.sender===state.session.user_id;
     var role=mine?myRole():(senderRole(m.sender)||(ROOMS[state.room].members.filter(function(r){return r!==myRole()})[0]));
+    if(m.kind==='system'){
+      html+='<div class="sys-pill"><span>'+esc(m.body||'')+'</span></div>';
+      return;
+    }
     var inner;
-    if(m.kind==='voice'){
+    if(m.kind==='money'){
+      inner=moneyCardHtml(m,mine);
+    }else if(m.kind==='voice'){
       var dur=m.duration_sec?Math.max(1,Math.round(m.duration_sec))+'″':'';
       inner='<button class="voice-btn" data-voice="'+esc(m.audio_path||'')+'">'
         +'<span class="play">▶</span><span>語音 '+dur+'</span></button>';
     }else{
       inner=esc(m.body||'');
     }
+    var bStyle=bubbleStyleFor(role,state.channel);
     html+='<div class="row'+(mine?' me':'')+'">'
       +avatarHtml(role)
       +'<div class="msgwrap"><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
-      +'<div class="bubble">'+inner+'</div></div>'
+      +(m.kind==='money'?inner:'<div class="bubble"'+(bStyle?' style="'+esc(bStyle)+'"':'')+'>'+inner+'</div>')+'</div>'
       +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
   });
   box.innerHTML=html;
   Array.prototype.forEach.call(box.querySelectorAll('[data-voice]'),function(el){
     el.onclick=function(){playVoice(el.getAttribute('data-voice'),el)};
   });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-money]'),function(el){
+    el.onclick=function(){tapMoney(el.getAttribute('data-money'))};
+  });
+  loadRoomTxs().then(function(changed){if(changed&&state.view==='room')renderMessages(false)});
   if(scrollBottom||nearBottom)box.scrollTop=box.scrollHeight;
 }
 function markRead(){
@@ -1039,6 +1245,279 @@ function stopPolling(){
   state.pollTimer=null;state.listTimer=null;state.clockTimer=null;
 }
 
+
+/* ---------- 仿錢包 / 紅包轉帳 / 仿商城 / 氣泡 / 圖標 ---------- */
+var ICON_KEY='fam_app_icons_v1';
+function appIcons(){try{return JSON.parse(localStorage.getItem(ICON_KEY)||'{}')}catch(e){return{}}}
+function saveAppIcons(o){try{localStorage.setItem(ICON_KEY,JSON.stringify(o))}catch(e){}}
+var BUBBLE_PRESETS={
+  'default':{name:'預設',css:''},
+  'pink':{name:'粉色',css:'background:#ffd9e4;border-color:#ffc2d4;color:#7a3b4f',sw:'#ffd9e4'},
+  'mint':{name:'薄荷',css:'background:#cdeedd;border-color:#a8dfc4;color:#2f5d47',sw:'#cdeedd'},
+  'sky':{name:'天空',css:'background:#cfe6fb;border-color:#a9d0f5;color:#2c4d6e',sw:'#cfe6fb'},
+  'lavender':{name:'薰衣草',css:'background:#e2d9f7;border-color:#c9b8ef;color:#4c3a75',sw:'#e2d9f7'},
+  'peach':{name:'蜜桃',css:'background:#ffe3c2;border-color:#ffd09e;color:#7a4a22',sw:'#ffe3c2'},
+  'dark':{name:'深色',css:'background:#3d3330;border-color:#3d3330;color:#fff',sw:'#3d3330'},
+  'round':{name:'大圓角',css:'border-radius:22px',sw:'#f3ddcb'}
+};
+function sanitizeCss(css){
+  css=String(css||'').slice(0,500);
+  if(/url\s*\(|expression|javascript:|<|>|{|}|@|\\/i.test(css))return'';
+  var allow={'background':1,'background-color':1,'color':1,'border':1,'border-color':1,
+    'border-radius':1,'font-size':1,'padding':1,'box-shadow':1,'opacity':1,'font-weight':1};
+  return css.split(';').map(function(d){
+    var i=d.indexOf(':');if(i<0)return'';
+    var p=d.slice(0,i).trim().toLowerCase(),v=d.slice(i+1).trim();
+    if(!allow[p]||!v||/[<>]/.test(v))return'';
+    return p+':'+v;
+  }).filter(Boolean).join(';');
+}
+function bubbleCfgOf(role){
+  var m=state.members[role],raw=m&&m.bubble_css;
+  if(!raw)return{preset:'default',css:'',apps:{}};
+  try{var j=JSON.parse(raw);if(j&&typeof j==='object')
+    return{preset:j.preset||'default',css:j.css||'',apps:j.apps||{}}}catch(e){}
+  return{preset:'default',css:raw,apps:{}};
+}
+function bubbleStyleFor(role,channel){
+  var cfg=bubbleCfgOf(role);
+  var preset=(cfg.apps&&cfg.apps[channel])||cfg.preset||'default';
+  var parts=[];
+  if(BUBBLE_PRESETS[preset]&&BUBBLE_PRESETS[preset].css)parts.push(BUBBLE_PRESETS[preset].css);
+  var custom=sanitizeCss(cfg.css);
+  if(custom)parts.push(custom);
+  return parts.join(';');
+}
+function moneyReadyCheck(r){
+  if(r.status===200||r.status===201){state.moneyReady=true;return true}
+  if(r.status===400||r.status===404){state.moneyReady=false;return false}
+  return state.moneyReady;
+}
+function loadWallet(){
+  return Promise.all([
+    api('/rest/v1/fam_wallet?select=user_id,balance&user_id=eq.'+encodeURIComponent(state.session.user_id)),
+    api('/rest/v1/fam_tx?select=*&order=id.desc&limit=100')
+  ]).then(function(rs){
+    if(rs[0].status!==200||rs[1].status!==200){state.moneyReady=false;return false}
+    state.moneyReady=true;
+    state.wallet=(Array.isArray(rs[0].json)&&rs[0].json[0])?Number(rs[0].json[0].balance):1000;
+    state.txList=Array.isArray(rs[1].json)?rs[1].json:[];
+    state.txs={};state.txList.forEach(function(t){state.txs[t.id]=t});
+    return true;
+  }).catch(function(){state.moneyReady=false;return false});
+}
+function fmtMoney(n){return '¥'+Number(n||0).toFixed(2).replace(/\.00$/,'')}
+function moneyNoticeHtml(what){
+  return '<div class="notice">'+what+'快好了<br>請葙葙先貼一段設定（仿錢包那段），紅包、轉帳、商城就會開通。<br>在那之前聊天照常。</div>';
+}
+function showWallet(){
+  stopPolling();state.view='wallet';state.room=null;
+  app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button><h1>仿錢包</h1></div>'
+    +'<div class="page-scroll" id="walletBody"><div class="empty">載入中…</div></div>';
+  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  loadWallet().then(function(ok){
+    if(state.view!=='wallet')return;
+    var box=document.getElementById('walletBody');
+    if(!ok){box.innerHTML=moneyNoticeHtml('仿錢包');return}
+    var mine=state.txList.filter(function(t){
+      return t.from_user===state.session.user_id||t.to_user===state.session.user_id||t.claimed_by===state.session.user_id;
+    });
+    var html='<div class="wallet-hero"><div class="w-label">仿錢包餘額（娛樂用，不是真錢）</div>'
+      +'<div class="w-bal">'+fmtMoney(state.wallet)+'</div>'
+      +'<div class="w-note">這是小屋裡玩的仿錢，每個人一開始有 ¥1000。發紅包、轉帳、逛仿商城都用它，不會動到真的錢。</div></div>'
+      +'<button class="set-btn" id="btnGoMall">去仿商城逛逛</button>'
+      +'<div class="sec-title">交易紀錄</div>';
+    if(!mine.length)html+='<div class="empty">還沒有紀錄<br>去聊天裡發個紅包吧</div>';
+    mine.forEach(function(t){
+      var out=t.from_user===state.session.user_id;
+      var otherRole=senderRole(out?(t.claimed_by||t.to_user):t.from_user);
+      var title=t.kind==='mall'?'仿商城：'+(t.note||'商品')
+        :(t.kind==='redpacket'?'紅包':'轉帳')+(otherRole?' · '+nameOf(otherRole):'');
+      var st={pending:'待領取',claimed:'已領取',declined:'已退回',expired:'已過期退回'}[t.status]||t.status;
+      html+='<div class="tx-row"><div class="t-ico">'+(t.kind==='mall'?'🛍':t.kind==='redpacket'?'🧧':'💸')+'</div>'
+        +'<div class="t-mid"><div class="t-title">'+esc(title)+'</div>'
+        +'<div class="t-sub">'+esc(fmtTime(t.created_at))+' · '+st+(t.note&&t.kind!=='mall'?' · '+esc(t.note):'')+'</div></div>'
+        +'<div class="t-amt '+(out?'minus':'plus')+'">'+(out?'−':'+')+fmtMoney(t.amount)+'</div></div>';
+    });
+    box.innerHTML=html;
+    document.getElementById('btnGoMall').onclick=function(){showMall()};
+  });
+}
+var MALL_PRODUCTS=[
+  {id:'cake',ico:'🍰',name:'草莓蛋糕',desc:'仿的，看起來很好吃',price:88},
+  {id:'bubble-tea',ico:'🧋',name:'珍珠奶茶',desc:'半糖去冰，仿的',price:60},
+  {id:'plush',ico:'🧸',name:'小熊玩偶',desc:'抱著睡覺剛剛好',price:199},
+  {id:'flower',ico:'💐',name:'一束花',desc:'送給媽媽最合適',price:128},
+  {id:'ramen',ico:'🍜',name:'熱呼呼拉麵',desc:'仿的拉麵也香',price:120},
+  {id:'ice',ico:'🍦',name:'冰淇淋',desc:'夏天就是要吃',price:45},
+  {id:'book',ico:'📚',name:'一本小說',desc:'睡前看兩章',price:150},
+  {id:'game',ico:'🎮',name:'小遊戲卡',desc:'弟弟應該喜歡',price:299},
+  {id:'coffee',ico:'☕',name:'熱咖啡',desc:'爸爸的提神小物',price:80},
+  {id:'fruit',ico:'🍑',name:'水蜜桃一盒',desc:'甜甜的，像家裡',price:168},
+  {id:'ticket',ico:'🎬',name:'電影票',desc:'全家一起看',price:250},
+  {id:'star',ico:'⭐',name:'一顆星星',desc:'掛在小屋屋頂上',price:520}
+];
+function showMall(){
+  stopPolling();state.view='mall';state.room=null;
+  app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button><h1>仿商城</h1></div>'
+    +'<div class="page-scroll" id="mallBody"><div class="empty">載入中…</div></div>';
+  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  loadWallet().then(function(ok){
+    if(state.view!=='mall')return;
+    var box=document.getElementById('mallBody');
+    if(!ok){box.innerHTML=moneyNoticeHtml('仿商城');return}
+    var orders=state.txList.filter(function(t){return t.kind==='mall'&&t.from_user===state.session.user_id});
+    var html='<div class="set-note" style="margin:2px 2px 11px">仿商城 · 娛樂用，不是真錢。餘額 <b id="mallBal">'+fmtMoney(state.wallet)+'</b>，買東西扣仿錢。</div>'
+      +'<div class="mall-grid">'
+      +MALL_PRODUCTS.map(function(p){
+        return '<div class="mall-item"><div class="p-ico">'+p.ico+'</div>'
+          +'<div class="p-name">'+esc(p.name)+'</div><div class="p-desc">'+esc(p.desc)+'</div>'
+          +'<div class="p-price">'+fmtMoney(p.price)+'</div>'
+          +'<button data-buy="'+p.id+'">買下來</button></div>';
+      }).join('')+'</div>'
+      +'<div class="sec-title">我的訂單</div><div id="mallOrders">'
+      +(orders.length?orders.map(function(t){
+          return '<div class="tx-row"><div class="t-ico">🛍</div><div class="t-mid">'
+            +'<div class="t-title">'+esc(t.note||'商品')+'</div>'
+            +'<div class="t-sub">'+esc(fmtTime(t.created_at))+' · 已買下（仿）</div></div>'
+            +'<div class="t-amt minus">−'+fmtMoney(t.amount)+'</div></div>';
+        }).join(''):'<div class="empty">還沒有訂單</div>')
+      +'</div>';
+    box.innerHTML=html;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-buy]'),function(el){
+      el.onclick=function(){buyProduct(el.getAttribute('data-buy'))};
+    });
+  });
+}
+function buyProduct(id){
+  var p=MALL_PRODUCTS.filter(function(x){return x.id===id})[0];
+  if(!p)return;
+  if(!confirm('用仿錢 '+fmtMoney(p.price)+' 買「'+p.name+'」嗎？（娛樂用，不是真錢）'))return;
+  api('/rest/v1/rpc/fam_mall_buy',{method:'POST',body:{p_item:p.id,p_price:p.price,p_name:p.name}})
+    .then(function(r){
+      var j=r.json||{};
+      if(r.status===200&&j.ok){
+        state.wallet=Number(j.balance);
+        if(confirm('買好了！要分享到「我們一家」群聊嗎？')){
+          api('/rest/v1/fam_messages',{method:'POST',body:{
+            room:'family',channel:'wechat',sender:state.session.user_id,kind:'text',
+            body:'我在仿商城買了'+p.ico+p.name+'（'+fmtMoney(p.price)+'，娛樂用）'}})
+            .catch(function(){});
+        }
+        showMall();
+      }else if(j.reason==='insufficient')alert('仿錢不夠了，餘額 '+fmtMoney(j.balance||state.wallet));
+      else alert('沒買成，檢查一下網路再試一次');
+    }).catch(function(){alert('沒買成，檢查一下網路再試一次')});
+}
+function closeSheet(){var m=document.getElementById('famModal');if(m)m.remove()}
+function openMoneySheet(kind){
+  closeSheet();
+  var others=ROOMS[state.room].members.filter(function(r){return r!==myRole()});
+  var needPick=kind==='transfer'&&others.length>1;
+  var d=document.createElement('div');d.id='famModal';d.className='fam-modal';
+  d.innerHTML='<div class="fam-sheet"><h2>'+(kind==='redpacket'?'🧧 發紅包':'💸 轉帳')+'</h2>'
+    +'<div class="sub">仿錢娛樂用，不是真錢。'
+    +(kind==='redpacket'&&others.length>1?'群聊紅包先搶先得，一人領走。':'')+'</div>'
+    +(needPick?'<label>轉給誰</label><select id="moneyTo">'
+      +others.map(function(r){return '<option value="'+r+'">'+esc(nameOf(r))+'</option>'}).join('')+'</select>':'')
+    +'<label>金額（仿錢）</label><input id="moneyAmt" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="例如 8.88">'
+    +'<label>留言</label><input id="moneyNote" type="text" maxlength="40" placeholder="'
+    +(kind==='redpacket'?'恭喜發財':'給你的')+'">'
+    +'<div class="err" id="moneyErr"></div>'
+    +'<div class="row2"><button class="cancel" id="moneyCancel">取消</button>'
+    +'<button class="go" id="moneyGo">'+(kind==='redpacket'?'塞進紅包':'轉過去')+'</button></div></div>';
+  document.body.appendChild(d);
+  d.onclick=function(e){if(e.target===d)closeSheet()};
+  document.getElementById('moneyCancel').onclick=closeSheet;
+  document.getElementById('moneyGo').onclick=function(){
+    var amt=parseFloat(document.getElementById('moneyAmt').value);
+    var note=(document.getElementById('moneyNote').value||'').trim();
+    var err=document.getElementById('moneyErr');
+    if(!amt||amt<=0)return err.textContent='金額要大於 0';
+    if(amt>10000)return err.textContent='一次最多 ¥10000 仿錢';
+    var toRole=needPick?document.getElementById('moneyTo').value
+      :(others.length===1?others[0]:null);
+    var toUser=(kind==='transfer'||others.length===1)
+      ?(state.members[toRole]&&state.members[toRole].user_id):null;
+    if(kind==='transfer'&&!toUser)return err.textContent='對方還沒加入小屋，等他註冊好再轉';
+    var btn=document.getElementById('moneyGo');btn.disabled=true;btn.textContent='送出中…';
+    api('/rest/v1/rpc/fam_send_money',{method:'POST',body:{
+      p_kind:kind,p_amount:amt,p_note:note,p_room:state.room,
+      p_channel:state.channelReady?state.channel:'wechat',p_to_user:toUser}})
+      .then(function(r){
+        var j=r.json||{};
+        if(r.status===200&&j.ok){
+          state.wallet=Number(j.balance);closeSheet();
+          var panel=document.getElementById('plusPanel');if(panel)panel.classList.remove('on');
+          fetchMessages(false).then(function(){markRead();loadWallet()});
+        }else if(j.reason==='insufficient'){btn.disabled=false;btn.textContent='再試一次';
+          err.textContent='仿錢不夠了，餘額 '+fmtMoney(j.balance||0);}
+        else if(r.status===400||r.status===404){btn.disabled=false;
+          err.textContent='還沒開通，請葙葙先貼仿錢包那段設定';}
+        else{btn.disabled=false;err.textContent='沒送出去，檢查一下網路再試一次';}
+      }).catch(function(){btn.disabled=false;err.textContent='沒送出去，檢查一下網路再試一次'});
+  };
+}
+function moneyCardHtml(m,mine){
+  var data={};try{data=JSON.parse(m.body||'{}')}catch(e){}
+  var tx=state.txs&&state.txs[data.tx];
+  var kind=data.kind||(tx&&tx.kind)||'redpacket';
+  var amount=data.amount||(tx&&tx.amount)||0;
+  var note=data.note||(tx&&tx.note)||'';
+  var status=tx?tx.status:'pending';
+  var stText={pending:mine?'待領取':'點開領取',claimed:'已領取',declined:'已退回',expired:'已過期'}[status]||'';
+  return '<button class="money-card'+(kind==='transfer'?' tf':'')+(status!=='pending'?' done':'')
+    +'" data-money="'+esc(String(data.tx||''))+'">'
+    +'<span class="mc-top"><span class="mc-ico">'+(kind==='redpacket'?'🧧':'💸')+'</span>'
+    +'<span class="mc-amt">'+fmtMoney(amount)+'</span></span>'
+    +(note?'<span class="mc-note" style="display:block">'+esc(note)+'</span>':'')
+    +'<span class="mc-foot"><span>葙葙小屋 · 仿'+(kind==='redpacket'?'紅包':'轉帳')+'</span><span>'+stText+'</span></span>'
+    +'</button>';
+}
+function tapMoney(txId){
+  var tx=state.txs&&state.txs[txId];
+  if(!tx){loadWallet().then(function(){renderMessages(false)});return}
+  if(tx.from_user===state.session.user_id){
+    alert(tx.status==='pending'?'等家人領取中（仿錢娛樂用）'
+      :tx.status==='claimed'?'已被領取':'已退回你的仿錢包');
+    return;
+  }
+  if(tx.status!=='pending'){alert('這個已經處理過了');return}
+  var label=tx.kind==='redpacket'?'領紅包':'收款';
+  var msg='要'+label+' '+fmtMoney(tx.amount)+' 仿錢嗎？（娛樂用，不是真錢）';
+  if(tx.kind==='transfer')msg+='\n按取消就不收、退回去。';
+  if(confirm(msg)){
+    api('/rest/v1/rpc/fam_claim_money',{method:'POST',body:{p_tx:Number(txId)}})
+      .then(function(r){
+        var j=r.json||{};
+        if(r.status===200&&j.ok){state.wallet=Number(j.balance);
+          fetchMessages(false).then(function(){loadWallet().then(function(){renderMessages(false)})});}
+        else if(j.reason==='taken')alert('手慢了，已經被領走了');
+        else if(j.reason==='expired')alert('過期了，已經退回給對方');
+        else alert('沒領成，檢查一下網路再試一次');
+      }).catch(function(){alert('沒領成，檢查一下網路再試一次')});
+  }else if(tx.kind==='transfer'){
+    api('/rest/v1/rpc/fam_decline_money',{method:'POST',body:{p_tx:Number(txId)}})
+      .then(function(){fetchMessages(false).then(function(){loadWallet().then(function(){renderMessages(false)})})})
+      .catch(function(){});
+  }
+}
+function loadRoomTxs(){
+  var ids=state.messages.filter(function(m){return m.kind==='money'})
+    .map(function(m){try{return JSON.parse(m.body||'{}').tx}catch(e){return null}})
+    .filter(function(x){return x&&!(state.txs&&state.txs[x])});
+  if(!ids.length)return Promise.resolve(false);
+  return api('/rest/v1/fam_tx?select=*&id=in.('+ids.join(',')+')').then(function(r){
+    if(r.status!==200||!Array.isArray(r.json))return false;
+    state.txs=state.txs||{};
+    r.json.forEach(function(t){state.txs[t.id]=t});
+    return true;
+  }).catch(function(){return false});
+}
+window.__famMoney={showWallet:showWallet,showMall:showMall,openMoneySheet:openMoneySheet,
+  tapMoney:tapMoney,loadWallet:loadWallet,sanitizeCss:sanitizeCss,bubbleStyleFor:bubbleStyleFor,
+  buyProduct:buyProduct,products:MALL_PRODUCTS};
+
 /* ---------- 訊息提醒 / 加入桌面 ---------- */
 function notifyStatusText(){
   if(typeof Notification==='undefined')return'這個瀏覽器不支援系統通知，網站裡的訊息彈窗還是會提醒你。';
@@ -1082,7 +1561,8 @@ function showNewMessageNotice(cand){
   var role=senderRole(m.sender)||(ROOMS[room].members.filter(function(r){return r!==myRole()})[0]);
   var senderName=nameOf(role);
   var title=room==='family'?senderName+'（我們一家）':senderName;
-  var body=m.kind==='voice'?'傳了一則語音訊息':(m.body||'');
+  var body=m.kind==='voice'?'傳了一則語音訊息'
+    :m.kind==='money'?'傳了一個仿紅包/轉帳，快去看看':(m.body||'');
   var appName=(CHANNELS[channel]&&CHANNELS[channel].name)||channel;
   var el=document.getElementById('famNotice');
   if(!el){el=document.createElement('button');el.id='famNotice';document.body.appendChild(el)}
