@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-7">
-<!-- FAM_VERSION:20261217-7 -->
+<meta name="fam-version" content="20261217-8">
+<!-- FAM_VERSION:20261217-8 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -79,6 +79,8 @@ input{font-family:inherit}
 .sender{font-size:12px;color:var(--muted);margin:0 4px 3px}
 .row.me .sender{text-align:right}
 .mtime{font-size:11px;color:var(--muted);flex:none;padding-bottom:3px}
+.receipt{font-size:10.5px;color:var(--muted);text-align:right;margin-top:2px;cursor:pointer}
+.receipt.read{color:#7a9a6d}
 .voice-btn{display:flex;align-items:center;gap:9px;border:0;background:transparent;font-size:16px;color:var(--ink);padding:2px 0;min-width:110px}
 .voice-btn .play{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
 .composer{display:flex;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
@@ -288,7 +290,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-7';
+const FAM_VERSION='20261217-8';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var LS_KEY='fam_auth_session_v1';
@@ -305,7 +307,7 @@ var ROOMS={
   'family':{members:['daughter','dad','mom','brother']}
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
-  summaries:{},reads:{},channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,noticeTimer:null,noticeReady:false,lastNoticeIds:{},deferredInstall:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
+  summaries:{},reads:{},roomReads:{},readsReady:false,channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,noticeTimer:null,noticeReady:false,lastNoticeIds:{},deferredInstall:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
   audioCache:{},avatarUrls:{},playing:null,wallet:null,txs:{},txList:[],moneyReady:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -1042,9 +1044,11 @@ function openRoom(room,channel){
   document.getElementById('btnRedPacket').onclick=function(){openMoneySheet('redpacket')};
   document.getElementById('btnTransfer').onclick=function(){openMoneySheet('transfer')};
   document.getElementById('btnWallet2').onclick=function(){showWallet()};
-  fetchMessages(true).then(function(){markRead()});
+  state.roomReads={};state.readsReady=false;
+  fetchMessages(true).then(function(){if(state.view==='room'&&state.room===room&&state.channel===channel){markRead();loadRoomReads()}});
   state.pollTimer=setInterval(function(){
-    if(state.view==='room')fetchMessages(false).then(markRead).catch(function(){});
+    if(state.view==='room'&&state.room===room&&state.channel===channel)
+      fetchMessages(false).then(function(){markRead();loadRoomReads()}).catch(function(){});
   },2000);
 }
 function fetchMessages(first){
@@ -1101,7 +1105,8 @@ function renderMessages(scrollBottom){
     html+='<div class="row'+(mine?' me':'')+'">'
       +avatarHtml(role)
       +'<div class="msgwrap"><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
-      +(m.kind==='money'?inner:'<div class="bubble"'+(bStyle?' style="'+esc(bStyle)+'"':'')+'>'+inner+'</div>')+'</div>'
+      +(m.kind==='money'?inner:'<div class="bubble"'+(bStyle?' style="'+esc(bStyle)+'"':'')+'>'+inner+'</div>')
+      +(mine?receiptHtml(m):'')+'</div>'
       +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
   });
   box.innerHTML=html;
@@ -1111,8 +1116,43 @@ function renderMessages(scrollBottom){
   Array.prototype.forEach.call(box.querySelectorAll('[data-money]'),function(el){
     el.onclick=function(){tapMoney(el.getAttribute('data-money'))};
   });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-readers]'),function(el){
+    el.onclick=function(){var n=el.getAttribute('data-readers');if(n)alert('已讀：'+n)};
+  });
   loadRoomTxs().then(function(changed){if(changed&&state.view==='room')renderMessages(false)});
   if(scrollBottom||nearBottom)box.scrollTop=box.scrollHeight;
+}
+function receiptHtml(m){
+  if(!state.readsReady)return '';
+  var others=ROOMS[state.room].members.filter(function(r){return r!==myRole()});
+  var readers=others.filter(function(r){
+    var mem=state.members[r];
+    return mem&&(state.roomReads[mem.user_id]||0)>=m.id;
+  });
+  var names=readers.map(function(r){return nameOf(r)}).join('、');
+  var text=state.room==='family'
+    ?(readers.length?readers.length+'人已讀':'未讀')
+    :(readers.length?'已讀':'未讀');
+  return '<div class="receipt'+(readers.length?' read':'')+'" data-readers="'+esc(names)+'" title="'+esc(names?'已讀：'+names:'還沒有人讀')+'">'+text+'</div>';
+}
+function loadRoomReads(){
+  if(state.view!=='room')return Promise.resolve();
+  var room=state.room,channel=state.channel;
+  var q='/rest/v1/fam_reads?select=user_id,room,'+(state.channelReady?'channel,':'')+'last_read_id'
+    +'&room=eq.'+encodeURIComponent(room)
+    +(state.channelReady?'&channel=eq.'+encodeURIComponent(channel):'');
+  return api(q).then(function(r){
+    if(r.status!==200||!Array.isArray(r.json))return;
+    if(state.view!=='room'||state.room!==room||state.channel!==channel)return;
+    var next={},ready=false;
+    r.json.forEach(function(x){
+      next[x.user_id]=x.last_read_id;
+      if(x.user_id!==state.session.user_id)ready=true;
+    });
+    var changed=JSON.stringify(next)!==JSON.stringify(state.roomReads)||ready!==state.readsReady;
+    state.roomReads=next;state.readsReady=ready;
+    if(changed)renderMessages(false);
+  }).catch(function(){});
 }
 function markRead(){
   if(state.view!=='room'||!state.lastId)return Promise.resolve();
