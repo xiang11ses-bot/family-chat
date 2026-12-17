@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="fam-version" content="20261217-5">
+<!-- FAM_VERSION:20261217-5 -->
 <title>葙葙小屋 · 家人聊天</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -190,6 +195,8 @@ html,body{font-size:15px}
 .list-wechat{background:#ededed}.list-moru{background:linear-gradient(165deg,#dfe9f2,#f3e9e4)}
 .list-ig,.list-imessage{background:#fff}
 .notice{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted);line-height:1.7;font-size:15px}
+#famUpdateToast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(61,51,48,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+#famUpdateToast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -197,6 +204,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
+const FAM_VERSION='20261217-5';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var LS_KEY='fam_auth_session_v1';
@@ -812,7 +820,11 @@ function fetchMessages(first){
       if(!known[m.id]){state.messages.push(m);added++}
       if(m.id>state.lastId)state.lastId=m.id;
     });
-    if(first||added)renderMessages(first);
+    if(first||added){
+      var unknown=state.messages.some(function(m){return m.sender!==state.session.user_id&&!senderRole(m.sender)});
+      if(unknown){loadMembers().then(function(){renderMessages(first)}).catch(function(){renderMessages(first)})}
+      else renderMessages(first);
+    }
   });
 }
 function renderMessages(scrollBottom){
@@ -828,7 +840,7 @@ function renderMessages(scrollBottom){
     var d=new Date(m.created_at),day=d.toLocaleDateString('zh-TW');
     if(day!==lastDay){html+='<div class="day">'+esc(day)+'</div>';lastDay=day}
     var mine=m.sender===state.session.user_id;
-    var role=mine?myRole():(senderRole(m.sender)||'family');
+    var role=mine?myRole():(senderRole(m.sender)||(ROOMS[state.room].members.filter(function(r){return r!==myRole()})[0]));
     var inner;
     if(m.kind==='voice'){
       var dur=m.duration_sec?Math.max(1,Math.round(m.duration_sec))+'″':'';
@@ -980,6 +992,60 @@ function stopPolling(){
   state.pollTimer=null;state.listTimer=null;state.clockTimer=null;
 }
 
+/* ---------- 自動更新（桌面圖標版不用手動刷新） ---------- */
+var famPendingVersion=null,famUpdateTimer=null,famChecking=false;
+function famBusy(){
+  var inp=document.getElementById('txtInput');
+  if(inp&&inp.value&&inp.value.trim())return true;
+  if(state.recorder&&state.recorder.state==='recording')return true;
+  return false;
+}
+function famToast(){
+  var t=document.getElementById('famUpdateToast');
+  if(!t){t=document.createElement('div');t.id='famUpdateToast';document.body.appendChild(t)}
+  t.textContent='有新版本，正在更新…';t.classList.add('on');
+}
+function famDoReload(v){
+  try{
+    if(sessionStorage.getItem('fam_reloaded_version')===v)return;
+    sessionStorage.setItem('fam_reloaded_version',v);
+  }catch(e){}
+  famToast();
+  var url=location.pathname+'?v='+encodeURIComponent(v)+(location.hash||'');
+  window.__famReloadAttempt=url;
+  setTimeout(function(){try{location.replace(url)}catch(e){}},600);
+}
+function famMaybeReload(v){
+  if(!v||v<=FAM_VERSION)return;
+  try{if(sessionStorage.getItem('fam_reloaded_version')===v)return}catch(e){}
+  famPendingVersion=v;
+  if(famBusy()){
+    if(famUpdateTimer)clearTimeout(famUpdateTimer);
+    famUpdateTimer=setTimeout(function(){famMaybeReload(famPendingVersion)},30000);
+    return;
+  }
+  famDoReload(v);
+}
+function famCheckUpdate(){
+  if(famChecking||document.hidden||typeof fetch==='undefined')return Promise.resolve(null);
+  famChecking=true;
+  return fetch(location.pathname+'?__vcheck='+Date.now(),{cache:'no-store'})
+    .then(function(r){return r.text()})
+    .then(function(t){
+      var m=t.match(/FAM_VERSION\s*=\s*'([^']+)'/);
+      var v=m?m[1]:null;
+      famChecking=false;
+      if(v)famMaybeReload(v);
+      return v;
+    }).catch(function(){famChecking=false;return null});
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden)famCheckUpdate();
+});
+setInterval(function(){if(!document.hidden)famCheckUpdate()},5*60*1000);
+window.__famUpdate={version:FAM_VERSION,check:famCheckUpdate,maybeReload:famMaybeReload,
+  pending:function(){return famPendingVersion}};
+
 /* ---------- 開機 ---------- */
 state.session=lsGet();
 if(state.session&&state.session.access_token){
@@ -988,6 +1054,7 @@ if(state.session&&state.session.access_token){
   showAuth('login');
 }
 window.__famReady=true;
+famCheckUpdate();
 })();
 </script>
 </body>
