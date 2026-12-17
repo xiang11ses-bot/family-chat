@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-14">
-<!-- FAM_VERSION:20261217-14 -->
+<meta name="fam-version" content="20261217-15">
+<!-- FAM_VERSION:20261217-15 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -418,6 +418,56 @@ html,body{font-size:15px}
 .img-viewer .iv-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;z-index:2}
 .img-viewer .iv-hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.65);font-size:12.5px;pointer-events:none}
 .sticker-panel .sp-img-btn{display:block;width:100%;border:0;background:#f5ece3;color:#8a6a55;border-radius:12px;padding:11px;font-size:14.5px;font-weight:700;margin-bottom:9px}
+
+/* Bilibili / NetEase parity */
+.bili-page{background:#fff;color:#18191c}.bili-top{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#fff}
+.bili-top .back{background:#fff0f4;color:#fb7299}.bili-logo{font-weight:800;color:#fb7299;font-size:17px;white-space:nowrap}
+.bili-search{flex:1;display:flex;align-items:center;gap:6px;background:#f1f2f3;border-radius:999px;padding:3px 4px 3px 13px;min-width:0}
+.bili-search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14px}.bili-search button{border:0;background:#fb7299;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700}
+.bili-tabs{display:flex;gap:4px;overflow-x:auto;padding:0 10px;border-bottom:.5px solid #f0f0f2;background:#fff;scrollbar-width:none}
+.bili-tabs button{flex:none;border:0;background:none;font-size:15px;color:#61666d;padding:10px 12px 8px;border-bottom:2.5px solid transparent}
+.bili-tabs button.on{color:#fb7299;font-weight:700;border-color:#fb7299}
+.bili-scroll{flex:1;overflow-y:auto;padding:12px 10px 86px;background:#fff}
+.bili-feed{display:grid;grid-template-columns:1fr 1fr;gap:16px 9px}
+.bili-card{border:0;background:#fff;text-align:left;padding:0;color:#18191c;min-width:0}
+.bili-cover{position:relative;aspect-ratio:16/10;border-radius:9px;overflow:hidden;background:#f1f2f3}
+.bili-cover img{width:100%;height:100%;object-fit:cover;display:block}.bili-cover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,#0007)}
+.bili-stats{position:absolute;left:7px;bottom:6px;color:#fff;font-size:11px;z-index:2;text-shadow:0 1px 4px #000c}
+.bili-dur{position:absolute;right:7px;bottom:6px;color:#fff;font-size:11px;z-index:2;text-shadow:0 1px 4px #000c}
+.bili-ctitle{font-size:13.5px;line-height:1.45;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px;margin-top:7px}
+.bili-cmeta{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#9499a0;margin-top:4px}.bili-cmeta span:first-child{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bili-bottom,.ncm-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;background:rgba(255,255,255,.97);border-top:.5px solid #e8e8ea;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.bili-bottom button,.ncm-bottom button{flex:1;border:0;background:none;color:#61666d;font-size:11px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.bili-bottom button b,.ncm-bottom button b{font-size:20px;line-height:1}.bili-bottom button.on{color:#fb7299;font-weight:700}
+.bili-actions{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.bili-actions button{flex:none;border:1px solid #ffd7e4;background:#fff7fa;color:#8a4a5e;border-radius:999px;padding:8px 13px;font-size:13px}
+.bili-actions button.on{background:#fb7299;color:#fff;border-color:#fb7299}
+.hist-row{display:flex;gap:11px;width:100%;border:0;background:#fff;text-align:left;padding:9px 2px;border-bottom:.5px solid #f0f0f2;align-items:center;color:#18191c}
+.hist-row img{width:112px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:#f1f2f3;flex:none}
+.hist-row .mid{flex:1;min-width:0}.hist-row .t{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hist-row .s{font-size:12px;color:#9499a0;margin-top:5px}.continue-card{display:flex;gap:11px;align-items:center;background:#fff0f4;border:1px solid #ffd7e4;border-radius:14px;padding:10px;margin-bottom:12px;width:100%;text-align:left;color:#5c3542}
+.continue-card img{width:96px;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.ncm-page{background:#f7f8fa;color:#23252b}.ncm-top{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#fff}
+.ncm-logo{width:34px;height:34px;border-radius:50%;background:#ec4141;color:#fff;display:grid;place-items:center;font-size:19px;flex:none}
+.ncm-search{flex:1;display:flex;background:#f2f3f5;border-radius:999px;padding:3px 4px 3px 14px;min-width:0}.ncm-search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14px}
+.ncm-search button{border:0;background:#ec4141;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700}
+.ncm-scroll{flex:1;overflow-y:auto;padding:12px 14px 96px}
+.ncm-chips{display:flex;gap:9px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.ncm-chips button{flex:none;border:0;background:#fff;border-radius:14px;padding:11px 14px;font-size:13px;box-shadow:0 2px 8px #0000000d}
+.ncm-sec{font-size:16px;font-weight:800;margin:14px 0 10px;display:flex;justify-content:space-between;align-items:center}.ncm-sec span{font-size:12px;color:#9aa0ad;font-weight:400}
+.pl-row{display:flex;gap:11px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.pl-card{flex:none;width:118px;border:0;background:none;text-align:left;padding:0;color:#23252b}
+.pl-card img{width:118px;height:118px;border-radius:12px;object-fit:cover;background:#e8eaef}.pl-card .t{font-size:12.5px;line-height:1.4;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncm-hero{margin:-12px -14px 0;background:linear-gradient(160deg,#8d93a8,#4a4d5c);color:#fff;padding:18px 16px 34px;text-align:center;position:relative}
+.ncm-hero .avatar{width:72px;height:72px;font-size:28px;margin:0 auto;border:2px solid #ffffffcc}.ncm-hero .nm{font-size:18px;font-weight:800;margin-top:8px}
+.ncm-hero .sig{font-size:13px;opacity:.92;margin-top:4px}.ncm-stats{display:flex;justify-content:center;gap:26px;margin-top:13px;font-size:12px}.ncm-stats b{display:block;font-size:16px}
+.ncm-sheet{background:#f7f8fa;border-radius:18px 18px 0 0;margin:-16px -14px 0;padding:8px 14px 16px;position:relative}
+.ncm-bottom button.on{color:#ec4141;font-weight:700}
+.song-row{border:0;box-shadow:none;border-bottom:.5px solid #eef0f3;border-radius:0;margin:0;padding:9px 2px;background:transparent}
+.song-row .like{flex:none;border:0;background:none;font-size:19px;color:#c8ccd4;padding:6px}.song-row .like.on{color:#ec4141}
+.player-card{border:0;box-shadow:0 8px 24px #00000010}.player-card img.cover{border-radius:50%;box-shadow:0 0 0 12px #24252b,0 10px 24px #0003}
+.player-card.playing img.cover{animation:famSpin 14s linear infinite}@keyframes famSpin{to{transform:rotate(360deg)}}
+.set-input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fdfaf7;font-size:14px;margin:4px 0 9px}
+.api-link{word-break:break-all;background:#f7efe7;border-radius:11px;padding:10px 12px;font-size:12.5px;color:#7a6558;margin:6px 0}
+.media-page{position:relative}
 </style>
 </head>
 <body>
@@ -425,7 +475,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-14';
+const FAM_VERSION='20261217-15';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -991,6 +1041,19 @@ function showSettings(back){
     +'<ol class="set-steps">'
     +'<li>Android：用 <b>Chrome</b> 開這個網站，點右上角 ⋮，選「加入主畫面」或「安裝應用程式」。（Google 搜尋 App 裡面沒辦法加，要用 Chrome 開。）</li>'
     +'<li>iPhone：用 Safari 開，點下方分享按鈕，選「加入主畫面」。</li></ol></div>'
+    +'<div class="set-card"><h2>音樂／影廳接口</h2>'
+    +'<div class="set-note" style="margin-top:0">不填也能用：預設用已驗證的公開接口，失敗會自動換備援。填了自己的接口會優先用，失敗再輪替公開備援。只存在這台手機。</div>'
+    +'<label class="set-note">網易雲接口地址（自訂，可留空）</label>'
+    +'<input class="set-input" id="ncmApiInput" type="url" placeholder="https://你的接口地址" value="'+esc(customNcmApi())+'">'
+    +'<label class="set-note">影廳 B 站代理前綴（自訂，可留空；例如 https://代理/?url=）</label>'
+    +'<input class="set-input" id="biliProxyInput" type="url" placeholder="留空用預設代理鏈" value="'+esc(customBiliProxy())+'">'
+    +'<button class="set-btn" id="btnApiSave">儲存接口設定</button>'
+    +'<button class="set-btn" id="btnApiTest">測試接口</button>'
+    +'<div class="set-note" id="apiMsg"></div>'
+    +'<div class="set-note">想要自己的網易雲接口：複製下面連結用瀏覽器打開，可在 Vercel 一鍵部署，部署好把你的地址填回上面。</div>'
+    +'<div class="api-link" id="apiDeployLink">https://vercel.com/new/clone?repository-url=https://github.com/NeteaseCloudMusicApiEnhanced/api-vercel-init</div>'
+    +'<button class="set-btn" id="btnApiCopy">複製一鍵部署連結</button>'
+    +'<button class="set-btn" id="btnApiOpen">打開一鍵部署</button></div>'
     +'<div class="set-card"><h2>小屋</h2>'
     +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
     +'<button class="set-btn danger" id="btnLogout">登出</button></div>'
@@ -1096,6 +1159,30 @@ function showSettings(back){
     });
   }
   renderIconList();
+  document.getElementById('btnApiSave').onclick=function(){
+    var ncm=cleanApiBase(document.getElementById('ncmApiInput').value);
+    var proxy=document.getElementById('biliProxyInput').value.trim();
+    try{
+      if(ncm)localStorage.setItem('fam_ncm_api_custom',ncm);else localStorage.removeItem('fam_ncm_api_custom');
+      if(proxy)localStorage.setItem('fam_bili_proxy_custom',proxy);else localStorage.removeItem('fam_bili_proxy_custom');
+      localStorage.removeItem('fam_ncm_api_good');
+    }catch(e){}
+    document.getElementById('apiMsg').textContent=ncm?'儲存好了，音樂會優先用你的接口，失敗自動換備援':'儲存好了，使用預設公開接口順序';
+  };
+  document.getElementById('btnApiTest').onclick=function(){
+    var msg=document.getElementById('apiMsg');msg.textContent='測試中…';
+    document.getElementById('btnApiSave').click();
+    ncmGet('/top/song?type=0').then(function(){msg.textContent='網易雲接口通了 ✓'})
+      .catch(function(){msg.textContent='網易雲接口現在不通，會自動換備援；檢查一下地址'});
+  };
+  document.getElementById('btnApiCopy').onclick=function(){
+    var link=document.getElementById('apiDeployLink').textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(link);
+    document.getElementById('apiMsg').textContent='一鍵部署連結已複製';
+  };
+  document.getElementById('btnApiOpen').onclick=function(){
+    window.open(document.getElementById('apiDeployLink').textContent,'_blank');
+  };
   document.getElementById('btnNotify').onclick=function(){requestNotifyPermission().then(function(){enablePush()})};
   document.getElementById('btnPush').onclick=function(){enablePush()};
   refreshPushStatus();
@@ -2614,10 +2701,14 @@ var NCM_APIS=['https://zm.wwoyun.cn','https://wyyapi.9ll.uk',
   'https://ncm-api.vercel.app','https://netease-cloud-music-api.vercel.app',
   'https://api-netease.vercel.app','https://ncm-api-enhanced.vercel.app'];
 var NCM_REALIP='116.25.146.177';
+function cleanApiBase(v){return String(v||'').trim().replace(/\/+$/,'')}
+function customNcmApi(){try{return cleanApiBase(localStorage.getItem('fam_ncm_api_custom')||'')}catch(e){return ''}}
+function customBiliProxy(){try{return String(localStorage.getItem('fam_bili_proxy_custom')||'').trim()}catch(e){return ''}}
 function ncmOrder(){
-  var good='';try{good=localStorage.getItem('fam_ncm_api_good')||''}catch(e){}
-  var list=NCM_APIS.slice();
-  if(good&&list.indexOf(good)>0){list.splice(list.indexOf(good),1);list.unshift(good)}
+  var good='',custom=customNcmApi();
+  try{good=localStorage.getItem('fam_ncm_api_good')||''}catch(e){}
+  var list=[];
+  [custom,good].concat(NCM_APIS).forEach(function(x){x=cleanApiBase(x);if(x&&list.indexOf(x)<0)list.push(x)});
   return list;
 }
 function fetchTimeout(url,ms){
@@ -2645,8 +2736,33 @@ function ncmGet(path){
 var media={
   audio:null,song:null,lyrics:[],playing:false,
   listen:null,watch:null,sessionTimer:null,hostBeat:0,
-  video:null,danmakuLast:0,ready:null
+  video:null,danmakuLast:0,ready:null,
+  musicTab:'discover',cineTab:'home',cineCat:'rec',playlists:[]
 };
+function lsJson(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function lsSave(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function vidKey(v){return (v.bvid||('av'+v.aid))+'_p'+(v.page||1)}
+function pushHistory(key,item,idOf,cap){
+  var a=lsJson(key,[]);if(!Array.isArray(a))a=[];
+  a=a.filter(function(x){return idOf(x)!==idOf(item)});
+  a.unshift(Object.assign({},item,{ts:Date.now()}));
+  lsSave(key,a.slice(0,cap||60));return a;
+}
+function toggleFavVideo(v){
+  var a=lsJson('fam_watch_fav',[]),k=vidKey(v),has=a.some(function(x){return vidKey(x)===k});
+  a=has?a.filter(function(x){return vidKey(x)!==k}):[Object.assign({},v,{ts:Date.now()})].concat(a);
+  lsSave('fam_watch_fav',a.slice(0,100));return !has;
+}
+function isFavVideo(v){return !!v&&lsJson('fam_watch_fav',[]).some(function(x){return vidKey(x)===vidKey(v)})}
+function toggleLikeSong(song){
+  var a=lsJson('fam_music_liked',[]),has=a.some(function(x){return x.id===song.id});
+  a=has?a.filter(function(x){return x.id!==song.id}):[Object.assign({},song,{ts:Date.now()})].concat(a);
+  lsSave('fam_music_liked',a.slice(0,200));return !has;
+}
+function isLikedSong(song){return !!song&&lsJson('fam_music_liked',[]).some(function(x){return x.id===song.id})}
+function fmtCount(n){n=Number(n)||0;return n>=10000?(n/10000).toFixed(1).replace(/\.0$/,'')+'萬':String(n)}
+function fmtDurText(d){if(typeof d==='string')return d;d=Number(d)||0;if(!d)return '';return fmtSec(d)}
+
 function ensureAudio(){
   if(!media.audio){
     media.audio=document.createElement('audio');
@@ -2749,32 +2865,87 @@ function stopSessionPoll(){
 }
 
 /* ----- 音樂 ----- */
+function musicBottomHtml(){
+  return '<div class="ncm-bottom">'+[['discover','⌂','發現'],['mine','♟','我的'],['recent','◷','最近'],['liked','♥','喜歡']].map(function(t){
+    return '<button data-music-tab="'+t[0]+'" class="'+(media.musicTab===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('')+'</div>';
+}
+function bindMusicTabs(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-music-tab]'),function(b){
+    b.onclick=function(){media.musicTab=b.getAttribute('data-music-tab');showMusic()};
+  });
+}
 function showMusic(joinId){
   stopPolling();stopSessionPoll();state.view='music';state.room=null;
   ensureAudio();
-  app.innerHTML='<div class="media-page"><div class="page-head"><button class="back" id="btnBack">‹</button><h1>音樂</h1></div>'
-    +'<div class="media-scroll" id="musicScroll">'
-    +'<div id="listenBar"></div>'
-    +'<div class="player-card" id="playerCard"></div>'
-    +invitePickerHtml('listen')
-    +'<div class="media-search"><input id="songKw" type="text" placeholder="搜歌名或歌手"><button id="btnSongSearch">搜尋</button></div>'
-    +'<div class="sec-title" id="songSecTitle">熱門歌曲</div>'
-    +'<div id="songList"><div class="empty">載入中…</div></div>'
-    +'</div></div>';
+  var tab=media.musicTab||'discover';
+  var head='<div class="ncm-top"><button class="back" id="btnBack">‹</button><div class="ncm-logo">♪</div>'
+    +'<div class="ncm-search"><input id="songKw" type="text" placeholder="搜歌名或歌手"><button id="btnSongSearch">搜尋</button></div></div>';
+  var body='';
+  if(tab==='mine'){
+    var hist=lsJson('fam_music_history',[]),liked=lsJson('fam_music_liked',[]);
+    body='<div class="ncm-hero">'+avatarHtml(myRole())+'<div class="nm">'+esc(nameOf(myRole()))+'</div>'
+      +'<div class="sig">和家人一起聽歌</div><div class="ncm-stats"><span><b>'+hist.length+'</b>最近播放</span>'
+      +'<span><b>'+liked.length+'</b>我喜歡</span><span><b>'+Object.keys(state.members).length+'</b>家人</span></div></div>'
+      +'<div class="ncm-sheet"><div class="ncm-sec">我喜歡的音樂</div><div id="songList"></div>'
+      +'<div class="ncm-sec">最近播放</div><div id="recentList"></div></div>';
+  }else if(tab==='recent'||tab==='liked'){
+    body='<div class="ncm-sec" style="margin-top:2px">'+(tab==='recent'?'最近播放':'我喜歡的音樂')+'</div><div id="songList"></div>';
+  }else{
+    body='<div class="ncm-chips"><button data-chip="每日推薦">📅 每日推薦</button><button data-chip="熱歌">🔥 熱歌</button>'
+      +'<button data-chip="華語">🎤 華語</button><button data-chip="抖音熱門">🎵 熱門</button></div>'
+      +'<div id="listenBar"></div><div class="player-card" id="playerCard"></div>'+invitePickerHtml('listen')
+      +'<div class="ncm-sec">推薦歌單 <span>點歌單看歌曲</span></div><div class="pl-row" id="playlistRow"><div class="empty">載入中…</div></div>'
+      +'<div class="ncm-sec" id="songSecTitle">熱門歌曲</div><div id="songList"><div class="empty">載入中…</div></div>';
+  }
+  app.innerHTML='<div class="media-page ncm-page">'+head+'<div class="media-scroll ncm-scroll" id="musicScroll">'
+    +(tab==='discover'?body:'<div id="listenBar"></div><div class="player-card" id="playerCard"></div>'+body)
+    +'</div>'+musicBottomHtml()+'</div>';
   document.getElementById('btnBack').onclick=function(){stopSessionPoll();showDesktop()};
   document.getElementById('btnSongSearch').onclick=function(){
     var kw=document.getElementById('songKw').value.trim();
-    if(kw)searchSongs(kw);
+    if(kw){media.musicTab='discover';if(tab!=='discover'){showMusic();setTimeout(function(){var i=document.getElementById('songKw');if(i)i.value=kw;searchSongs(kw)},30)}else searchSongs(kw)}
   };
-  document.getElementById('songKw').onkeydown=function(e){
-    if(e.key==='Enter')document.getElementById('btnSongSearch').click();
-  };
-  var inv=document.getElementById('btnInvite');
-  if(inv)inv.onclick=inviteListen;
-  renderPlayerCard();renderListenBar();syncMiniBar();
-  loadHotSongs();
+  document.getElementById('songKw').onkeydown=function(e){if(e.key==='Enter')document.getElementById('btnSongSearch').click()};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chip]'),function(b){
+    b.onclick=function(){searchSongs(b.getAttribute('data-chip'))};
+  });
+  var inv=document.getElementById('btnInvite');if(inv)inv.onclick=inviteListen;
+  bindMusicTabs();renderPlayerCard();renderListenBar();syncMiniBar();
+  if(tab==='discover'){loadHotSongs();loadPlaylists()}
+  else if(tab==='recent')renderSongList(lsJson('fam_music_history',[]));
+  else if(tab==='liked')renderSongList(lsJson('fam_music_liked',[]));
+  else{renderSongList(lsJson('fam_music_liked',[]));
+    var rl=document.getElementById('recentList');
+    if(rl){var h=lsJson('fam_music_history',[]);rl.innerHTML=h.length?'':'<div class="empty">還沒有最近播放</div>';
+      if(h.length){var old=document.getElementById('songList');old.id='likedList';rl.id='songList';renderSongList(h);rl.id='recentList';old.id='songList'}}}
   if(joinId)joinListen(joinId);
   else if(media.listen)startListenPoll();
+}
+function loadPlaylists(){
+  ncmGet('/top/playlist?limit=8&order=hot').then(function(j){
+    var list=(j.playlists||[]).map(function(x){return{id:x.id,name:x.name,cover:x.coverImgUrl||'',count:x.trackCount||0}});
+    media.playlists=list;renderPlaylists(list);
+  }).catch(function(){
+    var el=document.getElementById('playlistRow');
+    if(el)el.innerHTML='<div class="empty">歌單載入不了，先聽熱門歌曲</div>';
+  });
+}
+function renderPlaylists(list){
+  var el=document.getElementById('playlistRow');if(!el)return;
+  if(!list.length){el.innerHTML='<div class="empty">暫時沒有歌單</div>';return}
+  el.innerHTML=list.map(function(x,i){
+    return '<button class="pl-card" data-playlist="'+i+'"><img src="'+esc(x.cover)+'" alt="">'
+      +'<div class="t">'+esc(x.name)+'</div><div class="s" style="font-size:11px;color:#9aa0ad">'+x.count+' 首</div></button>'}).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('[data-playlist]'),function(b){
+    b.onclick=function(){openPlaylist(list[Number(b.getAttribute('data-playlist'))])};
+  });
+}
+function openPlaylist(pl){
+  var title=document.getElementById('songSecTitle');if(title)title.textContent=pl.name;
+  var el=document.getElementById('songList');if(el)el.innerHTML='<div class="empty">載入歌單…</div>';
+  ncmGet('/playlist/track/all?id='+pl.id+'&limit=30').then(function(j){
+    renderSongList(((j.songs)||[]).map(normSong));
+  }).catch(function(){if(el)el.innerHTML='<div class="empty">歌單載入不了，換一個試試</div>'});
 }
 function renderListenBar(){
   var el=document.getElementById('listenBar');
@@ -2869,21 +3040,27 @@ function searchSongs(kw){
 function renderSongList(list){
   var el=document.getElementById('songList');
   if(!el)return;
-  if(!list.length){el.innerHTML='<div class="empty">沒有找到歌</div>';return}
+  if(!list.length){el.innerHTML='<div class="empty">這裡還沒有歌，聽過或喜歡的會出現在這裡</div>';return}
   el.innerHTML=list.map(function(s,i){
-    return '<button class="song-row" data-song="'+i+'">'
+    return '<div class="song-row" data-song-row="'+i+'">'
       +(s.cover?'<img src="'+esc(s.cover)+'" alt="">':'<img alt="">')
       +'<span class="mid"><span class="t">'+esc(s.name)+'</span>'
       +'<span class="s" style="display:block">'+esc(s.artist)+'</span></span>'
-      +'<span>'+fmtSec(s.duration)+'</span></button>';
+      +'<span style="color:#9aa0ad;font-size:12px">'+fmtSec(s.duration)+'</span>'
+      +'<button class="like'+(isLikedSong(s)?' on':'')+'" data-like="'+i+'" title="喜歡">'+(isLikedSong(s)?'♥':'♡')+'</button></div>';
   }).join('');
-  Array.prototype.forEach.call(el.querySelectorAll('[data-song]'),function(btn){
-    btn.onclick=function(){playSong(list[Number(btn.getAttribute('data-song'))])};
+  Array.prototype.forEach.call(el.querySelectorAll('[data-song-row]'),function(row){
+    row.onclick=function(){playSong(list[Number(row.getAttribute('data-song-row'))])};
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('[data-like]'),function(btn){
+    btn.onclick=function(e){e.stopPropagation();var song=list[Number(btn.getAttribute('data-like'))];
+      var on=toggleLikeSong(song);btn.textContent=on?'♥':'♡';btn.classList.toggle('on',on)};
   });
 }
 function playSong(song,opts){
   opts=opts||{};
   media.song=song;media.lyrics=[];
+  pushHistory('fam_music_history',song,function(x){return x.id},80);
   renderPlayerCard();syncMiniBar();
   var a=ensureAudio();
   ncmGet('/song/url/v1?id='+song.id+'&level=standard').then(function(j){
@@ -2934,6 +3111,7 @@ function renderPlayerCard(){
     el.innerHTML='<div class="pt">🎵</div><div class="pa">搜一首歌，或點下面的熱門歌曲播放<br>播了之後可以邀家人一起聽</div>';
     return;
   }
+  el.className='player-card'+(media.playing?' playing':'');
   el.innerHTML=(s.cover?'<img class="cover" src="'+esc(s.cover)+'" alt="">':'')
     +'<div class="pt">'+esc(s.name)+'</div><div class="pa">'+esc(s.artist)+'</div>'
     +'<div class="seek-row"><span id="curTime">0:00</span>'
@@ -3007,10 +3185,12 @@ var BILI_PROXIES=['https://corsproxy.link/?','https://corsproxy.site/?',
   'https://corsproxy.net/?','https://api.allorigins.win/raw?url=',
   'https://api.allorigins.win/get?url=','https://api.codetabs.com/v1/proxy?quest='];
 function biliGet(url){
+  var proxies=BILI_PROXIES.slice(),cp=customBiliProxy();
+  if(cp)proxies=[cp].concat(proxies.filter(function(x){return x!==cp}));
   var i=0;
   function tryNext(){
-    if(i>=BILI_PROXIES.length)return Promise.reject(new Error('bili-all-down'));
-    var px=BILI_PROXIES[i++];
+    if(i>=proxies.length)return Promise.reject(new Error('bili-all-down'));
+    var px=proxies[i++];
     return fetchTimeout(px+encodeURIComponent(url),12000)
       .then(function(r){if(!r.ok)throw new Error('http-'+r.status);return r.json()})
       .then(function(j){
@@ -3039,43 +3219,100 @@ function biliEmbedUrl(v){
   return 'https://player.bilibili.com/player.html?'+q.join('&');
 }
 function normVideo(v){
+  var pic=v.pic||v.cover||'';
   return {
     bvid:v.bvid||'',aid:v.aid||v.id||'',cid:v.cid||'',
     title:String(v.title||'').replace(/<[^>]+>/g,''),
     author:v.author||(v.owner&&v.owner.name)||'',
-    cover:v.pic?(/^https?:/.test(v.pic)?v.pic:'https:'+v.pic):'',
-    page:1
+    cover:pic?(/^https?:/.test(pic)?pic:'https:'+pic):'',
+    duration:v.duration||'',view:(v.stat&&v.stat.view)||v.play||v.view||0,
+    danmaku:(v.stat&&v.stat.danmaku)||v.video_review||v.danmaku||0,
+    page:v.page||1
   };
+}
+function cineBottomHtml(){
+  return '<div class="bili-bottom">'+[['home','⌂','首頁'],['history','◷','歷史'],['fav','☆','收藏'],['me','♟','我的']].map(function(t){
+    return '<button data-cine-tab="'+t[0]+'" class="'+(media.cineTab===t[0]?'on':'')+'"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('')+'</div>';
+}
+function bindCineTabs(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cine-tab]'),function(b){
+    b.onclick=function(){media.cineTab=b.getAttribute('data-cine-tab');showCinema()};
+  });
 }
 function showCinema(joinId){
   stopPolling();stopSessionPoll();state.view='cinema';state.room=null;
-  app.innerHTML='<div class="media-page"><div class="page-head"><button class="back" id="btnBack">‹</button><h1>影廳</h1></div>'
-    +'<div class="media-scroll" id="cineScroll">'
-    +'<div id="watchBar"></div>'
-    +'<div id="cinePlayer"></div>'
-    +invitePickerHtml('watch')
-    +'<div class="media-search"><input id="vidKw" type="text" placeholder="搜影片，或貼 B 站連結 / BV 號"><button id="btnVidSearch">搜尋</button></div>'
-    +'<div class="sec-title" id="vidSecTitle">推薦影片</div>'
-    +'<div id="vidList"><div class="empty">載入中…</div></div>'
-    +'</div></div>';
+  var tab=media.cineTab||'home';
+  var cats=[['rec','推薦'],['hot','熱門'],['anime','動畫'],['film','影視'],['live','直播']];
+  var content='';
+  if(tab==='home'){
+    content='<div class="bili-tabs">'+cats.map(function(c){
+      return '<button data-cine-cat="'+c[0]+'" class="'+(media.cineCat===c[0]?'on':'')+'">'+c[1]+'</button>'}).join('')+'</div>'
+      +'<div id="continueBox"></div><div class="sec-title" id="vidSecTitle" style="display:none">推薦影片</div>'
+      +'<div class="bili-feed" id="vidList"><div class="empty">載入中…</div></div>';
+  }else if(tab==='history'){
+    content='<div class="ncm-sec" style="margin-top:2px">歷史記錄 <span>只存在這台手機</span></div><div id="vidList"></div>'
+      +'<button class="set-btn" id="btnClearHistory">清空歷史記錄</button>';
+  }else if(tab==='fav'){
+    content='<div class="ncm-sec" style="margin-top:2px">我的收藏</div><div class="bili-feed" id="vidList"></div>';
+  }else{
+    var hist=lsJson('fam_watch_history',[]),fav=lsJson('fam_watch_fav',[]);
+    content='<div class="ncm-hero" style="background:linear-gradient(160deg,#fb9db8,#fb7299)">'+avatarHtml(myRole())
+      +'<div class="nm">'+esc(nameOf(myRole()))+'</div><div class="sig">和家人一起看</div>'
+      +'<div class="ncm-stats"><span><b>'+hist.length+'</b>歷史</span><span><b>'+fav.length+'</b>收藏</span><span><b>'+Object.keys(state.members).length+'</b>家人</span></div></div>'
+      +'<div class="ncm-sheet"><div class="ncm-sec">繼續觀看</div><div id="continueBox"></div>'
+      +invitePickerHtml('watch')
+      +'<div class="set-note">歷史記錄和收藏只存在這台手機，每位家人各自的。</div></div>';
+  }
+  app.innerHTML='<div class="media-page bili-page">'
+    +'<div class="bili-top"><button class="back" id="btnBack">‹</button><div class="bili-logo">影廳</div>'
+    +'<div class="bili-search"><span>⌕</span><input id="vidKw" type="text" placeholder="搜影片，或貼 B 站連結 / BV 號"><button id="btnVidSearch">搜尋</button></div></div>'
+    +'<div class="bili-scroll" id="cineScroll"><div id="watchBar"></div><div id="cinePlayer"></div>'
+    +(tab==='home'?invitePickerHtml('watch'):'')+content+'</div>'+cineBottomHtml()+'</div>';
   document.getElementById('btnBack').onclick=function(){stopSessionPoll();showDesktop()};
   document.getElementById('btnVidSearch').onclick=function(){
-    var kw=document.getElementById('vidKw').value.trim();
-    if(!kw)return;
+    var kw=document.getElementById('vidKw').value.trim();if(!kw)return;
     var parsed=parseBiliInput(kw);
     if(parsed&&(/bilibili|BV|av\d/i.test(kw)))playVideo(parsed);
-    else searchVideos(kw);
+    else{media.cineTab='home';if(tab!=='home'){showCinema();setTimeout(function(){var i=document.getElementById('vidKw');if(i)i.value=kw;searchVideos(kw)},30)}else searchVideos(kw)}
   };
-  document.getElementById('vidKw').onkeydown=function(e){
-    if(e.key==='Enter')document.getElementById('btnVidSearch').click();
-  };
-  var inv=document.getElementById('btnInvite');
-  if(inv)inv.onclick=inviteWatch;
-  renderWatchBar();
+  document.getElementById('vidKw').onkeydown=function(e){if(e.key==='Enter')document.getElementById('btnVidSearch').click()};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cine-cat]'),function(b){
+    b.onclick=function(){media.cineCat=b.getAttribute('data-cine-cat');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-cine-cat]'),function(x){x.classList.toggle('on',x===b)});
+      loadRecommendVideos()};
+  });
+  var inv=document.getElementById('btnInvite');if(inv)inv.onclick=inviteWatch;
+  bindCineTabs();renderWatchBar();renderContinue();
   if(media.video)renderCinePlayer();
-  loadRecommendVideos();
+  if(tab==='home')loadRecommendVideos();
+  else if(tab==='history'){renderHistoryList();
+    var ch=document.getElementById('btnClearHistory');
+    if(ch)ch.onclick=function(){lsSave('fam_watch_history',[]);showCinema()}}
+  else if(tab==='fav')renderVideoList(lsJson('fam_watch_fav',[]));
   if(joinId)joinWatch(joinId);
   else if(media.watch)startWatchPoll();
+}
+function renderContinue(){
+  var el=document.getElementById('continueBox');if(!el)return;
+  var h=lsJson('fam_watch_history',[])[0];
+  if(!h){el.innerHTML='';return}
+  el.innerHTML='<button class="continue-card" id="btnContinue">'
+    +(h.cover?'<img src="'+esc(h.cover)+'" alt="" referrerpolicy="no-referrer">':'')
+    +'<span><b>繼續觀看</b><br>'+esc(h.title||'')+'<br><span style="font-size:12px;color:#a06a7a">'+esc(h.author||'')+'</span></span></button>';
+  document.getElementById('btnContinue').onclick=function(){playVideo(h)};
+}
+function renderHistoryList(){
+  var el=document.getElementById('vidList');if(!el)return;
+  var list=lsJson('fam_watch_history',[]);
+  if(!list.length){el.innerHTML='<div class="empty">還沒有歷史記錄，看過的影片會出現在這裡</div>';return}
+  el.innerHTML=list.map(function(v,i){
+    return '<button class="hist-row" data-hist="'+i+'">'
+      +(v.cover?'<img src="'+esc(v.cover)+'" alt="" referrerpolicy="no-referrer">':'<img alt="">')
+      +'<span class="mid"><span class="t">'+esc(v.title)+'</span><span class="s" style="display:block">'
+      +esc(v.author||'')+(v.ts?' · '+new Date(v.ts).toLocaleDateString('zh-TW'):'')+'</span></span><span>›</span></button>'}).join('');
+  Array.prototype.forEach.call(el.querySelectorAll('[data-hist]'),function(b){
+    b.onclick=function(){playVideo(list[Number(b.getAttribute('data-hist'))])};
+  });
 }
 function renderWatchBar(){
   var el=document.getElementById('watchBar');
@@ -3132,17 +3369,23 @@ function pushWatchState(playing,position){
     media.video?media.video.title:null);
 }
 function loadRecommendVideos(){
-  biliGet('https://api.bilibili.com/x/web-interface/popular?ps=20&pn=1')
-    .then(function(j){
-      renderVideoList(((j.data&&j.data.list)||[]).map(normVideo));
-    }).catch(function(){
-      var el=document.getElementById('vidList');
-      if(el)el.innerHTML='<div class="empty">推薦載入不了，可以搜尋或貼連結看</div>';
-    });
+  var cat=media.cineCat||'rec';
+  var el=document.getElementById('vidList');
+  if(cat==='rec'||cat==='hot'){
+    biliGet('https://api.bilibili.com/x/web-interface/popular?ps=20&pn='+(cat==='rec'?1+Math.floor(Math.random()*5):1))
+      .then(function(j){
+        var list=((j.data&&j.data.list)||[]).map(normVideo);
+        if(cat==='rec')list.sort(function(){return Math.random()-.5});
+        renderVideoList(list);
+      }).catch(function(){if(el)el.innerHTML='<div class="empty">推薦載入不了，可以搜尋或貼連結看</div>'});
+  }else{
+    var kw={anime:'動畫',film:'影視',live:'直播'}[cat]||'推薦';
+    searchVideos(kw,true);
+  }
 }
-function searchVideos(kw){
+function searchVideos(kw,keepTitle){
   var title=document.getElementById('vidSecTitle');
-  if(title)title.textContent='搜尋：'+kw;
+  if(title&&!keepTitle)title.textContent='搜尋：'+kw;
   var el=document.getElementById('vidList');
   if(el)el.innerHTML='<div class="empty">搜尋中…</div>';
   biliGet('https://api.bilibili.com/x/web-interface/search/all/v2?keyword='
@@ -3161,12 +3404,15 @@ function searchVideos(kw){
 function renderVideoList(list){
   var el=document.getElementById('vidList');
   if(!el)return;
-  if(!list.length){el.innerHTML='<div class="empty">沒有找到影片</div>';return}
+  if(!list.length){el.innerHTML='<div class="empty">這裡還沒有影片，收藏的會出現在這裡</div>';return}
+  el.className='bili-feed';
   el.innerHTML=list.map(function(v,i){
-    return '<button class="vid-row" data-vid="'+i+'">'
-      +(v.cover?'<img src="'+esc(v.cover)+'" alt="" referrerpolicy="no-referrer">':'<img alt="">')
-      +'<span class="mid"><span class="t">'+esc(v.title)+'</span>'
-      +'<span class="s" style="display:block">'+esc(v.author)+'</span></span></button>';
+    return '<button class="bili-card" data-vid="'+i+'"><span class="bili-cover" style="display:block">'
+      +(v.cover?'<img src="'+esc(v.cover)+'" alt="" referrerpolicy="no-referrer">':'')
+      +'<span class="bili-stats">▶ '+fmtCount(v.view)+'&nbsp;&nbsp;💬 '+fmtCount(v.danmaku)+'</span>'
+      +(v.duration?'<span class="bili-dur">'+esc(fmtDurText(v.duration))+'</span>':'')
+      +'</span><span class="bili-ctitle">'+esc(v.title)+'</span>'
+      +'<span class="bili-cmeta"><span>UP '+esc(v.author||'未知')+'</span><span>⋯</span></span></button>';
   }).join('');
   Array.prototype.forEach.call(el.querySelectorAll('[data-vid]'),function(btn){
     btn.onclick=function(){playVideo(list[Number(btn.getAttribute('data-vid'))])};
@@ -3175,6 +3421,7 @@ function renderVideoList(list){
 function playVideo(video,opts){
   opts=opts||{};
   media.video=video;
+  pushHistory('fam_watch_history',video,vidKey,80);
   renderCinePlayer();
   var scroll=document.getElementById('cineScroll');
   if(scroll)scroll.scrollTop=0;
@@ -3210,6 +3457,8 @@ function renderCinePlayer(){
     +' scrolling="no" frameborder="no"></iframe>'
     +'<div class="sec-title" style="margin-top:10px">'+esc(v.title||'一起看')+'</div>'
     +(v.author?'<div class="set-note" style="margin-top:-6px">UP主：'+esc(v.author)+'</div>':'')
+    +'<div class="bili-actions"><button id="btnFavVideo" class="'+(isFavVideo(v)?'on':'')+'">'+(isFavVideo(v)?'★ 已收藏':'☆ 收藏')+'</button>'
+    +'<button id="btnOpenBili">在 B 站打開</button><button id="btnShareVideo">分享到家族群</button></div>'
     +(media.watch&&isHost
       ?'<div class="watch-ctl"><button id="btnWatchPlay" class="main">▶ 同步播放</button>'
        +'<button id="btnWatchPause">⏸ 同步暫停</button></div>'
@@ -3219,6 +3468,17 @@ function renderCinePlayer(){
     +'<div class="danmaku-box"><div class="sec-title" style="margin:0 0 6px">一起聊</div>'
     +'<div class="danmaku-list" id="danmakuList"></div>'
     +'<div class="media-search" style="margin:8px 0 0"><input id="danmakuInput" type="text" placeholder="說一句話"><button id="btnDanmaku">送出</button></div></div>';
+  var fv=document.getElementById('btnFavVideo');
+  if(fv)fv.onclick=function(){var on=toggleFavVideo(v);fv.textContent=on?'★ 已收藏':'☆ 收藏';fv.classList.toggle('on',on)};
+  var ob=document.getElementById('btnOpenBili');
+  if(ob)ob.onclick=function(){window.open('https://www.bilibili.com/video/'+(v.bvid||('av'+v.aid)),'_blank')};
+  var sv=document.getElementById('btnShareVideo');
+  if(sv)sv.onclick=function(){
+    var payload={room:'family',sender:state.session.user_id,kind:'text',
+      body:'🎬 分享影片：'+(v.title||'')+' https://www.bilibili.com/video/'+(v.bvid||('av'+v.aid))};
+    if(state.channelReady)payload.channel='wechat';
+    api('/rest/v1/fam_messages',{method:'POST',body:payload}).then(function(){sv.textContent='已分享到家族群'});
+  };
   var bp=document.getElementById('btnWatchPlay'),bq=document.getElementById('btnWatchPause');
   if(bp)bp.onclick=function(){pushWatchState(true,0)};
   if(bq)bq.onclick=function(){pushWatchState(false,0)};
