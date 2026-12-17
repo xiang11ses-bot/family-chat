@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-13">
-<!-- FAM_VERSION:20261217-13 -->
+<meta name="fam-version" content="20261217-14">
+<!-- FAM_VERSION:20261217-14 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -353,6 +353,9 @@ html,body{font-size:15px}
 .player-ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
 .player-ctl button{border:0;background:#f5ece3;width:52px;height:52px;border-radius:50%;font-size:20px;color:#8a6a55}
 .player-ctl button.main{background:var(--accent);color:#fff;width:62px;height:62px;font-size:24px}
+.watch-ctl{display:flex;gap:10px;margin-top:12px}
+.watch-ctl button{flex:1;border:0;background:#f5ece3;color:#8a6a55;border-radius:999px;padding:13px 10px;font-size:15px;font-weight:700;white-space:nowrap}
+.watch-ctl button.main{background:var(--accent);color:#fff}
 .seek-row{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted)}
 .seek-row input{flex:1;accent-color:var(--accent)}
 .lyrics{max-height:150px;overflow-y:auto;margin-top:12px;font-size:14px;line-height:2;color:var(--muted)}
@@ -406,6 +409,15 @@ html,body{font-size:15px}
 .msg-menu button:last-child{border-bottom:0}
 .row.hl .bubble,.row.hl .sticker-img{outline:3px solid #f2c94c;outline-offset:2px;border-radius:14px}
 .row{-webkit-touch-callout:none}
+.chat-img{max-width:220px;max-height:300px;width:auto;height:auto;border-radius:14px;display:block;object-fit:cover;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:#eee}
+.bubble.image-bubble{background:transparent!important;border:0!important;box-shadow:none;padding:2px}
+.skin-wechat .bubble.image-bubble::before,.skin-wechat .bubble.image-bubble::after{display:none}
+.row.hl .chat-img{outline:3px solid #f2c94c;outline-offset:2px}
+.img-viewer{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.img-viewer img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.img-viewer .iv-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:20px;z-index:2}
+.img-viewer .iv-hint{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.65);font-size:12.5px;pointer-events:none}
+.sticker-panel .sp-img-btn{display:block;width:100%;border:0;background:#f5ece3;color:#8a6a55;border-radius:12px;padding:11px;font-size:14.5px;font-weight:700;margin-bottom:9px}
 </style>
 </head>
 <body>
@@ -413,7 +425,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-13';
+const FAM_VERSION='20261217-14';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -747,7 +759,7 @@ function senderRole(uid){
 function previewText(m){
   if(!m)return'還沒有訊息，說句話吧';
   var who=m.sender===state.session.user_id?'我':nameOf(senderRole(m.sender)||'');
-  var body=m.kind==='sticker'?'[表情包]':m.kind==='voice'?'語音訊息'
+  var body=m.kind==='image'?'[圖片]':m.kind==='sticker'?'[表情包]':m.kind==='voice'?'語音訊息'
     :m.kind==='money'?(function(){try{var d=JSON.parse(m.body||'{}');
       return (d.kind==='transfer'?'[轉帳] ':'[紅包] ')+fmtMoney(d.amount||0)}catch(e){return'[紅包]'}})()
     :m.kind==='invite'?(function(){try{var d=JSON.parse(m.body||'{}');
@@ -1314,10 +1326,12 @@ function openRoom(room,channel){
     +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
     +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
     +'<div class="plus-panel" id="plusPanel">'
+    +'<button id="btnImage">🖼 圖片</button>'
     +'<button class="pp-rp" id="btnRedPacket">🧧 紅包</button>'
     +'<button id="btnTransfer">💸 轉帳</button>'
     +'<button id="btnWallet2">👛 仿錢包</button></div>'
     +'<div class="sticker-panel" id="stickerPanel"></div>'
+    +'<input id="imgInput" type="file" accept="image/*" multiple style="display:none">'
     +'<div class="quote-bar" id="quoteBar"><span class="q-text" id="quoteText"></span><button id="quoteCancel" aria-label="取消引用">✕</button></div>'
     +'<div class="composer"><button class="mic" id="btnMic" title="語音">🎙</button>'
     +'<input id="txtInput" type="text" placeholder="輸入訊息" autocomplete="off">'
@@ -1415,6 +1429,8 @@ function renderMessages(scrollBottom){
         +'</div>';
     }else if(m.kind==='money'){
       inner=moneyCardHtml(m,mine);
+    }else if(m.kind==='image'){
+      inner='<img class="chat-img" data-sticker-path="'+esc(m.body||'')+'" data-image-path="'+esc(m.body||'')+'" alt="圖片" src="'+esc(state.stickerUrls[m.body]||'')+'">';
     }else if(m.kind==='sticker'){
       inner='<img class="sticker-img" data-sticker-path="'+esc(m.body||'')+'" alt="表情包" src="'+esc(state.stickerUrls[m.body]||'')+'">';
     }else if(m.kind==='voice'){
@@ -1431,7 +1447,7 @@ function renderMessages(scrollBottom){
       +avatarHtml(role)
       +'<div class="msgwrap"><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
       +quoteHtml
-      +((m.kind==='money'||m.kind==='invite')?inner:'<div class="bubble'+(m.kind==='sticker'?' sticker-bubble':'')+'"'+(bStyle&&m.kind!=='sticker'?' style="'+esc(bStyle)+'"':'')+'>'+inner+'</div>')
+      +((m.kind==='money'||m.kind==='invite')?inner:'<div class="bubble'+(m.kind==='sticker'?' sticker-bubble':m.kind==='image'?' image-bubble':'')+'"'+(bStyle&&m.kind!=='sticker'&&m.kind!=='image'?' style="'+esc(bStyle)+'"':'')+'>'+inner+'</div>')
       +(mine?receiptHtml(m):'')+'</div>'
       +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
   });
@@ -1461,6 +1477,12 @@ function renderMessages(scrollBottom){
     };
   });
   signStickerImgs(box);
+  Array.prototype.forEach.call(box.querySelectorAll('[data-image-path]'),function(el){
+    el.onclick=function(){
+      if(Date.now()-state.longPressAt<600)return;
+      openImageViewer(el.getAttribute('data-image-path'));
+    };
+  });
   loadRoomTxs().then(function(changed){if(changed&&state.view==='room')renderMessages(false)});
   if(scrollBottom||nearBottom)box.scrollTop=box.scrollHeight;
 }
@@ -1524,7 +1546,7 @@ function insertMessage(payload){
         state.quote=null;renderQuoteBar();
         renderMessages(true);markRead();
         notifyPush(payload.room,payload.channel||state.channel,
-          payload.kind==='voice'?'傳了一則語音訊息':payload.kind==='sticker'?'傳了一個表情包':(payload.body||''));
+          payload.kind==='voice'?'傳了一則語音訊息':payload.kind==='image'?'傳了一張圖片':payload.kind==='sticker'?'傳了一個表情包':(payload.body||''));
         return m;
       }
       throw new Error('insert-'+r.status);
@@ -1544,6 +1566,7 @@ function sendText(){
 /* ---------- 表情包 / 長按引用 ---------- */
 function msgPreviewText(m){
   if(!m)return'';
+  if(m.kind==='image')return'[圖片]';
   if(m.kind==='sticker')return'[表情包]';
   if(m.kind==='voice')return'[語音]';
   if(m.kind==='money'){try{var d=JSON.parse(m.body||'{}');return d.kind==='transfer'?'[轉帳]':'[紅包]'}catch(e){return'[紅包]'}}
@@ -1662,16 +1685,20 @@ function uploadStickerFile(file,idx){
 function renderStickerPanel(){
   var panel=document.getElementById('stickerPanel');
   if(!panel)return;
+  var imgBtn='<button class="sp-img-btn" id="btnImage2">🖼 發圖片</button>';
+  function bindImgBtn(){var b=document.getElementById('btnImage2');
+    if(b)b.onclick=function(){panel.classList.remove('on');pickImages()};}
+  panel._imgBtn=imgBtn;panel._bindImgBtn=bindImgBtn;
   if(state.stickersReady===false){
-    panel.innerHTML='<div class="sticker-grid"><div class="sticker-empty">表情包還沒開通，請葙葙先貼表情包那段設定</div></div>';return;
+    panel.innerHTML=imgBtn+'<div class="sticker-grid"><div class="sticker-empty">表情包還沒開通，請葙葙先貼表情包那段設定</div></div>';bindImgBtn();return;
   }
   if(!state.stickers.length){
-    panel.innerHTML='<div class="sticker-grid"><div class="sticker-empty">還沒有表情包<br>去 設定 → 表情包 批量導入</div></div>';return;
+    panel.innerHTML=imgBtn+'<div class="sticker-grid"><div class="sticker-empty">還沒有表情包<br>去 設定 → 表情包 批量導入</div></div>';bindImgBtn();return;
   }
-  panel.innerHTML='<div class="sticker-grid">'+state.stickers.map(function(st){
+  panel.innerHTML=imgBtn+'<div class="sticker-grid">'+state.stickers.map(function(st){
     return '<button data-send-sticker="'+esc(st.path)+'"><img data-sticker-path="'+esc(st.path)+'" alt="表情包" src="'+esc(state.stickerUrls[st.path]||'')+'"></button>';
   }).join('')+'</div>';
-  signStickerImgs(panel);
+  signStickerImgs(panel);bindImgBtn();
   Array.prototype.forEach.call(panel.querySelectorAll('[data-send-sticker]'),function(btn){
     btn.onclick=function(){
       panel.classList.remove('on');
@@ -1694,6 +1721,17 @@ function bindComposerExtras(){
     var panel=document.getElementById('stickerPanel');if(panel)panel.classList.remove('on');
     if(old)old();
   };}
+  var imgBtn=document.getElementById('btnImage');
+  if(imgBtn)imgBtn.onclick=function(){
+    var plus=document.getElementById('plusPanel');if(plus)plus.classList.remove('on');
+    pickImages();
+  };
+  var imgInput=document.getElementById('imgInput');
+  if(imgInput)imgInput.onchange=function(){
+    var files=Array.prototype.slice.call(imgInput.files||[]);
+    imgInput.value='';
+    if(files.length)uploadImages(files);
+  };
   var cancel=document.getElementById('quoteCancel');
   if(cancel)cancel.onclick=function(){state.quote=null;renderQuoteBar()};
   renderQuoteBar();
@@ -1720,12 +1758,12 @@ function closeMsgMenu(){
 function showMsgMenu(m,x,y){
   closeMsgMenu();
   var mine=m.sender===state.session.user_id;
-  var inMine=m.kind==='sticker'&&state.stickers.some(function(st){return st.path===m.body});
+  var inMine=(m.kind==='sticker'||m.kind==='image')&&state.stickers.some(function(st){return st.path===m.body});
   var menu=document.createElement('div');
   menu.className='msg-menu';menu.id='msgMenu';
   var items=[['quote','引用回復'],['copy','複製']];
-  if(m.kind==='sticker'&&!inMine)items.push(['save','存到我的表情包']);
-  if(m.kind==='sticker'&&inMine)items.push(['del','刪除我的表情包']);
+  if((m.kind==='sticker'||m.kind==='image')&&!inMine)items.push(['save','存到我的表情包']);
+  if((m.kind==='sticker'||m.kind==='image')&&inMine)items.push(['del','刪除我的表情包']);
   menu.innerHTML=items.map(function(it){
     return '<button data-menu-act="'+it[0]+'">'+it[1]+'</button>'}).join('');
   document.body.appendChild(menu);
@@ -1804,6 +1842,111 @@ function bindMessageLongPress(box){
     },true);
   });
 }
+/* ---------- 聊天圖片 ---------- */
+function pickImages(){
+  var input=document.getElementById('imgInput');
+  if(input)input.click();
+}
+function compressImageFile(file){
+  return new Promise(function(resolve,reject){
+    var reader=new FileReader();
+    reader.onerror=reject;
+    reader.onload=function(){
+      var img=new Image();
+      img.onerror=reject;
+      img.onload=function(){
+        var max=1600,scale=Math.min(1,max/Math.max(img.width,img.height));
+        var c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.width*scale));
+        c.height=Math.max(1,Math.round(img.height*scale));
+        var ctx=c.getContext('2d');
+        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(img,0,0,c.width,c.height);
+        c.toBlob(function(blob){
+          if(!blob)return reject(new Error('blob'));
+          resolve({blob:blob,dataUrl:c.toDataURL('image/jpeg',0.85)});
+        },'image/jpeg',0.85);
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function uploadImages(files){
+  var bar=document.getElementById('recBar');
+  var chain=Promise.resolve(),done=0,failed=0;
+  if(bar){bar.classList.add('on');bar.textContent='圖片上傳中… 0/'+files.length;}
+  files.forEach(function(file,idx){
+    chain=chain.then(function(){
+      return compressImageFile(file).then(function(out){
+        var path='images/'+state.session.user_id+'/'+Date.now()+'-'+idx+'.jpg';
+        return ensureFresh().then(function(s){
+          return req('/storage/v1/object/fam-voice/'+path,
+            {method:'POST',token:s.access_token,json:false,rawBody:out.blob});
+        }).then(function(r){
+          if(r.status!==200&&r.status!==201)throw new Error('upload-'+r.status);
+          state.stickerUrls[path]=out.dataUrl;
+          return insertMessage({kind:'image',body:path});
+        });
+      }).then(function(){done++}).catch(function(){failed++})
+      .then(function(){
+        if(bar)bar.textContent='圖片上傳中… '+(done+failed)+'/'+files.length;
+      });
+    });
+  });
+  return chain.then(function(){
+    if(bar)bar.classList.remove('on');
+    if(failed)alert('有 '+failed+' 張圖片沒送出去，請葙葙確認圖片那段設定貼好了，再試一次');
+  });
+}
+function openImageViewer(path){
+  closeImageViewer();
+  var viewer=document.createElement('div');
+  viewer.className='img-viewer';viewer.id='imgViewer';
+  viewer.innerHTML='<button class="iv-close" aria-label="關閉">✕</button>'
+    +'<img alt="圖片" src="'+esc(state.stickerUrls[path]||'')+'">'
+    +'<div class="iv-hint">雙指縮放 · 點空白處關閉</div>';
+  document.body.appendChild(viewer);
+  var img=viewer.querySelector('img');
+  if(!state.stickerUrls[path])signStickerPath(path).then(function(url){if(url)img.src=url});
+  var scale=1,tx=0,ty=0,startDist=0,startScale=1,lastTap=0,moved=false;
+  function apply(){img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
+  function dist(t){var dx=t[0].clientX-t[1].clientX,dy=t[0].clientY-t[1].clientY;
+    return Math.sqrt(dx*dx+dy*dy);}
+  viewer.addEventListener('touchstart',function(e){
+    moved=false;
+    if(e.touches.length===2){startDist=dist(e.touches);startScale=scale;}
+  },{passive:true});
+  viewer.addEventListener('touchmove',function(e){
+    if(e.touches.length===2&&startDist){
+      moved=true;
+      scale=Math.max(1,Math.min(4,startScale*dist(e.touches)/startDist));
+      if(scale===1){tx=0;ty=0;}
+      apply();e.preventDefault();
+    }else if(e.touches.length===1&&scale>1){
+      moved=true;
+      tx+=e.touches[0].clientX-(viewer._lx||e.touches[0].clientX);
+      ty+=e.touches[0].clientY-(viewer._ly||e.touches[0].clientY);
+      apply();
+    }
+    if(e.touches.length===1){viewer._lx=e.touches[0].clientX;viewer._ly=e.touches[0].clientY;}
+  },{passive:false});
+  viewer.addEventListener('touchend',function(e){
+    viewer._lx=null;viewer._ly=null;
+    if(moved||e.touches.length)return;
+    var now=Date.now();
+    if(now-lastTap<320){scale=scale>1?1:2;tx=0;ty=0;apply();lastTap=0;}
+    else lastTap=now;
+  },{passive:true});
+  viewer.querySelector('.iv-close').onclick=closeImageViewer;
+  viewer.onclick=function(e){if(e.target===viewer&&scale===1)closeImageViewer();};
+  return viewer;
+}
+function closeImageViewer(){
+  var old=document.getElementById('imgViewer');if(old)old.remove();
+}
+window.__famImage={uploadImages:uploadImages,compressImageFile:compressImageFile,
+  openImageViewer:openImageViewer,closeImageViewer:closeImageViewer,pickImages:pickImages};
 window.__famStickerQuote={loadStickers:loadStickers,setQuote:setQuote,showMsgMenu:showMsgMenu};
 
 /* ---------- 語音 ---------- */
@@ -3068,7 +3211,7 @@ function renderCinePlayer(){
     +'<div class="sec-title" style="margin-top:10px">'+esc(v.title||'一起看')+'</div>'
     +(v.author?'<div class="set-note" style="margin-top:-6px">UP主：'+esc(v.author)+'</div>':'')
     +(media.watch&&isHost
-      ?'<div class="player-ctl"><button id="btnWatchPlay" class="main">▶ 同步播放</button>'
+      ?'<div class="watch-ctl"><button id="btnWatchPlay" class="main">▶ 同步播放</button>'
        +'<button id="btnWatchPause">⏸ 同步暫停</button></div>'
        +'<div class="set-note">主持人按同步播放／暫停，家人那邊會跟著；影片本身的進度以播放器為準。</div>'
       :media.watch
