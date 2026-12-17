@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-20">
-<!-- FAM_VERSION:20261217-20 -->
+<meta name="fam-version" content="20261217-21">
+<!-- FAM_VERSION:20261217-21 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -693,6 +693,51 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 .bg-reset{width:100%;border:1px solid #e5e5e5;background:#fff;color:#c0392b;padding:13px;border-radius:13px;font-size:15px;font-weight:700;margin-top:10px}
 
 #ppTogether.on{color:#ec4141}
+
+/* 朋友圈/備忘錄/相冊 -21 */
+.fam-scroll{flex:1;overflow-y:auto;padding:0 14px 28px}
+.mom-cover{margin:0 -14px 14px;padding:34px 18px 16px;background:linear-gradient(160deg,#cfe3c8,#f6e3d3 60%,#f9efe6);display:flex;align-items:flex-end;gap:12px}
+.mom-cover .avatar{width:64px;height:64px;border:3px solid #fff;font-size:26px}
+.mom-cover b{font-size:20px}.mom-cover div div{color:#7a6a61;font-size:13px;margin-top:2px}
+.mom-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.mom-head{display:flex;gap:10px;align-items:center}.mom-head .avatar{width:44px;height:44px;font-size:18px}
+.mom-head b{font-size:16px}.mom-time{color:var(--muted);font-size:12px;margin-top:1px}
+.mom-body{margin:10px 0 0;font-size:16px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.mom-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mom-imgs.one{grid-template-columns:minmax(0,72%)}
+.mom-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f3ece5;display:block}
+.mom-imgs.one img{aspect-ratio:auto;max-height:320px}
+.mom-actions{display:flex;gap:8px;margin-top:12px;align-items:center}
+.mom-like{border:0;background:#f7f2ec;border-radius:999px;padding:8px 14px;font-size:14px;color:#8a6a55}
+.mom-like.on{background:#fde8ec;color:#d6336c;font-weight:700}
+.mom-del{margin-left:auto;border:0;background:none;color:#b0524a;font-size:13px}
+.mom-likes{color:#576b95;font-size:13px;margin-top:8px}
+.mom-comments{margin-top:8px;background:#f7f7f7;border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.6}
+.mom-comments b{color:#576b95}
+.mom-cmt-row{display:flex;gap:8px;margin-top:10px}
+.mom-cmt-row input{flex:1;border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:15px;outline:none;min-width:0}
+.mom-cmt-row button,.fam-publish{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700}
+.fam-compose{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.fam-compose textarea{width:100%;border:0;outline:none;font-size:16px;min-height:64px;resize:vertical;font-family:inherit}
+.fam-compose .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.fam-addimg{border:1px dashed #d8c6b8;background:#fdfaf7;border-radius:12px;padding:10px 14px;font-size:14px;color:#8a6a55}
+.fam-msg{color:var(--muted);font-size:13px;margin-top:8px;min-height:18px}
+.note-tabs{display:flex;gap:8px;margin:4px 0 14px}
+.note-tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px;font-size:15px}
+.note-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.note-card{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.note-card b{font-size:17px}.note-card p{margin:6px 0 0;color:#6d5f58;font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.note-meta{color:var(--muted);font-size:12px;margin-top:8px;display:flex;gap:8px;align-items:center}
+.note-badge{background:#eef4e8;color:#5f7a52;border-radius:999px;padding:2px 9px;font-size:12px}
+.note-badge.priv{background:#f3ece5;color:#8a6a55}
+.note-title{width:100%;border:0;outline:none;font-size:20px;font-weight:700;padding:6px 0;font-family:inherit}
+.note-body{width:100%;border:0;outline:none;font-size:16px;line-height:1.6;min-height:220px;resize:vertical;font-family:inherit}
+.note-share{display:flex;align-items:center;gap:10px;font-size:15px;margin:12px 0}
+.album-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.album-item{position:relative}
+.album-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f3ece5;display:block}
+.album-del{position:absolute;top:5px;right:5px;border:0;background:rgba(0,0,0,.45);color:#fff;width:26px;height:26px;border-radius:50%;font-size:14px;line-height:1}
+.album-who{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.4);color:#fff;font-size:11px;border-radius:999px;padding:2px 8px}
 </style>
 </head>
 <body>
@@ -700,7 +745,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-20';
+const FAM_VERSION='20261217-21';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -1056,9 +1101,9 @@ var APPS=[
   {id:'imessage',name:'iMessage',glyph:'💬',cls:'g-imessage',chat:true},
   {id:'music',name:'音樂',glyph:'🎵',cls:'g-music'},
   {id:'cinema',name:'影廳',glyph:'🎬',cls:'g-cinema'},
-  {id:'moments',name:'朋友圈',glyph:'🌿',cls:'g-moments',soon:'之後可以在這裡分享一家人的日常，正在做，快好了。'},
-  {id:'notes',name:'備忘錄',glyph:'📝',cls:'g-notes',soon:'之後可以在這裡記一家人的大小事，正在做，快好了。'},
-  {id:'album',name:'相冊',glyph:'🖼',cls:'g-album',soon:'之後可以在這裡放一家人的照片，正在做，快好了。'},
+  {id:'moments',name:'朋友圈',glyph:'🌿',cls:'g-moments'},
+  {id:'notes',name:'備忘錄',glyph:'📝',cls:'g-notes'},
+  {id:'album',name:'相冊',glyph:'🖼',cls:'g-album'},
   {id:'settings',name:'設定',glyph:'⚙',cls:'g-settings'}
 ];
 function wallpaper(){
@@ -1124,6 +1169,9 @@ function openApp(id){
   }
   if(id==='music'){showMusic();return}
   if(id==='cinema'){showCinema();return}
+  if(id==='moments'){showMoments();return}
+  if(id==='notes'){showNotes();return}
+  if(id==='album'){showAlbum();return}
   if(id==='settings'){state.settingsBack=null;showSettings();return}
   if(id==='wallet'){showWallet(function(){showWeChat('me')});return}
   if(id==='mall'){showMall(function(){showWeChat('discover')});return}
@@ -1282,6 +1330,10 @@ function showSettings(back){
     +'<div class="api-link" id="apiDeployLink">https://vercel.com/new/clone?repository-url=https://github.com/NeteaseCloudMusicApiEnhanced/api-vercel-init</div>'
     +'<button class="set-btn" id="btnApiCopy">複製一鍵部署連結</button>'
     +'<button class="set-btn" id="btnApiOpen">打開一鍵部署</button></div>'
+    +'<div class="set-card"><h2>版本與更新</h2>'
+    +'<div class="set-note" style="margin-top:0">目前版本：<b id="famCurVer">'+FAM_VERSION+'</b></div>'
+    +'<button class="set-btn" id="btnCheckUpdate">檢查更新</button>'
+    +'<div class="set-note" id="updateMsg">小屋會自己檢查新版本；如果一直沒更新，點上面按鈕手動檢查。</div></div>'
     +'<div class="set-card"><h2>小屋</h2>'
     +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
     +'<button class="set-btn danger" id="btnLogout">登出</button></div>'
@@ -1416,6 +1468,14 @@ function showSettings(back){
   refreshPushStatus();
   var installBtn=document.getElementById('btnInstall');
   if(installBtn)installBtn.onclick=function(){promptInstall()};
+  document.getElementById('btnCheckUpdate').onclick=function(){
+    var m=document.getElementById('updateMsg');m.textContent='檢查中…';
+    famCheckUpdate(true).then(function(v){
+      if(!v){m.textContent='檢查不到，網路可能不太穩，再點一次試試';return}
+      if(famVerNum(v)>famVerNum(FAM_VERSION))m.textContent='有新版本 '+v+'，正在更新…';
+      else m.textContent='已經是最新版了（'+FAM_VERSION+'）';
+    });
+  };
   document.getElementById('btnLock').onclick=function(){showLock()};
   document.getElementById('btnLogout').onclick=function(){
     if(confirm('確定要登出嗎？'))logout();
@@ -1530,15 +1590,7 @@ function showWxDiscover(){
     +'</div>'+wxTabBar('discover')+'</div>';
   bindWxTabs();
   document.getElementById('wxMall').onclick=function(){showMall(function(){showWeChat('discover')})};
-  document.getElementById('wxMoments').onclick=function(){
-    stopPolling();state.view='wx-moments';
-    app.innerHTML='<div class="wx-wrap skin-wechat">'+wxTopBar('朋友圈')
-      +'<div class="soon"><div class="glyph g-moments">🌿</div><h2>快好了</h2>'
-      +'<p>之後可以在這裡分享一家人的日常，正在做，快好了。</p></div>'
-      +wxTabBar('discover')+'</div>';
-    bindWxTabs();
-    document.getElementById('btnDesktop').onclick=function(){showWeChat('discover')};
-  };
+  document.getElementById('wxMoments').onclick=function(){showMoments(function(){showWeChat('discover')})};
 }
 function showWxMe(){
   state.view='wx-me';
@@ -2965,7 +3017,7 @@ function promptInstall(){
 }
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',function(){
-    try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+    try{navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION).catch(function(){})}catch(e){}
   });
   try{navigator.serviceWorker.addEventListener('message',function(e){
     var d=e.data||{};
@@ -3011,7 +3063,7 @@ function enablePush(){
   return requestNotifyPermission().then(function(){
     if(Notification.permission!=='granted'){say(pushStatusText());return false}
     say('正在開啟推播…');
-    return navigator.serviceWorker.register('sw.js')
+    return navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION)
       .then(function(){return navigator.serviceWorker.ready})
       .then(function(reg){
         return reg.pushManager.getSubscription().then(function(existing){
@@ -4409,6 +4461,328 @@ window.__famMedia={showMusic:showMusic,showCinema:showCinema,parseBili:parseBili
   openCinePlayerPage:openCinePlayerPage,closeCinePlayerPage:closeCinePlayerPage};
 
 
+
+/* ---------- 朋友圈 / 備忘錄 / 相冊 ---------- */
+function famPageHead(title){
+  return '<div class="page-head"><button class="back" id="btnBack">‹</button><h1>'+esc(title)+'</h1></div>';
+}
+function famNotReady(what){
+  return '<div class="notice">'+what+'還沒開通<br>請葙葙先貼「朋友圈備忘錄相冊」那段設定，貼好重新整理就能用了。<br>在那之前聊天照常。</div>';
+}
+function uploadFamilyImage(file,folder,idx){
+  return compressImageFile(file).then(function(out){
+    var path=folder+'/'+state.session.user_id+'/'+Date.now()+'-'+(idx||0)+'.jpg';
+    return ensureFresh().then(function(sess){
+      return req('/storage/v1/object/fam-voice/'+path,
+        {method:'POST',token:sess.access_token,json:false,rawBody:out.blob});
+    }).then(function(r){
+      if(r.status!==200&&r.status!==201)throw new Error('upload-'+r.status);
+      state.stickerUrls[path]=out.dataUrl;
+      return path;
+    });
+  });
+}
+function uploadFamilyImages(files,folder){
+  var paths=[],chain=Promise.resolve();
+  Array.prototype.forEach.call(files,function(file,idx){
+    chain=chain.then(function(){
+      return uploadFamilyImage(file,folder,idx).then(function(p){paths.push(p)});
+    });
+  });
+  return chain.then(function(){return paths});
+}
+function roleNameOfUid(uid){
+  var role=senderRole(uid);
+  return role?nameOf(role):'家人';
+}
+function avatarOfUid(uid){
+  var role=senderRole(uid);
+  return role?avatarHtml(role):'<div class="avatar av-family">家</div>';
+}
+
+/* 朋友圈 */
+function showMoments(back){
+  stopPolling();state.view='moments';state.room=null;
+  var goBack=back||showDesktop;
+  app.innerHTML=famPageHead('朋友圈')
+    +'<div class="fam-scroll"><div class="mom-cover">'+avatarHtml(myRole())
+    +'<div><b>'+esc(nameOf(myRole()))+'</b><div>我們一家人的日常</div></div></div>'
+    +'<div class="fam-compose"><textarea id="momText" maxlength="1000" placeholder="分享一下今天的事…"></textarea>'
+    +'<div class="row"><label class="fam-addimg" for="momImgInput">＋ 加照片</label>'
+    +'<input id="momImgInput" type="file" accept="image/*" multiple style="display:none">'
+    +'<span class="fam-msg" id="momImgCount" style="margin:0"></span>'
+    +'<button class="fam-publish" id="momPublish" style="margin-left:auto">發表</button></div>'
+    +'<div class="fam-msg" id="momMsg"></div></div>'
+    +'<div id="momFeed"><div class="notice">載入中…</div></div></div>';
+  document.getElementById('btnBack').onclick=function(){goBack()};
+  var picked=[];
+  document.getElementById('momImgInput').onchange=function(){
+    picked=Array.prototype.slice.call(this.files||[]).slice(0,9);
+    document.getElementById('momImgCount').textContent=picked.length?('已選 '+picked.length+' 張'):'';
+  };
+  document.getElementById('momPublish').onclick=function(){
+    var text=document.getElementById('momText').value.trim();
+    var msg=document.getElementById('momMsg');
+    if(!text&&!picked.length){msg.textContent='寫一點什麼，或加一張照片再發表';return}
+    var btn=this;btn.disabled=true;msg.textContent=picked.length?'照片上傳中…':'發表中…';
+    uploadFamilyImages(picked,'moments').then(function(paths){
+      return api('/rest/v1/fam_moments',{method:'POST',prefer:'return=representation',
+        body:{author:state.session.user_id,body:text,image_paths:JSON.stringify(paths)}});
+    }).then(function(r){
+      btn.disabled=false;
+      if(r.status===200||r.status===201){showMoments(back);return}
+      msg.textContent='沒發出去，請葙葙確認朋友圈那段設定貼好了';
+    }).catch(function(){btn.disabled=false;msg.textContent='沒發出去，檢查一下網路再試一次'});
+  };
+  loadMoments();
+}
+function loadMoments(){
+  var feed=document.getElementById('momFeed');
+  if(!feed)return;
+  api('/rest/v1/fam_moments?select=id,author,body,image_paths,created_at&order=id.desc&limit=50')
+  .then(function(r){
+    if(state.view!=='moments')return;
+    if(r.status!==200||!Array.isArray(r.json)){feed.innerHTML=famNotReady('朋友圈');return}
+    var moments=r.json;
+    if(!moments.length){feed.innerHTML='<div class="notice">還沒有人發朋友圈<br>在上面寫第一條吧</div>';return}
+    var ids=moments.map(function(m){return m.id}).join(',');
+    return Promise.all([
+      api('/rest/v1/fam_moment_likes?select=moment_id,user_id&moment_id=in.('+ids+')'),
+      api('/rest/v1/fam_moment_comments?select=id,moment_id,author,body,created_at&moment_id=in.('+ids+')&order=id.asc')
+    ]).then(function(res){
+      if(state.view!=='moments')return;
+      var likes=(res[0].status===200&&Array.isArray(res[0].json))?res[0].json:[];
+      var comments=(res[1].status===200&&Array.isArray(res[1].json))?res[1].json:[];
+      feed.innerHTML=moments.map(function(m){
+        var paths=[];try{paths=JSON.parse(m.image_paths||'[]')}catch(e){}
+        var myLikes=likes.filter(function(l){return l.moment_id===m.id});
+        var liked=myLikes.some(function(l){return l.user_id===state.session.user_id});
+        var myComments=comments.filter(function(c){return c.moment_id===m.id});
+        return '<div class="mom-card" data-moment="'+m.id+'">'
+          +'<div class="mom-head">'+avatarOfUid(m.author)
+          +'<div><b>'+esc(roleNameOfUid(m.author))+'</b><div class="mom-time">'+fmtTime(m.created_at)+'</div></div></div>'
+          +(m.body?'<div class="mom-body">'+esc(m.body)+'</div>':'')
+          +(paths.length?'<div class="mom-imgs'+(paths.length===1?' one':'')+'">'
+            +paths.map(function(p){return '<img data-sticker-path="'+esc(p)+'" data-mom-img="'+esc(p)+'" alt="照片" src="'+esc(state.stickerUrls[p]||'')+'">'}).join('')
+            +'</div>':'')
+          +(myLikes.length?'<div class="mom-likes">♥ '+myLikes.map(function(l){return esc(roleNameOfUid(l.user_id))}).join('、')+'</div>':'')
+          +(myComments.length?'<div class="mom-comments">'
+            +myComments.map(function(c){return '<div><b>'+esc(roleNameOfUid(c.author))+'：</b>'+esc(c.body)+'</div>'}).join('')
+            +'</div>':'')
+          +'<div class="mom-actions"><button class="mom-like'+(liked?' on':'')+'" data-mom-like="'+m.id+'">'
+          +(liked?'♥ 已讚':'♡ 讚')+(myLikes.length?' '+myLikes.length:'')+'</button>'
+          +(m.author===state.session.user_id?'<button class="mom-del" data-mom-del="'+m.id+'">刪除</button>':'')
+          +'</div>'
+          +'<div class="mom-cmt-row"><input data-mom-cmt="'+m.id+'" maxlength="300" placeholder="留言…">'
+          +'<button data-mom-send="'+m.id+'">送出</button></div></div>';
+      }).join('');
+      signStickerImgs(feed);
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-img]'),function(img){
+        img.onclick=function(){openImageViewer(img.getAttribute('data-mom-img'))};
+      });
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-like]'),function(btn){
+        btn.onclick=function(){
+          var id=Number(btn.getAttribute('data-mom-like'));
+          var on=btn.classList.contains('on');
+          var reqp=on
+            ?api('/rest/v1/fam_moment_likes?moment_id=eq.'+id+'&user_id=eq.'+encodeURIComponent(state.session.user_id),{method:'DELETE'})
+            :api('/rest/v1/fam_moment_likes',{method:'POST',prefer:'return=representation',
+                body:{moment_id:id,user_id:state.session.user_id}});
+          reqp.then(function(r){
+            if(r.status>=200&&r.status<300)loadMoments();
+            else alert('沒按到，請葙葙確認朋友圈那段設定貼好了');
+          }).catch(function(){alert('沒按到，檢查一下網路')});
+        };
+      });
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-send]'),function(btn){
+        btn.onclick=function(){
+          var id=Number(btn.getAttribute('data-mom-send'));
+          var inp=feed.querySelector('[data-mom-cmt="'+id+'"]');
+          var text=inp.value.trim();if(!text)return;
+          api('/rest/v1/fam_moment_comments',{method:'POST',prefer:'return=representation',
+            body:{moment_id:id,author:state.session.user_id,body:text}})
+          .then(function(r){
+            if(r.status===200||r.status===201)loadMoments();
+            else alert('留言沒送出去，請葙葙確認朋友圈那段設定貼好了');
+          }).catch(function(){alert('留言沒送出去，檢查一下網路')});
+        };
+      });
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-del]'),function(btn){
+        btn.onclick=function(){
+          if(!confirm('刪除這條朋友圈嗎？'))return;
+          api('/rest/v1/fam_moments?id=eq.'+btn.getAttribute('data-mom-del')
+            +'&author=eq.'+encodeURIComponent(state.session.user_id),{method:'DELETE'})
+          .then(function(r){
+            if(r.status>=200&&r.status<300)loadMoments();
+            else alert('沒刪掉，檢查一下網路');
+          }).catch(function(){alert('沒刪掉，檢查一下網路')});
+        };
+      });
+    });
+  }).catch(function(){if(state.view==='moments')feed.innerHTML=famNotReady('朋友圈')});
+}
+
+/* 備忘錄 */
+function showNotes(tab){
+  stopPolling();state.view='notes';state.room=null;
+  tab=tab||'all';
+  app.innerHTML=famPageHead('備忘錄')
+    +'<div class="fam-scroll">'
+    +'<div class="note-tabs">'
+    +'<button data-note-tab="all"'+(tab==='all'?' class="on"':'')+'>全部</button>'
+    +'<button data-note-tab="shared"'+(tab==='shared'?' class="on"':'')+'>家人共享</button>'
+    +'<button data-note-tab="mine"'+(tab==='mine'?' class="on"':'')+'>我的私人</button></div>'
+    +'<button class="fam-publish" id="noteNew" style="width:100%;margin-bottom:14px">＋ 新備忘錄</button>'
+    +'<div id="noteList"><div class="notice">載入中…</div></div></div>';
+  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-note-tab]'),function(b){
+    b.onclick=function(){showNotes(b.getAttribute('data-note-tab'))};
+  });
+  document.getElementById('noteNew').onclick=function(){showNoteEditor(null)};
+  api('/rest/v1/fam_notes?select=id,owner,title,body,shared,created_at,updated_at&order=updated_at.desc&limit=100')
+  .then(function(r){
+    if(state.view!=='notes')return;
+    var list=document.getElementById('noteList');
+    if(r.status!==200||!Array.isArray(r.json)){list.innerHTML=famNotReady('備忘錄');return}
+    var notes=r.json.filter(function(n){
+      if(tab==='shared')return n.shared;
+      if(tab==='mine')return !n.shared&&n.owner===state.session.user_id;
+      return true;
+    });
+    if(!notes.length){list.innerHTML='<div class="notice">這裡還沒有備忘錄<br>點上面新增一條吧</div>';return}
+    list.innerHTML=notes.map(function(n){
+      return '<button class="note-card" data-note="'+n.id+'"><b>'+esc(n.title||'（無標題）')+'</b>'
+        +(n.body?'<p>'+esc(n.body.length>120?n.body.slice(0,120)+'…':n.body)+'</p>':'')
+        +'<div class="note-meta"><span class="note-badge'+(n.shared?'':' priv')+'">'
+        +(n.shared?'家人共享':'我的私人')+'</span><span>'+esc(roleNameOfUid(n.owner))+'</span>'
+        +'<span>'+fmtTime(n.updated_at||n.created_at)+'</span></div></button>';
+    }).join('');
+    Array.prototype.forEach.call(list.querySelectorAll('[data-note]'),function(el){
+      el.onclick=function(){
+        var n=notes.filter(function(x){return String(x.id)===el.getAttribute('data-note')})[0];
+        if(n)showNoteEditor(n);
+      };
+    });
+  }).catch(function(){
+    if(state.view==='notes')document.getElementById('noteList').innerHTML=famNotReady('備忘錄');
+  });
+}
+function showNoteEditor(note){
+  stopPolling();state.view='note-edit';state.room=null;
+  var mine=!note||note.owner===state.session.user_id;
+  app.innerHTML=famPageHead(note?'備忘錄':'新備忘錄')
+    +'<div class="fam-scroll"><div class="fam-compose">'
+    +'<input class="note-title" id="noteTitle" maxlength="80" placeholder="標題" value="'+esc(note?note.title||'':'')+'"'+(mine?'':' readonly')+'>'
+    +'<textarea class="note-body" id="noteBody" maxlength="5000" placeholder="寫下來…"'+(mine?'':' readonly')+'>'+esc(note?note.body||'':'')+'</textarea>'
+    +(mine?'<label class="note-share"><input type="checkbox" id="noteShared"'+(note&&note.shared?' checked':'')+'>'
+      +'家人共享（關掉就是我的私人備忘錄，只有我看得到）</label>'
+      +'<div class="row"><button class="fam-publish" id="noteSave">儲存</button>'
+      +(note?'<button class="mom-del" id="noteDel">刪除</button>':'')+'</div>'
+      :'<div class="note-meta"><span class="note-badge">家人共享</span><span>'+esc(roleNameOfUid(note.owner))+' 的備忘錄</span></div>')
+    +'<div class="fam-msg" id="noteMsg"></div></div></div>';
+  document.getElementById('btnBack').onclick=function(){showNotes()};
+  if(!mine)return;
+  document.getElementById('noteSave').onclick=function(){
+    var title=document.getElementById('noteTitle').value.trim();
+    var body=document.getElementById('noteBody').value.trim();
+    var shared=document.getElementById('noteShared').checked;
+    var msg=document.getElementById('noteMsg');
+    if(!title&&!body){msg.textContent='寫一點什麼再儲存';return}
+    msg.textContent='儲存中…';
+    var payload={title:title,body:body,shared:shared,updated_at:new Date().toISOString()};
+    var reqp=note
+      ?api('/rest/v1/fam_notes?id=eq.'+note.id+'&owner=eq.'+encodeURIComponent(state.session.user_id),
+          {method:'PATCH',prefer:'return=representation',body:payload})
+      :api('/rest/v1/fam_notes',{method:'POST',prefer:'return=representation',
+          body:Object.assign({owner:state.session.user_id},payload)});
+    reqp.then(function(r){
+      if(r.status>=200&&r.status<300&&Array.isArray(r.json)&&r.json.length)showNotes(shared?'shared':'mine');
+      else msg.textContent='沒存好，請葙葙確認備忘錄那段設定貼好了';
+    }).catch(function(){msg.textContent='沒存好，檢查一下網路再試一次'});
+  };
+  var del=document.getElementById('noteDel');
+  if(del)del.onclick=function(){
+    if(!confirm('刪除這條備忘錄嗎？'))return;
+    api('/rest/v1/fam_notes?id=eq.'+note.id+'&owner=eq.'+encodeURIComponent(state.session.user_id),
+      {method:'DELETE'}).then(function(r){
+        if(r.status>=200&&r.status<300)showNotes();
+        else document.getElementById('noteMsg').textContent='沒刪掉，檢查一下網路';
+      }).catch(function(){document.getElementById('noteMsg').textContent='沒刪掉，檢查一下網路'});
+  };
+}
+
+/* 相冊 */
+function showAlbum(){
+  stopPolling();state.view='album';state.room=null;
+  app.innerHTML=famPageHead('相冊')
+    +'<div class="fam-scroll">'
+    +'<div class="fam-compose"><div class="row" style="margin:0">'
+    +'<label class="fam-addimg" for="albumInput">＋ 上傳照片到家人相冊</label>'
+    +'<input id="albumInput" type="file" accept="image/*" multiple style="display:none">'
+    +'</div><div class="fam-msg" id="albumMsg">全家人都看得到，點照片放大，自己的照片可以刪。</div></div>'
+    +'<div id="albumGrid"><div class="notice">載入中…</div></div></div>';
+  document.getElementById('btnBack').onclick=function(){showDesktop()};
+  document.getElementById('albumInput').onchange=function(){
+    var files=Array.prototype.slice.call(this.files||[]);
+    this.value='';
+    if(!files.length)return;
+    var msg=document.getElementById('albumMsg');
+    msg.textContent='上傳中…共 '+files.length+' 張';
+    var chain=Promise.resolve(),done=0,failed=0;
+    files.forEach(function(file,idx){
+      chain=chain.then(function(){
+        return uploadFamilyImage(file,'album',idx).then(function(path){
+          return api('/rest/v1/fam_album',{method:'POST',prefer:'return=representation',
+            body:{owner:state.session.user_id,path:path}});
+        }).then(function(r){
+          if(r.status!==200&&r.status!==201)throw new Error('row');
+          done++;
+        }).catch(function(){failed++});
+      });
+    });
+    chain.then(function(){
+      msg.textContent=failed?('上傳 '+done+' 張，'+failed+' 張失敗（相冊設定貼好了嗎？）')
+        :('上傳好了，共 '+done+' 張');
+      loadAlbum();
+    });
+  };
+  loadAlbum();
+}
+function loadAlbum(){
+  var grid=document.getElementById('albumGrid');
+  if(!grid)return;
+  api('/rest/v1/fam_album?select=id,owner,path,caption,created_at&order=id.desc&limit=200')
+  .then(function(r){
+    if(state.view!=='album')return;
+    if(r.status!==200||!Array.isArray(r.json)){grid.innerHTML=famNotReady('相冊');return}
+    if(!r.json.length){grid.innerHTML='<div class="notice">相冊還是空的<br>上傳第一張家人照片吧</div>';return}
+    grid.innerHTML='<div class="album-grid">'+r.json.map(function(a){
+      return '<div class="album-item"><img data-sticker-path="'+esc(a.path)+'" data-album-img="'+esc(a.path)+'" alt="照片" src="'+esc(state.stickerUrls[a.path]||'')+'">'
+        +'<span class="album-who">'+esc(roleNameOfUid(a.owner))+'</span>'
+        +(a.owner===state.session.user_id?'<button class="album-del" data-album-del="'+a.id+'" aria-label="刪除">✕</button>':'')
+        +'</div>';
+    }).join('')+'</div>';
+    signStickerImgs(grid);
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-album-img]'),function(img){
+      img.onclick=function(){openImageViewer(img.getAttribute('data-album-img'))};
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('[data-album-del]'),function(btn){
+      btn.onclick=function(e){
+        e.stopPropagation();
+        if(!confirm('從相冊刪除這張照片嗎？'))return;
+        api('/rest/v1/fam_album?id=eq.'+btn.getAttribute('data-album-del')
+          +'&owner=eq.'+encodeURIComponent(state.session.user_id),{method:'DELETE'})
+        .then(function(r){
+          if(r.status>=200&&r.status<300)loadAlbum();
+          else alert('沒刪掉，檢查一下網路');
+        }).catch(function(){alert('沒刪掉，檢查一下網路')});
+      };
+    });
+  }).catch(function(){if(state.view==='album')grid.innerHTML=famNotReady('相冊')});
+}
+window.__famLife={showMoments:showMoments,showNotes:showNotes,showAlbum:showAlbum,
+  loadMoments:loadMoments,loadAlbum:loadAlbum};
+
 /* ---------- 自動更新（桌面圖標版不用手動刷新） ---------- */
 var famPendingVersion=null,famUpdateTimer=null,famChecking=false;
 function famBusy(){
@@ -4422,13 +4796,20 @@ function famToast(){
   if(!t){t=document.createElement('div');t.id='famUpdateToast';document.body.appendChild(t)}
   t.textContent='有新版本，正在更新…';t.classList.add('on');
 }
-function famDoReload(v){
+function famReloadGuard(v){
   try{
-    if(sessionStorage.getItem('fam_reloaded_version')===v)return;
-    sessionStorage.setItem('fam_reloaded_version',v);
-  }catch(e){}
+    var raw=sessionStorage.getItem('fam_reloaded_version')||'';
+    var parts=raw.split('|');
+    if(parts[0]!==v)return{count:0,at:0};
+    return{count:Number(parts[1]||0),at:Number(parts[2]||0)};
+  }catch(e){return{count:0,at:0}}
+}
+function famDoReload(v){
+  var g=famReloadGuard(v);
+  try{sessionStorage.setItem('fam_reloaded_version',v+'|'+(g.count+1)+'|'+Date.now())}catch(e){}
   famToast();
-  var url=location.pathname+'?v='+encodeURIComponent(v)+(location.hash||'');
+  /* 時間戳讓 Android Chrome/小米/OPPO 瀏覽器繞過 HTTP 快取，拿到真的新版 */
+  var url=location.pathname+'?v='+encodeURIComponent(v)+'&t='+Date.now()+(location.hash||'');
   window.__famReloadAttempt=url;
   setTimeout(function(){try{location.replace(url)}catch(e){}},600);
 }
@@ -4438,7 +4819,15 @@ function famVerNum(v){
 }
 function famMaybeReload(v){
   if(!v||famVerNum(v)<=famVerNum(FAM_VERSION))return;
-  try{if(sessionStorage.getItem('fam_reloaded_version')===v)return}catch(e){}
+  /* 舊版 bug：重載被快取餵回舊頁後，sessionStorage 記著已重載就永遠不再試。
+     現在允許隔 20 秒再試，最多 5 次，避免無限重載。 */
+  var g=famReloadGuard(v);
+  if(g.count>=5)return;
+  if(g.count>0&&Date.now()-g.at<20000){
+    if(famUpdateTimer)clearTimeout(famUpdateTimer);
+    famUpdateTimer=setTimeout(function(){famMaybeReload(v)},21000);
+    return;
+  }
   famPendingVersion=v;
   if(famBusy()){
     if(famUpdateTimer)clearTimeout(famUpdateTimer);
@@ -4447,10 +4836,13 @@ function famMaybeReload(v){
   }
   famDoReload(v);
 }
-function famCheckUpdate(){
-  if(famChecking||document.hidden||typeof fetch==='undefined')return Promise.resolve(null);
+function famCheckUpdate(manual){
+  if(famChecking||typeof fetch==='undefined')return Promise.resolve(null);
+  if(document.hidden&&!manual)return Promise.resolve(null);
   famChecking=true;
-  return fetch(location.pathname+'?__vcheck='+Date.now(),{cache:'no-store'})
+  return fetch(location.pathname+'?__vcheck='+Date.now(),{
+      cache:'no-store',credentials:'same-origin',
+      headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}})
     .then(function(r){return r.text()})
     .then(function(t){
       var m=t.match(/FAM_VERSION\s*=\s*'([^']+)'/);
@@ -4463,8 +4855,11 @@ function famCheckUpdate(){
 document.addEventListener('visibilitychange',function(){
   if(!document.hidden)famCheckUpdate();
 });
-setInterval(function(){if(!document.hidden)famCheckUpdate()},5*60*1000);
-window.__famUpdate={version:FAM_VERSION,check:famCheckUpdate,maybeReload:famMaybeReload,
+window.addEventListener('pageshow',function(){famCheckUpdate()});
+window.addEventListener('focus',function(){famCheckUpdate()});
+window.addEventListener('online',function(){famCheckUpdate()});
+setInterval(function(){if(!document.hidden)famCheckUpdate()},2*60*1000);
+window.__famUpdate={version:FAM_VERSION,check:famCheckUpdate,maybeReload:famMaybeReload,verNum:famVerNum,
   pending:function(){return famPendingVersion}};
 
 /* ---------- 開機 ---------- */

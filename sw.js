@@ -1,6 +1,6 @@
 /* 葙葙小屋 service worker
    index.html 一律 network-first，自動更新機制照常運作，不會被快取卡住舊版。 */
-var CACHE = 'fam-shell-v9';
+var CACHE = 'fam-shell-v10';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -33,7 +33,8 @@ self.addEventListener('fetch', function (e) {
   if (isPage) {
     /* network-first：永遠先拿最新版，離線才用快取 */
     e.respondWith(
-      fetch(req).then(function (res) {
+      /* cache:'no-store' 繞過 HTTP 快取，Android 才拿得到新版 index */
+      fetch(req, { cache: 'no-store' }).then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put('./index.html', copy); });
         return res;
