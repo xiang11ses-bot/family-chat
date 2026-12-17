@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-15">
-<!-- FAM_VERSION:20261217-15 -->
+<meta name="fam-version" content="20261217-16">
+<!-- FAM_VERSION:20261217-16 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -379,7 +379,8 @@ html,body{font-size:15px}
 .mini-bar .t{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mini-bar .s{font-size:12px;color:var(--muted)}
 .mini-bar button{border:0;background:var(--accent);color:#fff;width:42px;height:42px;border-radius:50%;font-size:17px;flex:none}
-.invite-msg{background:linear-gradient(135deg,#f7e8d8,#f3d9c8);border:1px solid #ecd3ba;border-radius:16px;padding:14px 16px;max-width:240px}
+.invite-msg{background:linear-gradient(135deg,#f7e8d8,#f3d9c8);border:1px solid #ecd3ba;border-radius:16px;padding:14px 16px;max-width:240px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.invite-msg:active{opacity:.85}
 .invite-msg .im-t{font-weight:700;font-size:15px}
 .invite-msg .im-s{font-size:13px;color:#8a6a55;margin:4px 0 10px}
 .invite-msg button{border:0;background:var(--accent);color:#fff;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700}
@@ -475,7 +476,7 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-15';
+const FAM_VERSION='20261217-16';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -1488,6 +1489,24 @@ function handleFetched(json,first){
       else renderMessages(first);
     }
 }
+function inviteNoticeHtml(kind,reason){
+  var what=kind==='watch'?'一起看':'一起聽';
+  if(reason==='not_invited')
+    return '<div class="notice">這張邀請不是邀你的，先自己逛逛；想一起'+(kind==='watch'?'看':'聽')+'可以從這裡邀家人。</div>';
+  if(reason==='ended')
+    return '<div class="notice">這場'+what+'已經結束了，先自己逛逛；想再一起'+(kind==='watch'?'看':'聽')+'可以重新發邀請。</div>';
+  return mediaNoticeHtml(what);
+}
+function openInviteCard(type,id,invState){
+  var watch=type==='watch';
+  if(invState==='notinvited'||!id){
+    if(watch)showCinema();else showMusic();
+    var bar=document.getElementById(watch?'watchBar':'listenBar');
+    if(bar)bar.innerHTML=inviteNoticeHtml(watch?'watch':'listen',invState==='notinvited'?'not_invited':'ended');
+    return;
+  }
+  if(watch)showCinema(id);else showMusic(id);
+}
 function renderMessages(scrollBottom){
   var box=document.getElementById('msgBox');
   if(!box)return;
@@ -1509,10 +1528,16 @@ function renderMessages(scrollBottom){
     var inner;
     if(m.kind==='invite'){
       var inv={};try{inv=JSON.parse(m.body||'{}')}catch(e){}
-      inner='<div class="invite-msg"><div class="im-t">'+(inv.type==='watch'?'🎬 一起看':'🎵 一起聽')+'</div>'
+      var invType=inv.type==='watch'?'watch':'listen';
+      var invLabel=invType==='watch'?'一起看':'一起聽';
+      var invitedRoles=Array.isArray(inv.invited)?inv.invited:null;
+      var invState=mine?'host':(!invitedRoles||invitedRoles.indexOf(myRole())>=0?'join':'notinvited');
+      inner='<div class="invite-msg" data-invite-open="'+invType+':'+esc(inv.session||'')+'" data-invite-state="'+invState+'" role="button" tabindex="0">'
+        +'<div class="im-t">'+(invType==='watch'?'🎬 一起看':'🎵 一起聽')+'</div>'
         +'<div class="im-s">'+esc(inv.title||'')+'</div>'
-        +(mine?'<div class="im-s">等家人加入</div>'
-              :'<button data-invite-join="'+esc(inv.type||'listen')+':'+esc(inv.session||'')+'">加入</button>')
+        +(mine?'<div class="im-s">等家人加入</div><button type="button" data-invite-join="'+invType+':'+esc(inv.session||'')+'">進入'+invLabel+'</button>'
+          :invState==='join'?'<button type="button" data-invite-join="'+invType+':'+esc(inv.session||'')+'">加入'+invLabel+'</button>'
+          :'<div class="im-s">這張邀請不是邀你的</div><button type="button" data-invite-join="'+invType+':'+esc(inv.session||'')+'">去'+(invType==='watch'?'影廳':'音樂')+'逛逛</button>')
         +'</div>';
     }else if(m.kind==='money'){
       inner=moneyCardHtml(m,mine);
@@ -1542,13 +1567,21 @@ function renderMessages(scrollBottom){
   Array.prototype.forEach.call(box.querySelectorAll('[data-voice]'),function(el){
     el.onclick=function(){playVoice(el.getAttribute('data-voice'),el)};
   });
-  Array.prototype.forEach.call(box.querySelectorAll('[data-invite-join]'),function(el){
-    el.onclick=function(){
-      var parts=el.getAttribute('data-invite-join').split(':');
-      if(parts[0]==='watch')showCinema(Number(parts[1]));
-      else showMusic(Number(parts[1]));
-    };
-  });
+  box.onclick=function(e){
+    if(Date.now()-state.longPressAt<600)return;
+    var el=e.target&&e.target.closest?e.target.closest('[data-invite-open]'):null;
+    if(!el)return;
+    var parts=el.getAttribute('data-invite-open').split(':');
+    openInviteCard(parts[0],Number(parts[1]),el.getAttribute('data-invite-state'));
+  };
+  box.onkeydown=function(e){
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    var el=e.target&&e.target.closest?e.target.closest('[data-invite-open]'):null;
+    if(!el)return;
+    e.preventDefault();
+    var parts=el.getAttribute('data-invite-open').split(':');
+    openInviteCard(parts[0],Number(parts[1]),el.getAttribute('data-invite-state'));
+  };
   Array.prototype.forEach.call(box.querySelectorAll('[data-money]'),function(el){
     el.onclick=function(){tapMoney(el.getAttribute('data-money'))};
   });
@@ -2344,14 +2377,13 @@ function buyProduct(id,recipientRole){
       var j=r.json||{};
       if(r.status===200&&j.ok){
         state.wallet=Number(j.balance);
-        var shareText=recipient
-          ?'我在仿商城買了'+p.ico+p.name+'送給'+giftName+'（'+fmtMoney(p.price)+'，娛樂用）'
-          :'我在仿商城買了'+p.ico+p.name+'（'+fmtMoney(p.price)+'，娛樂用）';
-        if(confirm('買好了！要分享到「我們一家」群聊嗎？')){
-          api('/rest/v1/fam_messages',{method:'POST',body:{
-            room:'family',channel:'wechat',sender:state.session.user_id,kind:'text',
-            body:shareText}})
-            .then(function(){notifyPush('family','wechat',shareText)})
+        if(recipient&&confirm('買好了！要傳訊息告訴'+giftName+'嗎？')){
+          var shareText='我買了'+p.ico+p.name+'送給你（'+fmtMoney(p.price)+'，娛樂用）';
+          var shareRoom=roomForInvite([recipientRole]);
+          var payload={room:shareRoom,sender:state.session.user_id,kind:'text',body:shareText};
+          if(state.channelReady)payload.channel='wechat';
+          api('/rest/v1/fam_messages',{method:'POST',body:payload})
+            .then(function(){notifyPush(shareRoom,'wechat',shareText)})
             .catch(function(){});
         }
         showMall();return true;
@@ -2828,7 +2860,11 @@ function createSession(kind,roles,payload,title){
 function joinSession(kind,id){
   return api('/rest/v1/rpc/fam_'+kind+'_join',{method:'POST',body:{p_id:id}})
     .then(function(r){
-      if(r.status!==200||!r.json||!r.json.ok)throw new Error('join-'+r.status);
+      if(r.status!==200||!r.json||!r.json.ok){
+        var err=new Error('join-'+r.status);
+        err.reason=(r.json&&r.json.reason)||(r.status===404?'ended':'');
+        throw err;
+      }
       return r.json.session;
     });
 }
@@ -2970,10 +3006,15 @@ function inviteListen(){
 function joinListen(id){
   joinSession('listen',id).then(function(sess){
     media.listen=sess;renderListenBar();startListenPoll();
-    applyListenSession(sess,true);
-  }).catch(function(){
+    if(sess.host===state.session.user_id){
+      if(sess.payload&&sess.payload.id&&(!media.song||media.song.id!==sess.payload.id))
+        applyListenSession(sess,true);
+      else pushListenState();
+    }else applyListenSession(sess,true);
+  }).catch(function(err){
+    media.listen=null;stopSessionPoll();
     var el=document.getElementById('listenBar');
-    if(el)el.innerHTML=mediaNoticeHtml('一起聽');
+    if(el)el.innerHTML=inviteNoticeHtml('listen',err&&err.reason);
   });
 }
 function startListenPoll(){
@@ -3336,12 +3377,16 @@ function inviteWatch(){
 function joinWatch(id){
   joinSession('watch',id).then(function(sess){
     media.watch=sess;renderWatchBar();startWatchPoll();
-    if(sess.payload&&(sess.payload.bvid||sess.payload.aid))
-      playVideo(sess.payload,{guest:true});
+    var p=sess.payload||{};
+    var same=media.video&&((p.bvid&&p.bvid===media.video.bvid)||
+      (p.aid&&String(p.aid)===String(media.video.aid)));
+    if((p.bvid||p.aid)&&!same)
+      playVideo(p,{guest:sess.host!==state.session.user_id});
     renderCinePlayer();
-  }).catch(function(){
+  }).catch(function(err){
+    media.watch=null;stopSessionPoll();renderCinePlayer();
     var el=document.getElementById('watchBar');
-    if(el)el.innerHTML=mediaNoticeHtml('一起看');
+    if(el)el.innerHTML=inviteNoticeHtml('watch',err&&err.reason);
   });
 }
 function startWatchPoll(){
