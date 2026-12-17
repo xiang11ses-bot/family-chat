@@ -6,9 +6,17 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-5">
-<!-- FAM_VERSION:20261217-5 -->
+<meta name="fam-version" content="20261217-6">
+<!-- FAM_VERSION:20261217-6 -->
 <title>葙葙小屋 · 家人聊天</title>
+<meta name="theme-color" content="#faf6f1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="葙葙小屋">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#faf6f1;--card:#fff;--ink:#3d3330;--muted:#9a8b84;--accent:#c98a6b;--accent2:#a8b89a;--line:#f0e6dd;--bubble-me:#f3ddcb;--bubble-them:#fff}
@@ -46,7 +54,7 @@ input{font-family:inherit}
 .room{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
 .avatar{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.av-daughter{background:#d9a0b6}.av-dad{background:#8aa3b8}.av-mom{background:#c98a6b}.av-family{background:#a8b89a}
+.av-daughter{background:#d9a0b6}.av-dad{background:#8aa3b8}.av-mom{background:#c98a6b}.av-brother{background:#7fae8e}.av-family{background:#a8b89a}
 .room .mid{flex:1;min-width:0}
 .room .name{font-size:18px;font-weight:700}
 .room .last{color:var(--muted);font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -197,6 +205,21 @@ html,body{font-size:15px}
 .notice{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted);line-height:1.7;font-size:15px}
 #famUpdateToast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(61,51,48,.92);color:#fff;font-size:13px;padding:9px 16px;border-radius:999px;z-index:9999;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
 #famUpdateToast.on{opacity:1}
+#famNotice{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));max-width:496px;margin:0 auto;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(120,85,60,.22);padding:12px 14px;z-index:9998;display:none;align-items:center;gap:11px;text-align:left;width:calc(100% - 24px)}
+#famNotice.on{display:flex}
+#famNotice .avatar{width:40px;height:40px;font-size:16px}
+#famNotice .n-mid{flex:1;min-width:0}
+#famNotice .n-title{font-size:14.5px;font-weight:700;color:var(--ink)}
+#famNotice .n-body{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#famNotice .n-app{font-size:11.5px;color:#fff;background:var(--accent);border-radius:999px;padding:3px 8px;flex:none}
+#famNotifyPrompt{position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:496px;margin:0 auto;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(120,85,60,.22);padding:14px;z-index:9997}
+#famNotifyPrompt b{font-size:15px}
+#famNotifyPrompt p{margin:5px 0 11px;font-size:13.5px;color:var(--muted);line-height:1.55}
+#famNotifyPrompt .n-btns{display:flex;gap:9px}
+#famNotifyPrompt button{flex:1;border:0;border-radius:12px;padding:11px;font-size:14.5px;font-weight:700}
+#famNotifyPrompt .yes{background:var(--accent);color:#fff}
+#famNotifyPrompt .no{background:#f5ece3;color:#8a6a55}
+.set-steps{margin:8px 0 0;padding-left:19px;color:var(--muted);font-size:13.5px;line-height:1.75}
 </style>
 </head>
 <body>
@@ -204,21 +227,24 @@ html,body{font-size:15px}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-5';
+const FAM_VERSION='20261217-6';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var LS_KEY='fam_auth_session_v1';
 var WALL_KEY='fam_wallpaper_v1';
 var app=document.getElementById('app');
-var ROLE_NAME={daughter:'葙葙',dad:'爸爸',mom:'媽媽'};
+var ROLE_NAME={daughter:'葙葙',dad:'爸爸',mom:'媽媽',brother:'弟弟'};
 var ROOMS={
   'daughter-dad':{members:['daughter','dad']},
   'daughter-mom':{members:['daughter','mom']},
+  'daughter-brother':{members:['daughter','brother']},
   'dad-mom':{members:['dad','mom']},
-  'family':{members:['daughter','dad','mom']}
+  'dad-brother':{members:['dad','brother']},
+  'mom-brother':{members:['mom','brother']},
+  'family':{members:['daughter','dad','mom','brother']}
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
-  summaries:{},reads:{},channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
+  summaries:{},reads:{},channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,noticeTimer:null,noticeReady:false,lastNoticeIds:{},deferredInstall:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
   audioCache:{},avatarUrls:{},playing:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -424,7 +450,9 @@ function showRedeem(msg){
   document.getElementById('fLogout').onclick=function(e){e.preventDefault();logout()};
 }
 function logout(){
-  stopPolling();lsSet(null);state.session=null;state.member=null;
+  stopPolling();if(state.noticeTimer)clearInterval(state.noticeTimer);state.noticeTimer=null;
+  state.noticeReady=false;state.lastNoticeIds={};
+  lsSet(null);state.session=null;state.member=null;
   showAuth('login');
 }
 
@@ -450,7 +478,7 @@ function enterApp(){
   app.innerHTML='<div class="spin"></div><div class="empty">正在進小屋…</div>';
   return loadMembers().then(function(isMember){
     if(!isMember){showRedeem();return}
-    return loadSummaries().then(function(){showLock()});
+    return loadSummaries().then(function(){showLock();startNoticePoll();maybeNotifyPrompt()});
   }).catch(function(){
     showAuth('login','連不上，檢查一下網路再登入一次');
   });
@@ -467,6 +495,7 @@ function unreadFor(channel){
 function loadSummaries(){
   var uid=encodeURIComponent(state.session.user_id);
   function build(msgs,reads,withChannel){
+    var prevNotice=state.lastNoticeIds,noticeCands=[];
     state.reads={};
     reads.forEach(function(x){state.reads[sumKey(withChannel?x.channel:'wechat',x.room)]=x.last_read_id});
     state.summaries={};
@@ -481,8 +510,14 @@ function loadSummaries(){
           return m.sender!==state.session.user_id&&m.id>readId;
         }).length;
         state.summaries[sumKey(channel,room)]={last:last,unread:unread};
+        var nk=sumKey(channel,room);
+        if(last&&last.sender!==state.session.user_id&&(prevNotice[nk]||0)<last.id&&prevNotice[nk]!==undefined)
+          noticeCands.push({channel:channel,room:room,msg:last});
+        if(last)state.lastNoticeIds[nk]=Math.max(prevNotice[nk]||0,last.id);
       });
     });
+    if(state.noticeReady)noticeCands.forEach(showNewMessageNotice);
+    state.noticeReady=true;
   }
   return Promise.all([
     api('/rest/v1/fam_messages?select=id,room,channel,sender,kind,body,created_at&order=id.desc&limit=400'),
@@ -529,8 +564,8 @@ var APPS=[
   {id:'moru',name:'moru',glyph:'🫧',cls:'g-moru',chat:true},
   {id:'ig',name:'Instagram',glyph:'◎',cls:'g-ig',chat:true},
   {id:'imessage',name:'iMessage',glyph:'💬',cls:'g-imessage',chat:true},
-  {id:'music',name:'音樂',glyph:'🎵',cls:'g-music',soon:'之後可以在這裡邀爸爸或媽媽一起聽歌，正在做，快好了。'},
-  {id:'cinema',name:'影廳',glyph:'🎬',cls:'g-cinema',soon:'之後可以在這裡邀爸爸、媽媽，或三個人一起看，正在做，快好了。'},
+  {id:'music',name:'音樂',glyph:'🎵',cls:'g-music',soon:'之後可以在這裡邀爸爸、媽媽或弟弟一起聽歌，正在做，快好了。'},
+  {id:'cinema',name:'影廳',glyph:'🎬',cls:'g-cinema',soon:'之後可以在這裡邀爸爸、媽媽、弟弟，或全家一起看，正在做，快好了。'},
   {id:'moments',name:'朋友圈',glyph:'🌿',cls:'g-moments',soon:'之後可以在這裡分享一家人的日常，正在做，快好了。'},
   {id:'notes',name:'備忘錄',glyph:'📝',cls:'g-notes',soon:'之後可以在這裡記一家人的大小事，正在做，快好了。'},
   {id:'album',name:'相冊',glyph:'🖼',cls:'g-album',soon:'之後可以在這裡放一家人的照片，正在做，快好了。'},
@@ -698,11 +733,23 @@ function showSettings(){
     +'<input id="wallInput" type="file" accept="image/*" style="display:none">'
     +(w?'<button class="set-btn" id="wallReset">恢復預設壁紙</button>':'')
     +'<div class="set-note">壁紙只存在這台手機裡，不會傳給家人，每個人可以放自己喜歡的。</div></div>'
+    +'<div class="set-card"><h2>訊息提醒</h2>'
+    +'<div class="set-note" id="notifyStatus" style="margin-top:0">'+esc(notifyStatusText())+'</div>'
+    +'<button class="set-btn" id="btnNotify">開啟訊息提醒</button>'
+    +'<div class="set-note">網站開著（或在背景）時，新訊息會跳出提醒，點一下直接進聊天室。網站完全關掉時暫時還收不到。</div></div>'
+    +'<div class="set-card"><h2>加入桌面</h2>'
+    +(state.deferredInstall?'<button class="set-btn" id="btnInstall">安裝到桌面</button>':'')
+    +'<ol class="set-steps">'
+    +'<li>Android：用 <b>Chrome</b> 開這個網站，點右上角 ⋮，選「加入主畫面」或「安裝應用程式」。（Google 搜尋 App 裡面沒辦法加，要用 Chrome 開。）</li>'
+    +'<li>iPhone：用 Safari 開，點下方分享按鈕，選「加入主畫面」。</li></ol></div>'
     +'<div class="set-card"><h2>小屋</h2>'
     +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
     +'<button class="set-btn danger" id="btnLogout">登出</button></div>'
     +'</div>';
   document.getElementById('btnBack').onclick=function(){showDesktop()};
+  document.getElementById('btnNotify').onclick=function(){requestNotifyPermission()};
+  var installBtn=document.getElementById('btnInstall');
+  if(installBtn)installBtn.onclick=function(){promptInstall()};
   document.getElementById('btnLock').onclick=function(){showLock()};
   document.getElementById('btnLogout').onclick=function(){
     if(confirm('確定要登出嗎？'))logout();
@@ -788,7 +835,7 @@ function openRoom(room,channel){
   app.innerHTML='<div class="chat-skin skin-'+channel+'"><div class="chat-head"><button class="back" id="btnBack">‹</button>'
     +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
     +'<div><b>'+esc(roomTitle(room))+'</b><div class="sub">'
-    +(room==='family'?'葙葙、爸爸、媽媽':'一對一聊天')+'</div></div></div>'
+    +(room==='family'?'葙葙、爸爸、媽媽、弟弟':'一對一聊天')+'</div></div></div>'
     +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
     +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
     +'<div class="composer"><button class="mic" id="btnMic" title="語音">🎙</button>'
@@ -991,6 +1038,102 @@ function stopPolling(){
   if(state.clockTimer)clearInterval(state.clockTimer);
   state.pollTimer=null;state.listTimer=null;state.clockTimer=null;
 }
+
+/* ---------- 訊息提醒 / 加入桌面 ---------- */
+function notifyStatusText(){
+  if(typeof Notification==='undefined')return'這個瀏覽器不支援系統通知，網站裡的訊息彈窗還是會提醒你。';
+  if(Notification.permission==='granted')return'提醒已開啟，新訊息會通知你。';
+  if(Notification.permission==='denied')return'提醒被瀏覽器擋住了，想開的話到瀏覽器網站設定裡允許通知。網站裡的彈窗還是會提醒你。';
+  return'還沒開啟提醒，開啟後新訊息會通知你。';
+}
+function requestNotifyPermission(){
+  try{localStorage.setItem('fam_notify_asked_v1','1')}catch(e){}
+  var done=function(){
+    var el=document.getElementById('notifyStatus');
+    if(el)el.textContent=notifyStatusText();
+    var pr=document.getElementById('famNotifyPrompt');
+    if(pr)pr.remove();
+  };
+  if(typeof Notification==='undefined'||Notification.permission!=='default'){done();return Promise.resolve()}
+  try{
+    var r=Notification.requestPermission();
+    if(r&&r.then)return r.then(done).catch(done);
+  }catch(e){}
+  done();return Promise.resolve();
+}
+function maybeNotifyPrompt(){
+  if(typeof Notification==='undefined'||Notification.permission!=='default')return;
+  try{if(localStorage.getItem('fam_notify_asked_v1'))return}catch(e){}
+  if(document.getElementById('famNotifyPrompt'))return;
+  var d=document.createElement('div');d.id='famNotifyPrompt';
+  d.innerHTML='<b>要開啟訊息提醒嗎？</b><p>家人傳訊息來時提醒你，點一下就進聊天室。不開也沒關係，之後在設定裡也能開。</p>'
+    +'<div class="n-btns"><button class="yes" id="notifyYes">開啟提醒</button><button class="no" id="notifyNo">先不用</button></div>';
+  document.body.appendChild(d);
+  document.getElementById('notifyYes').onclick=function(){requestNotifyPermission()};
+  document.getElementById('notifyNo').onclick=function(){
+    try{localStorage.setItem('fam_notify_asked_v1','1')}catch(e){}
+    d.remove();
+  };
+}
+var noticeHideTimer=null;
+function showNewMessageNotice(cand){
+  var channel=cand.channel,room=cand.room,m=cand.msg;
+  if(state.view==='room'&&state.room===room&&state.channel===channel)return;
+  var role=senderRole(m.sender)||(ROOMS[room].members.filter(function(r){return r!==myRole()})[0]);
+  var senderName=nameOf(role);
+  var title=room==='family'?senderName+'（我們一家）':senderName;
+  var body=m.kind==='voice'?'傳了一則語音訊息':(m.body||'');
+  var appName=(CHANNELS[channel]&&CHANNELS[channel].name)||channel;
+  var el=document.getElementById('famNotice');
+  if(!el){el=document.createElement('button');el.id='famNotice';document.body.appendChild(el)}
+  el.innerHTML=avatarHtml(role)
+    +'<span class="n-mid"><span class="n-title">'+esc(title)+'</span>'
+    +'<span class="n-body" style="display:block">'+esc(body)+'</span></span>'
+    +'<span class="n-app">'+esc(appName)+'</span>';
+  el.classList.add('on');
+  el.onclick=function(){
+    el.classList.remove('on');
+    loadSummaries().then(function(){openRoom(room,channel)}).catch(function(){openRoom(room,channel)});
+  };
+  if(noticeHideTimer)clearTimeout(noticeHideTimer);
+  noticeHideTimer=setTimeout(function(){el.classList.remove('on')},6000);
+  if(typeof Notification!=='undefined'&&Notification.permission==='granted'
+     &&(document.hidden||(document.hasFocus&&!document.hasFocus()))){
+    try{
+      var n=new Notification(title,{body:body,tag:'fam-'+channel+'-'+room,icon:'icon-192.png'});
+      n.onclick=function(){try{window.focus()}catch(e){} openRoom(room,channel); n.close()};
+    }catch(e){}
+  }
+}
+function startNoticePoll(){
+  if(state.noticeTimer)clearInterval(state.noticeTimer);
+  state.noticeTimer=setInterval(function(){
+    if(!state.session||!state.member)return;
+    loadSummaries().then(function(){
+      if(state.view==='desktop')showDesktopBadge();
+    }).catch(function(){});
+  },5000);
+}
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();state.deferredInstall=e;
+  if(state.view==='settings')showSettings();
+});
+function promptInstall(){
+  var d=state.deferredInstall;
+  if(!d)return;
+  state.deferredInstall=null;
+  try{d.prompt()}catch(e){}
+  if(d.userChoice&&d.userChoice.then)d.userChoice.then(function(){
+    if(state.view==='settings')showSettings();
+  }).catch(function(){});
+}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){
+    try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+  });
+}
+window.__famNotify={show:showNewMessageNotice,request:requestNotifyPermission,
+  status:notifyStatusText,prompt:maybeNotifyPrompt};
 
 /* ---------- 自動更新（桌面圖標版不用手動刷新） ---------- */
 var famPendingVersion=null,famUpdateTimer=null,famChecking=false;
