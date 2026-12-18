@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-32">
-<!-- FAM_VERSION:20261217-32 -->
+<meta name="fam-version" content="20261217-33">
+<!-- FAM_VERSION:20261217-33 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -872,12 +872,14 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 .wx-tabbar .wico{font-size:23px}
 /* iMessage */
 .skin-imessage{background:#fff}
-.skin-imessage .chat-head{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;background:#f7f7f9e8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ececef;position:relative;z-index:3}
-.skin-imessage .chat-head .back,.skin-imessage .wx-dots{flex:none;width:34px;height:34px;border-radius:50%;background:#ececef;color:#1c1c1e;font-size:19px;border:0;display:grid;place-items:center}
-.skin-imessage .head-center{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
-.skin-imessage .head-center .avatar{width:52px;height:52px;border-radius:50%;font-size:21px}
-.skin-imessage .head-center b{font-size:13px;font-weight:500;color:#2c2c2e}
-.skin-imessage .head-center .sub{font-size:10px;color:#8e8e93}
+.skin-imessage .chat-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;column-gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;background:#f7f7f9e8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ececef;position:relative;z-index:3}
+.skin-imessage .chat-head .back,.skin-imessage .wx-dots{flex:none;width:34px;height:34px;border-radius:50%;background:#ececef;color:#1c1c1e;font-size:19px;border:0;display:grid;place-items:center;margin:0}
+.skin-imessage .chat-head .back{justify-self:start}
+.skin-imessage .chat-head .wx-dots{justify-self:end}
+.skin-imessage .head-center{display:flex;flex-direction:column;align-items:center;justify-self:center;text-align:center;gap:3px;min-width:0;max-width:min(62vw,300px)}
+.skin-imessage .head-center .avatar{width:52px;height:52px;flex:none;border-radius:50%;font-size:21px}
+.skin-imessage .head-center b{font-size:13px;font-weight:500;color:#2c2c2e;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skin-imessage .head-center .sub{font-size:10px;color:#8e8e93;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .skin-imessage .messages{padding:10px 12px 14px;background:#fff}
 .skin-imessage .row{gap:6px;margin:5px 0}
 .skin-imessage .row .avatar{display:none}
@@ -1283,7 +1285,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-32';
+const FAM_VERSION='20261217-33';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
