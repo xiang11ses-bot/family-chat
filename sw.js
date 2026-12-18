@@ -1,6 +1,6 @@
 /* 葙葙小屋 service worker
    index.html 一律 network-first，自動更新機制照常運作，不會被快取卡住舊版。 */
-var CACHE = 'fam-shell-v11';
+var CACHE = 'fam-shell-v12';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -140,5 +140,24 @@ self.addEventListener('notificationclick', function (e) {
           + '&channel=' + encodeURIComponent(d.channel || 'wechat'));
       }
     })
+  );
+});
+
+/* 瀏覽器換掉訂閱時，用舊鑰匙重訂並通知頁面存回伺服器 */
+self.addEventListener('pushsubscriptionchange', function (e) {
+  var key = e.oldSubscription && e.oldSubscription.options
+    ? e.oldSubscription.options.applicationServerKey : null;
+  e.waitUntil(
+    self.registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: key || undefined
+    }).then(function (sub) {
+      return clients.matchAll({ type: 'window', includeUncontrolled: true })
+        .then(function (list) {
+          list.forEach(function (c) {
+            c.postMessage({ type: 'fam-push-resub', sub: sub.toJSON() });
+          });
+        });
+    }).catch(function () {})
   );
 });

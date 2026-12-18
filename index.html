@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-25">
-<!-- FAM_VERSION:20261217-25 -->
+<meta name="fam-version" content="20261217-26">
+<!-- FAM_VERSION:20261217-26 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -140,6 +140,9 @@ input{font-family:inherit}
 .bubble{max-width:100%;width:fit-content;padding:12px 15px;border-radius:19px;font-size:16.5px;line-height:1.5;word-break:break-word;background:var(--bubble-them);border:1px solid var(--line);border-bottom-left-radius:6px}
 .row.me .bubble{margin-left:auto}
 .row.me .bubble{background:var(--bubble-me);border-color:#ecd3ba;border-bottom-left-radius:19px;border-bottom-right-radius:6px}
+.bubble a.msg-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px;word-break:break-all;-webkit-touch-callout:none}
+.skin-ig .row.me .bubble a.msg-link{color:#fff}
+.push-diag{white-space:pre-line;font-size:13px;line-height:1.7;background:rgba(0,0,0,.04);border-radius:12px;padding:10px 12px;margin-top:10px;color:#5b4f49}
 .sender{font-size:12px;color:var(--muted);margin:0 4px 3px}
 .row.me .sender{text-align:right}
 .mtime{font-size:11px;color:var(--muted);flex:none;padding-bottom:3px}
@@ -831,7 +834,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-25';
+const FAM_VERSION='20261217-26';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -853,6 +856,23 @@ var state={session:null,member:null,members:{},view:'boot',room:null,messages:[]
   audioCache:{},avatarUrls:{},stickers:[],stickerUrls:{},stickersReady:null,quote:null,quoteReady:null,longPressAt:0,playing:null,wallet:null,txs:{},txClaims:{},txList:[],moneyReady:null,pushState:'unknown',wxTab:'chats',settingsBack:null,walletBack:null,mallBack:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function linkifyHtml(text){
+  var t=String(text==null?'':text),out='',last=0,m;
+  var re=/(https?:\/\/[^\s<>"'　-〿＀-￯一-鿿]+|www\.[^\s<>"'　-〿＀-￯一-鿿]+)/gi;
+  while((m=re.exec(t))!==null){
+    var url=m[0],trail='';
+    var tm=url.match(/[\u3002\uFF0C\uFF01\uFF1F\u3001\uFF1B\uFF1A,.!?;:]+$/);
+    if(tm){trail=tm[0];url=url.slice(0,-trail.length)}
+    while(/[\uFF09\u3011\u300D\u300F\u300B\])}]+$/.test(url)&&url.indexOf('(')<0&&url.indexOf('\uFF08')<0){trail=url.slice(-1)+trail;url=url.slice(0,-1)}
+    if(!url)continue;
+    var href=/^www\./i.test(url)?'https://'+url:url;
+    out+=esc(t.slice(last,m.index));
+    out+='<a class="msg-link" href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+esc(url)+'</a>'+esc(trail);
+    last=m.index+m[0].length;
+  }
+  out+=esc(t.slice(last));
+  return out;
+}
 function lsGet(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function lsSet(v){try{if(v)localStorage.setItem(LS_KEY,JSON.stringify(v));else localStorage.removeItem(LS_KEY)}catch(e){}}
 /* 開機自癒：壞掉的本機資料清掉，不要讓它卡住開機（只清壞的，好的不動） */
@@ -1555,6 +1575,8 @@ function showSetPage(page){
       +'<button class="set-btn" id="btnNotify">開啟訊息提醒</button>'
       +'<button class="set-btn" id="btnPush">開啟關閉網站也能收到的通知</button>'
       +'<div class="set-note" id="pushStatus">推播狀態確認中…</div>'
+      +'<button class="set-btn" id="btnPushTest">傳送測試通知</button>'
+      +'<div class="push-diag" id="pushDiag">推播診斷確認中…</div>'
       +'<div class="set-note">開啟推播後，就算把網站退到後台或關掉，家人傳訊息也會跳系統通知，點一下直接進聊天室。iPhone 要先把小屋加入主畫面，再從桌面圖標打開來開啟（iOS 16.4 以上）。</div></div>';
   }else if(page==='api'){
     body='<div class="set-card"><h2>音樂／影廳接口</h2>'
@@ -1679,7 +1701,8 @@ function wireSetPage(page){
   }else if(page==='notify'){
     document.getElementById('btnNotify').onclick=function(){requestNotifyPermission().then(function(){enablePush()})};
     document.getElementById('btnPush').onclick=function(){enablePush()};
-    refreshPushStatus();
+    document.getElementById('btnPushTest').onclick=function(){testPush()};
+    refreshPushStatus();refreshPushDiag();
   }else if(page==='api'){
     document.getElementById('btnApiSave').onclick=function(){
       var ncm=cleanApiBase(document.getElementById('ncmApiInput').value);
@@ -2252,7 +2275,7 @@ function renderMessages(scrollBottom){
       inner='<button class="voice-btn" data-voice="'+esc(m.audio_path||'')+'">'
         +'<span class="play">▶</span><span>語音 '+dur+'</span></button>';
     }else{
-      inner=esc(stripQuoteMarker(m.body||''));
+      inner=linkifyHtml(stripQuoteMarker(m.body||''));
     }
     var mq=parseQuoteMarker(m.body);
     var qPrev=m.quote_preview||(mq&&mq.preview)||'';
@@ -3644,6 +3667,11 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
        &&ROOMS[d.room].members.indexOf(myRole())>=0){
       openRoom(d.room,CHANNELS[d.channel]?d.channel:'wechat');
     }
+    if(d.type==='fam-push-resub'&&d.sub&&state.session){
+      api('/rest/v1/fam_push_subs?on_conflict=endpoint',{method:'POST',
+        prefer:'resolution=merge-duplicates,return=minimal',
+        body:{user_id:state.session.user_id,endpoint:d.sub.endpoint,keys:d.sub.keys}}).catch(function(){});
+    }
   })}catch(e){}
 }
 
@@ -3675,51 +3703,183 @@ function refreshPushStatus(){
     state.pushState=sub?'on':'off';paint();
   }).catch(function(){state.pushState='off';paint()});
 }
+function isIOSDevice(){
+  return /iPhone|iPad|iPod/.test(navigator.userAgent||'')
+    ||(navigator.platform==='MacIntel'&&(navigator.maxTouchPoints||0)>1);
+}
+function isStandaloneApp(){
+  try{return !!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))}catch(e){return false}
+}
+function recordPushNote(kind,text){
+  try{localStorage.setItem('fam_push_last_v1',JSON.stringify({kind:kind,text:String(text||'').slice(0,300),at:Date.now()}))}catch(e){}
+}
+function lastPushNote(){
+  try{var j=JSON.parse(localStorage.getItem('fam_push_last_v1')||'null');return j&&j.text?j:null}catch(e){return null}
+}
+function pushKeyMatches(sub){
+  try{
+    var k=sub&&sub.options&&sub.options.applicationServerKey;
+    if(!k)return true; /* 舊瀏覽器讀不到就先信任 */
+    var want=urlBase64ToUint8Array(FAM_VAPID_PUBLIC);
+    var got=new Uint8Array(k);
+    if(got.length!==want.length)return false;
+    for(var i=0;i<want.length;i++)if(got[i]!==want[i])return false;
+    return true;
+  }catch(e){return true}
+}
+function savePushSub(sub){
+  var j=sub.toJSON();
+  return api('/rest/v1/fam_push_subs?on_conflict=endpoint',{
+    method:'POST',prefer:'resolution=merge-duplicates,return=minimal',
+    body:{user_id:state.session.user_id,endpoint:j.endpoint,keys:j.keys}});
+}
 function enablePush(){
   var el=document.getElementById('pushStatus');
   function say(t){if(el)el.textContent=t}
-  if(!pushSupported()){say(pushStatusText());return Promise.resolve(false)}
+  if(!pushSupported()){
+    var msg=isIOSDevice()&&!isStandaloneApp()
+      ?'iPhone 要先把小屋加入主畫面，再從桌面圖標打開，才能開啟推播（Safari 分頁裡開不了）。'
+      :pushStatusText();
+    say(msg);recordPushNote('error',msg);refreshPushDiag();return Promise.resolve(false);
+  }
   return requestNotifyPermission().then(function(){
-    if(Notification.permission!=='granted'){say(pushStatusText());return false}
+    if(Notification.permission!=='granted'){
+      var m=Notification.permission==='denied'
+        ?'通知被瀏覽器擋住了：Chrome 到網站設定允許通知；iPhone 到設定→通知→葙葙小屋開啟，再回來點一次。'
+        :pushStatusText();
+      say(m);recordPushNote('error',m);refreshPushDiag();return false;
+    }
     say('正在開啟推播…');
     return navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION)
       .then(function(){return navigator.serviceWorker.ready})
       .then(function(reg){
+        if(!reg.active)throw new Error('service worker 還沒啟動，重新整理後再試');
         return reg.pushManager.getSubscription().then(function(existing){
-          if(existing)return existing;
-          return reg.pushManager.subscribe({
+          if(existing&&pushKeyMatches(existing))return existing;
+          var redo=function(){return reg.pushManager.subscribe({
             userVisibleOnly:true,
-            applicationServerKey:urlBase64ToUint8Array(FAM_VAPID_PUBLIC)
-          });
+            applicationServerKey:urlBase64ToUint8Array(FAM_VAPID_PUBLIC)})};
+          /* 舊訂閱是別把鑰匙簽的，伺服器推不進來：退掉重訂 */
+          if(existing)return existing.unsubscribe().catch(function(){}).then(redo);
+          return redo();
         });
       })
-      .then(function(sub){
-        var j=sub.toJSON();
-        return api('/rest/v1/fam_push_subs?on_conflict=endpoint',{
-          method:'POST',prefer:'resolution=merge-duplicates,return=minimal',
-          body:{user_id:state.session.user_id,endpoint:j.endpoint,keys:j.keys}});
-      })
+      .then(function(sub){return savePushSub(sub)})
       .then(function(r){
         if(r.status===200||r.status===201||r.status===204){
-          state.pushState='on';say(pushStatusText());return true;
+          state.pushState='on';say(pushStatusText());
+          recordPushNote('ok','推播訂閱已儲存到伺服器');
+          refreshPushDiag();return true;
         }
-        say('推播還沒開通，請葙葙先貼推播那段設定，再回來點一次。');return false;
+        var m='訂閱存不進伺服器（HTTP '+r.status+'）：推播那段 SQL 可能還沒貼好，請葙葙確認後再點一次。';
+        say(m);recordPushNote('error',m);refreshPushDiag();return false;
       });
-  }).catch(function(){
-    say('推播開啟失敗，檢查一下網路再試一次。');return false;
+  }).catch(function(e){
+    var m='推播開啟失敗：'+((e&&e.name?e.name+' ':'')+(e&&e.message?e.message:e));
+    say(m);recordPushNote('error',m);refreshPushDiag();return false;
+  });
+}
+/* Edge Function 她部署時名字是 bright-handler（不是 fam-push）：
+   先叫 bright-handler，404 再退回 fam-push，不用她重建 */
+function callPushFn(body){
+  return api('/functions/v1/bright-handler',{method:'POST',body:body}).then(function(r){
+    if(r.status!==404)return r;
+    return api('/functions/v1/fam-push',{method:'POST',body:body});
   });
 }
 function notifyPush(room,channel,preview){
   if(!state.session||!state.member)return;
   try{
-    api('/functions/v1/fam-push',{method:'POST',body:{
+    callPushFn({
       room:room,channel:channel||'wechat',
       preview:String(preview||'').slice(0,120),
       sender_name:nameOf(myRole())
-    }}).catch(function(){});
+    }).then(function(r){
+      var j=r.json||{};
+      if(r.status===200&&j.ok)recordPushNote('ok','上次傳訊息：伺服器已推播給 '+(j.sent||0)+' 台裝置');
+      else recordPushNote('error','上次傳訊息推播失敗：HTTP '+r.status+(j.reason?'（'+j.reason+'）':'')
+        +(r.status===404?'，推播函數（bright-handler）可能還沒部署':'')
+        +(j.reason==='no_vapid'?'，VAPID Secrets 還沒設定':''));
+    }).catch(function(e){recordPushNote('error','上次傳訊息推播連不上：'+(e&&e.message?e.message:e))});
   }catch(e){}
 }
-window.__famNotify={show:showNewMessageNotice,request:requestNotifyPermission,enablePush:enablePush,notifyPush:notifyPush,pushStatus:pushStatusText,
+function refreshPushDiag(){
+  var el=document.getElementById('pushDiag');
+  if(!el)return Promise.resolve();
+  var lines=[];
+  var perm=typeof Notification==='undefined'?'不支援':Notification.permission;
+  lines.push('通知權限：'+(perm==='granted'?'已允許':perm==='denied'?'被擋住':perm==='default'?'還沒問':'不支援'));
+  if(isIOSDevice())lines.push('開啟方式：'+(isStandaloneApp()?'桌面圖標（可以推播）':'Safari 分頁（iPhone 要加入主畫面、從桌面圖標打開才能推播）'));
+  lines.push('推播支援：'+(pushSupported()?'支援':'不支援'));
+  function paint(extra){
+    var note=lastPushNote();
+    el.textContent=lines.concat(extra||[]).join('\n')
+      +(note?'\n最近紀錄：'+note.text:'');
+  }
+  if(!('serviceWorker' in navigator)){lines.push('Service Worker：不支援');paint();return Promise.resolve()}
+  return navigator.serviceWorker.getRegistration().then(function(reg){
+    lines.push('Service Worker：'+(reg?(reg.active?'已啟動':'已註冊、啟動中'):'還沒註冊'));
+    if(!reg||!reg.pushManager){paint();return null}
+    return reg.pushManager.getSubscription().then(function(sub){
+      lines.push('這台裝置訂閱：'+(sub?'有':'沒有（點上面按鈕開啟）'));
+      if(sub&&!pushKeyMatches(sub))lines.push('訂閱鑰匙不符：請再點一次開啟推播，會自動重訂');
+      if(!sub||!state.session){paint();return null}
+      return api('/rest/v1/fam_push_subs?select=endpoint&endpoint=eq.'+encodeURIComponent(sub.endpoint))
+        .then(function(r){
+          if(r.status===200)lines.push('伺服器已儲存訂閱：'+((r.json&&r.json.length)?'有':'沒有（再點一次開啟推播）'));
+          else lines.push('伺服器訂閱查詢失敗：HTTP '+r.status+'（推播 SQL 可能還沒貼）');
+          paint();
+        }).catch(function(){lines.push('伺服器訂閱查詢失敗：連不上');paint()});
+    });
+  }).catch(function(e){lines.push('診斷失敗：'+(e&&e.message?e.message:e));paint()});
+}
+function testPush(){
+  var el=document.getElementById('pushDiag');
+  function say(t){if(el)el.textContent=t}
+  say('測試中…');
+  var localP;
+  if(!pushSupported()||Notification.permission!=='granted'){
+    localP=Promise.resolve(isIOSDevice()&&!isStandaloneApp()
+      ?'本機測試：iPhone 請先加入主畫面、從桌面圖標打開再測'
+      :'本機測試：通知權限還沒允許，先點上面開啟推播');
+  }else{
+    localP=navigator.serviceWorker.ready.then(function(reg){
+      return reg.showNotification('葙葙小屋測試通知',{body:'看到這則表示這台手機可以跳系統通知',icon:'icon-192.png',badge:'icon-192.png',tag:'fam-test'});
+    }).then(function(){return '本機測試：已送出，看手機有沒有跳通知'})
+      .catch(function(e){return '本機測試失敗：'+(e&&e.message?e.message:e)});
+  }
+  return localP.then(function(localMsg){
+    /* 先用不存在的房間探測：不會吵到家人，就能知道函數有沒有部署、Secrets 有沒有設 */
+    return callPushFn({room:'__probe__',channel:'wechat',preview:'probe'})
+      .then(function(r){
+        var j=r.json||{};
+        if(r.status===404)return localMsg+'\n伺服器測試：fam-push 函數還沒部署（HTTP 404），請葙葙照步驟部署';
+        if(j.reason==='no_vapid')return localMsg+'\n伺服器測試：函數有部署，但 VAPID Secrets 還沒設定';
+        if(j.reason==='bad_room'){
+          if(j.version>=2){
+            return callPushFn({test:true,room:'family',channel:'wechat',preview:'伺服器推播測試，看到表示關掉網站也能收到'})
+              .then(function(r2){
+                var j2=r2.json||{};
+                if(r2.status===200&&j2.ok)return localMsg+'\n伺服器測試：已推播給你的 '+(j2.sent||0)+' 台裝置'
+                  +((j2.errors&&j2.errors.length)?'，失敗 '+j2.errors.length+' 台（'+j2.errors.join('、')+'）':'');
+                return localMsg+'\n伺服器測試失敗：HTTP '+r2.status+(j2.reason?'（'+j2.reason+'）':'');
+              });
+          }
+          return localMsg+'\n伺服器測試：函數已部署、Secrets 有設（舊版函數，重新部署新版後可測推給自己）';
+        }
+        return localMsg+'\n伺服器測試：HTTP '+r.status+(j.reason?'（'+j.reason+'）':'');
+      })
+      .catch(function(e){return localMsg+'\n伺服器測試連不上：'+(e&&e.message?e.message:e)});
+  }).then(function(msg){
+    recordPushNote('test',msg.replace(/\n/g,'；'));
+    say(msg);
+    return refreshPushDiag().then(function(){
+      var el2=document.getElementById('pushDiag');
+      if(el2)el2.textContent=msg+'\n——\n'+el2.textContent;
+    });
+  });
+}
+window.__famNotify={show:showNewMessageNotice,request:requestNotifyPermission,enablePush:enablePush,notifyPush:notifyPush,pushStatus:pushStatusText,diag:refreshPushDiag,test:testPush,linkify:linkifyHtml,
   status:notifyStatusText,prompt:maybeNotifyPrompt};
 
 
