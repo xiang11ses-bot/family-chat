@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-30">
-<!-- FAM_VERSION:20261217-30 -->
+<meta name="fam-version" content="20261217-31">
+<!-- FAM_VERSION:20261217-31 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1084,6 +1084,123 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 .notes-bottom{display:flex;gap:11px;align-items:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
 .notes-search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:12px 18px;box-shadow:0 2px 12px #00000012;color:#8e8e93}
 .notes-search input{flex:1;border:0;outline:none;font-size:16px;font-family:inherit;min-width:0;background:transparent}
+
+/* ===== v31: 朋友圈照自用站 / 限動建立頁 / 微信面板在輸入欄下 ===== */
+.chat-skin .quote-bar{order:4}.chat-skin .rec-bar{order:4}
+.chat-skin .composer{order:5}
+.chat-skin .plus-panel{order:6}.chat-skin .sticker-panel{order:6}
+.skin-wechat .mtime{display:none}
+.skin-wechat .wx-time{font-size:11px;color:#9a9a9a;margin-top:4px}
+.skin-wechat .row.me .wx-time{text-align:right}
+.dice-msg{font-size:34px;text-align:center;padding:4px 10px;animation:diceShake .6s ease}
+.dice-msg small{display:block;font-size:13px;color:#666}
+@keyframes diceShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}55%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.poll-card{min-width:220px}.poll-card b{display:block;margin-bottom:8px;font-size:15px}
+.poll-opt{display:block;width:100%;text-align:left;border:1px solid #e3e3e3;background:#fff;border-radius:8px;padding:9px 11px;margin:6px 0;font-size:14px;position:relative;overflow:hidden}
+.poll-opt i{position:absolute;left:0;top:0;bottom:0;background:#e8f6e9;z-index:0}
+.poll-opt span{position:relative;z-index:1}.poll-opt em{float:right;font-style:normal;color:#888;position:relative;z-index:1}
+.poll-opt.mine{border-color:#07c160;color:#07a050;font-weight:700}
+.call-ov{position:fixed;inset:0;z-index:120;background:linear-gradient(170deg,#2b3440,#14181f);color:#fff;display:flex;flex-direction:column;align-items:center;padding:calc(46px + env(safe-area-inset-top)) 24px calc(34px + env(safe-area-inset-bottom));box-sizing:border-box}
+.call-ov .avatar{width:104px;height:104px;font-size:42px;border-radius:24px;margin-top:8vh}
+.call-ov video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.call-ov h2{margin:20px 0 6px;font-size:26px;position:relative;z-index:1}
+.call-ov .call-st{color:#cfd6df;font-size:15px;position:relative;z-index:1}
+.call-btns{margin-top:auto;display:flex;gap:34px;position:relative;z-index:1}
+.call-btns button{width:64px;height:64px;border-radius:50%;border:0;font-size:25px;background:rgba(255,255,255,.16);color:#fff}
+.call-btns button.on{background:#fff;color:#111}
+.call-btns .hang{background:#fa5151}
+/* 朋友圈 v31（值取自自用站 mm-*） */
+.mom-page{flex:1;overflow-y:auto;background:#fff;min-height:0}
+.mm-cover{aspect-ratio:1/0.9;background-color:#a5a7ae;background-size:cover;background-position:center;position:relative;margin:0 0 58px;cursor:pointer}
+.mm-cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mm-cover-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top)) 12px 0}
+.mm-cover-back{border:0;background:none;color:#fff;font-size:30px;line-height:1;padding:4px 10px;text-shadow:0 1px 4px #0008}
+.mm-cover-cam{border:0;background:none;color:#fff;padding:6px;text-shadow:0 1px 4px #0008;line-height:1}
+.mm-cover-cam svg{display:block}
+.mm-me{position:absolute;right:14px;bottom:-36px;display:flex;align-items:flex-end;gap:10px;z-index:2}
+.mm-me b{color:#fff;text-shadow:0 1px 4px #0008;margin-bottom:38px;font-size:17px}
+.mm-me .avatar{width:72px;height:72px;border-radius:8px;border:2px solid #fff;font-size:28px;box-sizing:border-box}
+.mm-sign{text-align:right;font-size:12px;color:#888;margin:-12px 18px 14px;cursor:pointer}
+.mm-feed{padding:0 14px 30px}
+.mm-post{display:flex;gap:10px;padding:16px 0;border-bottom:1px solid #eee}
+.mm-post>.avatar{width:42px;height:42px;border-radius:6px;flex:none;font-size:17px}
+.mm-c{flex:1;min-width:0}.mm-c>b{color:#576b95;font-size:16px;font-weight:600}
+.mm-t{font-size:16px;line-height:1.55;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#111}
+.mm-img{max-width:75%;max-height:220px;border-radius:6px;display:block;margin:6px 0;object-fit:cover}
+.mm-imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0;max-width:88%}
+.mm-imgs img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f0f0f0}
+.mm-bar{display:flex;justify-content:space-between;align-items:center;color:#999;font-size:13px;margin-top:6px}
+.mm-time{color:#9b9ea8;font-size:13px}
+.mm-more{border:0;background:#f0f0f0;color:#576b95;font-size:16px;line-height:1;padding:5px 10px;border-radius:6px;letter-spacing:1px}
+.mm-menu{display:none;background:#4c4c4c;border-radius:6px;overflow:hidden;margin-top:6px;width:fit-content;margin-left:auto}
+.mm-menu.on{display:flex}
+.mm-menu button{border:0;background:none;color:#fff;font-size:14px;padding:9px 14px;white-space:nowrap}
+.mm-menu button+button{border-left:1px solid #ffffff33}
+.mm-likes{font-size:14px;color:#576b95;margin-top:8px;background:#f3f3f3;border-radius:6px 6px 0 0;padding:7px 10px}
+.mm-cm{background:#f3f3f3;padding:4px 10px 8px;font-size:14px;line-height:1.55;border-radius:0 0 6px 6px}
+.mm-cm b{color:#576b95}
+.mm-cm.only{border-radius:6px;padding-top:8px}
+.mom-sheet-wrap{position:fixed;inset:0;z-index:110;background:#0006;display:flex;flex-direction:column;justify-content:flex-end;padding:0 8px calc(8px + env(safe-area-inset-bottom))}
+.mom-sheet{max-width:464px;width:100%;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;padding:14px;box-sizing:border-box}
+.mom-sheet textarea{width:100%;box-sizing:border-box;border:0;outline:none;resize:none;font-size:17px;min-height:96px;font-family:inherit}
+.mom-sheet .row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.mom-sheet-cancel{max-width:464px;width:100%;margin:8px auto 0;border:0;background:#fff;border-radius:14px;font-size:17px;padding:16px;color:#111}
+/* IG 限動建立頁（照自用站圖一） */
+.igc-root{position:fixed;inset:0;z-index:115;background:#000;color:#fff;display:flex;flex-direction:column}
+.igc-ph{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.igc-ph b{font-size:17px}
+.igc-ib{border:0;background:none;color:#fff;font-size:26px;line-height:1;padding:4px}
+.igc-pbody{flex:1;overflow-y:auto;min-height:0}
+.igc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 14px 4px}
+.igc-tile{border:0;background:#1c1c1e;color:#fff;border-radius:16px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:15px;padding:8px}
+.igc-pillav{display:flex;align-items:center;background:#fff;border-radius:999px;padding:3px 8px 3px 3px}
+.igc-pillav .ar{background:#ff2e63;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+.igc-pillav .avatar{width:30px;height:30px;font-size:12px;margin-left:-7px;border:2px solid #fff;box-sizing:border-box}
+.igc-vin{width:52px;height:52px;border-radius:50%;background:#2c2c2e;display:grid;place-items:center}
+.igc-vin::after{content:'';width:22px;height:22px;border-radius:50%;background:#ff5a5f}
+.igc-frow{display:flex;align-items:center;justify-content:space-between;padding:16px 14px 10px}
+.igc-filter{border:0;background:none;color:#fff;font-size:19px;font-weight:700;padding:0}
+.igc-sel{border:0;background:#2c2c2e;color:#fff;border-radius:999px;padding:9px 16px;font-size:15px}
+.igc-sel.on{background:#0095f6}
+.igc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.igc-cell{border:0;background:#1c1c1e;color:#fff;aspect-ratio:3/4.4;padding:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;font-size:14px}
+.igc-cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.igc-cell .chk{position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;font-size:13px;z-index:2}
+.igc-cell.picked .chk{background:#0095f6}
+.igc-empty{grid-column:1/-1;color:#a8a8ad;font-size:14px;line-height:1.7;padding:26px 22px;white-space:pre-line}
+.igc-edit{flex:1;display:flex;flex-direction:column;min-height:0}
+.igc-stage{flex:1;min-height:0;display:grid;place-items:center;position:relative;padding:8px}
+.igc-cv{position:relative;width:min(94vw,calc((100vh - 190px)*0.5625));aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#111}
+.igc-cv>img.med{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.igc-cv .collage{position:absolute;inset:0;display:grid;gap:2px}
+.igc-cv .collage img{width:100%;height:100%;object-fit:cover;min-height:0}
+.igc-ov{position:absolute;transform:translate(-50%,-50%);text-align:center;font-weight:800;line-height:1.35;max-width:86%;word-break:break-word;cursor:move;touch-action:none;text-shadow:0 1px 5px rgba(0,0,0,.35);padding:4px 8px}
+.igc-music{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.94);color:#111;border-radius:12px;padding:8px 13px 8px 8px;max-width:84%}
+.igc-music img{width:38px;height:38px;border-radius:8px;object-fit:cover}
+.igc-music b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.igc-music small{color:#666;font-size:12px}
+.igc-tools{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.igc-tools button{border:0;background:#2c2c2e;color:#fff;border-radius:999px;padding:9px 14px;font-size:14px}
+.igc-tools input[type=range]{flex:1;min-width:80px}
+.igc-sw{width:26px;height:26px;border-radius:50%;border:2px solid #555;padding:0!important}
+.igc-bottom{display:flex;gap:10px;align-items:center;padding:10px 14px calc(14px + env(safe-area-inset-bottom))}
+.igc-bottom input{flex:1;min-width:0;border:1px solid #444;background:#1c1c1e;color:#fff;border-radius:999px;padding:12px 16px;font-size:15px;outline:none}
+.igc-pub{border:0;background:#0095f6;color:#fff;border-radius:999px;padding:13px 20px;font-size:15.5px;font-weight:700;flex:none}
+.igc-sheet{position:fixed;inset:0;z-index:118;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.igc-sheet-in{background:#1c1c1e;color:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;max-height:82vh;overflow-y:auto}
+.igc-sheet-in h3{margin:0 0 14px;font-size:17px}
+.igc-prompt{display:block;width:100%;text-align:left;border:0;background:#2c2c2e;color:#fff;border-radius:12px;padding:14px;font-size:15.5px;margin:8px 0}
+.igc-song{display:flex;gap:11px;align-items:center;width:100%;text-align:left;border:0;background:none;color:#fff;padding:9px 2px;font-size:15px}
+.igc-song img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#333}
+.igc-song small{display:block;color:#a8a8ad;margin-top:2px}
+.igc-search{display:flex;gap:9px}.igc-search input{flex:1;min-width:0;border:0;background:#2c2c2e;color:#fff;border-radius:999px;padding:12px 16px;font-size:15px;outline:none}
+.igc-search button{border:0;background:#0095f6;color:#fff;border-radius:999px;padding:0 18px;font-weight:700}
+.ig-stage .collage{position:absolute;inset:0;display:grid;gap:2px}
+.ig-stage .collage img{width:100%;height:100%;object-fit:cover;min-height:0;max-width:none;max-height:none}
+.ig-sov{position:absolute;transform:translate(-50%,-50%);font-weight:800;text-align:center;max-width:86%;line-height:1.35;word-break:break-word;text-shadow:0 1px 5px rgba(0,0,0,.4)}
+.ig-smusic{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);display:flex;gap:9px;align-items:center;background:rgba(255,255,255,.94);color:#111;border-radius:12px;padding:8px 13px 8px 8px;z-index:2}
+.ig-smusic img{width:38px;height:38px;border-radius:8px;object-fit:cover}
+.ig-smusic b{display:block;font-size:13.5px}.ig-smusic small{color:#666}
 </style>
 </head>
 <body>
@@ -1091,7 +1208,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-30';
+const FAM_VERSION='20261217-31';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -2532,25 +2649,259 @@ function igNoteCompose(){
     igEmit({t:'note',text:t}).then(function(){igCloseSheet();famCopyToast('便利貼已發布');showIg(state.igTab||'dm')});
   };
 }
+var IGC_BGS=['linear-gradient(160deg,#f6c6ea,#a8c8ec)','linear-gradient(160deg,#fde68a,#fca5a5)',
+  'linear-gradient(160deg,#a7f3d0,#93c5fd)','#111111','#ffffff','linear-gradient(160deg,#c4b5fd,#f9a8d4)'];
+var igcState=null;
+function igcRecent(){
+  var out=[],seen={};
+  try{(JSON.parse(localStorage.getItem('fam_ig_recent')||'[]')).forEach(function(x){
+    if(x&&x.path&&!seen[x.path]){seen[x.path]=1;out.push(x)}})}catch(e){}
+  (state.igData||[]).forEach(function(d){
+    [d.img].concat(d.imgs||[]).forEach(function(path){
+      if(path&&!seen[path]){seen[path]=1;out.push({path:path})}});
+  });
+  return out.slice(0,30);
+}
+function igcSaveRecent(paths){
+  try{
+    var list=paths.map(function(path){return{path:path}})
+      .concat(JSON.parse(localStorage.getItem('fam_ig_recent')||'[]')||[]);
+    var seen={},out=[];
+    list.forEach(function(x){if(x&&x.path&&!seen[x.path]){seen[x.path]=1;out.push(x)}});
+    localStorage.setItem('fam_ig_recent',JSON.stringify(out.slice(0,30)));
+  }catch(e){}
+}
 function igStoryCompose(){
-  var ov=igSheet('<h3 class="ig-sheet-h">限時動態</h3>'
-    +'<textarea id="igStoryText" maxlength="120" placeholder="寫點什麼…（可只發文字）"></textarea>'
-    +'<label class="ig-file-lbl">選圖片<input id="igStoryImg" type="file" accept="image/*" style="display:none"></label>'
-    +'<div class="ig-sheet-note" id="igStoryMsg"></div>'
-    +'<div class="ig-sheet-row"><button id="igStoryCancel">取消</button>'
-    +'<button class="pri" id="igStoryShare">分享到限時動態</button></div>');
-  document.getElementById('igStoryCancel').onclick=igCloseSheet;
-  document.getElementById('igStoryShare').onclick=function(){
-    var t=document.getElementById('igStoryText').value.trim();
-    var f=document.getElementById('igStoryImg').files[0];
-    if(!t&&!f){famCopyToast('寫點什麼或選張圖片');return}
-    var msg=document.getElementById('igStoryMsg');msg.textContent='發布中…';
-    var job=f?uploadFamilyImages([f],'ig-story'):Promise.resolve([]);
-    job.then(function(paths){
-      return igEmit({t:'story',text:t,img:paths[0]||''});
-    }).then(function(){igCloseSheet();famCopyToast('限時動態已發布');showIg('home')})
-      .catch(function(){msg.textContent='沒發出去，檢查網路再試一次'});
+  igCloseSheet();
+  igcState={mode:'pick',files:[],paths:[],bg:IGC_BGS[0],ov:[],music:null,prompt:'',selMode:false,picked:{}};
+  var old=document.getElementById('igcRoot');if(old)old.remove();
+  var ov=document.createElement('div');ov.className='igc-root';ov.id='igcRoot';
+  document.body.appendChild(ov);
+  igcRenderPick();
+}
+function igcClose(){var o=document.getElementById('igcRoot');if(o)o.remove();igcState=null}
+function igcSheet(html){
+  var old=document.getElementById('igcSheet');if(old)old.remove();
+  var ov=document.createElement('div');ov.className='igc-sheet';ov.id='igcSheet';
+  ov.innerHTML='<div class="igc-sheet-in">'+html+'</div>';
+  ov.onclick=function(e){if(e.target===ov)ov.remove()};
+  document.body.appendChild(ov);return ov;
+}
+function igcRenderPick(){
+  var ov=document.getElementById('igcRoot');if(!ov)return;
+  var others=Object.keys(ROLE_NAME).filter(function(r){return r!==myRole()});
+  var recent=igcRecent();
+  ov.innerHTML='<div class="igc-ph"><button class="igc-ib" id="igcX" aria-label="關閉">✕</button>'
+    +'<b>新增到限時動態</b><button class="igc-ib" id="igcGear" aria-label="設定">⚙︎</button></div>'
+    +'<div class="igc-pbody"><div class="igc-tiles">'
+    +'<button class="igc-tile" id="igcTilePrompt"><span class="igc-pillav"><span class="ar">↩</span>'
+    +avatarHtml(others[0])+avatarHtml(myRole())+'</span><span>輪到你了</span></button>'
+    +'<button class="igc-tile" id="igcTileMusic"><span class="igc-vin"></span><span>音樂</span></button>'
+    +'<button class="igc-tile" id="igcTileCollage"><span style="font-size:40px">🖼️</span><span>影像拼貼</span></button>'
+    +'</div>'
+    +'<div class="igc-frow"><button class="igc-filter" id="igcFilter">最近項目 ⌄</button>'
+    +'<button class="igc-sel'+(igcState.selMode?' on':'')+'" id="igcSel">▢ '+(igcState.selMode?'完成選擇':'選擇')+'</button></div>'
+    +'<div class="igc-grid">'
+    +'<button class="igc-cell" id="igcCamTile"><span style="font-size:40px">📷</span></button>'
+    +'<button class="igc-cell" id="igcTextTile"><b style="font-size:28px">Aa</b><span>文字</span></button>'
+    +recent.map(function(x){
+      return '<button class="igc-cell'+(igcState.picked[x.path]?' picked':'')+'" data-igc-recent="'+esc(x.path)+'">'
+        +'<img data-sticker-path="'+esc(x.path)+'" src="'+esc(state.stickerUrls[x.path]||'')+'" alt="">'
+        +(igcState.selMode?'<span class="chk">'+(igcState.picked[x.path]?'✓':'')+'</span>':'')+'</button>';
+    }).join('')
+    +(recent.length?'':'<div class="igc-empty">網頁無法直接讀取手機相簿。\n點右上角「選擇」匯入照片（可多選），匯入後會出現在這裡，之後發限動直接點就能用。</div>')
+    +'</div></div>'
+    +'<input id="igcFile" type="file" accept="image/*" multiple style="display:none">'
+    +'<input id="igcCam" type="file" accept="image/*" capture="environment" style="display:none">';
+  signStickerImgs(ov);
+  document.getElementById('igcX').onclick=igcClose;
+  document.getElementById('igcGear').onclick=igcSettingsSheet;
+  document.getElementById('igcFilter').onclick=function(){famCopyToast('顯示：最近項目')};
+  document.getElementById('igcTilePrompt').onclick=igcPromptSheet;
+  document.getElementById('igcTileMusic').onclick=igcMusicSheet;
+  document.getElementById('igcTileCollage').onclick=function(){
+    igcState.collage=true;document.getElementById('igcFile').click();
   };
+  document.getElementById('igcCamTile').onclick=function(){document.getElementById('igcCam').click()};
+  document.getElementById('igcTextTile').onclick=function(){
+    igcState.files=[];igcState.paths=[];igcState.bg=IGC_BGS[0];igcRenderEditor();
+  };
+  document.getElementById('igcSel').onclick=function(){
+    if(!igcState.selMode){igcState.selMode=true;igcRenderPick();return}
+    var paths=Object.keys(igcState.picked);
+    if(paths.length){igcState.paths=paths;igcState.files=[];igcRenderEditor()}
+    else document.getElementById('igcFile').click();
+  };
+  document.getElementById('igcFile').onchange=function(){
+    var files=Array.prototype.slice.call(this.files||[]);this.value='';
+    if(!files.length)return;
+    igcState.files=files;igcState.paths=[];igcRenderEditor();
+  };
+  document.getElementById('igcCam').onchange=function(){
+    var files=Array.prototype.slice.call(this.files||[]);this.value='';
+    if(!files.length)return;
+    igcState.files=files;igcState.paths=[];igcRenderEditor();
+  };
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-igc-recent]'),function(el){
+    el.onclick=function(){
+      var path=el.getAttribute('data-igc-recent');
+      if(igcState.selMode){
+        if(igcState.picked[path])delete igcState.picked[path];else igcState.picked[path]=1;
+        igcRenderPick();return;
+      }
+      igcState.paths=[path];igcState.files=[];igcRenderEditor();
+    };
+  });
+}
+function igcSettingsSheet(){
+  var save=true;try{save=localStorage.getItem('fam_ig_story_save')!=='0'}catch(e){}
+  var ov=igcSheet('<h3>限時動態設定</h3>'
+    +'<button class="igc-prompt" id="igcSetWho">誰可以看：我們一家（家人）</button>'
+    +'<button class="igc-prompt" id="igcSetSave">發布後存到最近項目：'+(save?'開':'關')+'</button>'
+    +'<button class="igc-prompt" id="igcSetClose">完成</button>');
+  ov.querySelector('#igcSetWho').onclick=function(){famCopyToast('限動只給家人看')};
+  ov.querySelector('#igcSetSave').onclick=function(){
+    try{localStorage.setItem('fam_ig_story_save',save?'0':'1')}catch(e){}
+    ov.remove();igcSettingsSheet();
+  };
+  ov.querySelector('#igcSetClose').onclick=function(){ov.remove()};
+}
+function igcPromptSheet(){
+  var prompts=['今天最開心的一件事','曬一下現在的你','最近在聽什麼歌','晚餐吃了什麼','給家人一句話','今天的天空'];
+  var ov=igcSheet('<h3>輪到你了</h3>'+prompts.map(function(p,i){
+    return '<button class="igc-prompt" data-prompt="'+i+'">↩ '+esc(p)+'</button>'}).join(''));
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-prompt]'),function(b){
+    b.onclick=function(){
+      igcState.prompt=prompts[Number(b.getAttribute('data-prompt'))];
+      igcState.files=[];igcState.paths=[];ov.remove();igcRenderEditor();
+    };
+  });
+}
+function igcMusicSheet(){
+  var ov=igcSheet('<h3>音樂</h3><div class="igc-search">'
+    +'<input id="igcMusicKw" placeholder="搜尋歌曲"><button id="igcMusicGo">搜尋</button></div>'
+    +'<div id="igcMusicList"><div class="igc-empty">搜一首歌，加到限時動態裡</div></div>');
+  var go=function(){
+    var kw=document.getElementById('igcMusicKw').value.trim();if(!kw)return;
+    var list=document.getElementById('igcMusicList');list.innerHTML='<div class="igc-empty">搜尋中…</div>';
+    ncmGet('/cloudsearch?keywords='+encodeURIComponent(kw)+'&limit=15&type=1')
+      .then(function(j){return ((j.result&&j.result.songs)||[]).map(normSong)})
+      .catch(function(){return ncmGet('/search?keywords='+encodeURIComponent(kw)+'&limit=15&type=1')
+        .then(function(j){return ((j.result&&j.result.songs)||[]).map(normSong)})})
+      .then(function(songs){
+        if(!songs.length){list.innerHTML='<div class="igc-empty">搜不到，換個關鍵字</div>';return}
+        list.innerHTML=songs.map(function(sg,i){
+          return '<button class="igc-song" data-song="'+i+'">'
+            +(sg.cover?'<img src="'+esc(sg.cover)+'" alt="">':'<img alt="">')
+            +'<span>'+esc(sg.name)+'<small>'+esc(sg.artist)+'</small></span></button>';
+        }).join('');
+        Array.prototype.forEach.call(list.querySelectorAll('[data-song]'),function(b){
+          b.onclick=function(){
+            igcState.music=songs[Number(b.getAttribute('data-song'))];
+            igcState.files=[];igcState.paths=[];ov.remove();igcRenderEditor();
+          };
+        });
+      }).catch(function(){list.innerHTML='<div class="igc-empty">接口忙，稍後再試</div>'});
+  };
+  document.getElementById('igcMusicGo').onclick=go;
+  document.getElementById('igcMusicKw').onkeydown=function(e){if(e.key==='Enter')go()};
+}
+function igcPreviewUrls(){
+  if(igcState._urls)return igcState._urls;
+  igcState._urls=igcState.files.map(function(f){
+    try{return URL.createObjectURL(f)}catch(e){return''}});
+  return igcState._urls;
+}
+function igcRenderEditor(){
+  var ov=document.getElementById('igcRoot');if(!ov)return;
+  if(!igcState.ov.length&&(igcState.prompt||igcState.music))
+    igcState.ov=[{t:igcState.prompt||'',x:50,y:30,c:'#ffffff',fs:26}];
+  var urls=igcPreviewUrls();
+  var imgs=urls.length?urls:igcState.paths.map(function(p){return state.stickerUrls[p]||''});
+  var media=imgs.length>1
+    ?'<div class="collage" style="grid-template-columns:repeat('+(imgs.length>4?3:2)+',1fr)">'
+      +imgs.map(function(u,i){return '<img '+(igcState.paths[i]?'data-sticker-path="'+esc(igcState.paths[i])+'"':'')+' src="'+esc(u)+'" alt="">'}).join('')+'</div>'
+    :imgs.length?'<img class="med" '+(igcState.paths[0]?'data-sticker-path="'+esc(igcState.paths[0])+'"':'')+' src="'+esc(imgs[0])+'" alt="">':'';
+  ov.innerHTML='<div class="igc-ph"><button class="igc-ib" id="igcBack" aria-label="返回">‹</button>'
+    +'<b>編輯限時動態</b><button class="igc-ib" id="igcX2" aria-label="關閉">✕</button></div>'
+    +'<div class="igc-edit"><div class="igc-stage"><div class="igc-cv" id="igcCv" style="background:'+esc(igcState.bg)+'">'
+    +media
+    +igcState.ov.map(function(o,i){
+      return '<div class="igc-ov" data-ov="'+i+'" style="left:'+o.x+'%;top:'+o.y+'%;color:'+esc(o.c)+';font-size:'+o.fs+'px">'+esc(o.t)+'</div>';
+    }).join('')
+    +(igcState.music?'<div class="igc-music">'
+      +(igcState.music.cover?'<img src="'+esc(igcState.music.cover)+'" alt="">':'')
+      +'<span><b>'+esc(igcState.music.name)+'</b><small>'+esc(igcState.music.artist)+'</small></span></div>':'')
+    +'</div></div>'
+    +'<div class="igc-tools"><button id="igcBgBtn">背景</button>'
+    +['#ffffff','#111111','#ff2e63','#ffd60a','#0095f6'].map(function(c){
+      return '<button class="igc-sw" data-color="'+c+'" style="background:'+c+'" aria-label="文字顏色"></button>'}).join('')
+    +'<input type="range" id="igcSize" min="16" max="44" value="'+(igcState.ov[0]?igcState.ov[0].fs:26)+'">'
+    +'<button id="igcAddText">Aa 加文字</button></div>'
+    +'<div class="igc-bottom"><input id="igcText" maxlength="120" placeholder="寫點什麼…" value="'+esc(igcState.ov[0]?igcState.ov[0].t:'')+'">'
+    +'<button class="igc-pub" id="igcPub">限時動態</button></div></div>';
+  signStickerImgs(ov);
+  document.getElementById('igcBack').onclick=function(){igcState._urls=null;igcRenderPick()};
+  document.getElementById('igcX2').onclick=igcClose;
+  document.getElementById('igcBgBtn').onclick=function(){
+    var i=IGC_BGS.indexOf(igcState.bg);
+    igcState.bg=IGC_BGS[(i+1)%IGC_BGS.length];igcRenderEditor();
+  };
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-color]'),function(b){
+    b.onclick=function(){
+      if(!igcState.ov.length)igcState.ov=[{t:'',x:50,y:42,c:'#ffffff',fs:26}];
+      igcState.ov[0].c=b.getAttribute('data-color');igcRenderEditor();
+    };
+  });
+  document.getElementById('igcSize').oninput=function(){
+    if(!igcState.ov.length)igcState.ov=[{t:'',x:50,y:42,c:'#ffffff',fs:26}];
+    igcState.ov[0].fs=Number(this.value);
+    var el=ov.querySelector('[data-ov="0"]');if(el)el.style.fontSize=this.value+'px';
+  };
+  document.getElementById('igcAddText').onclick=function(){
+    igcState.ov.push({t:'新文字',x:50,y:60,c:'#ffffff',fs:24});igcRenderEditor();
+  };
+  var textInp=document.getElementById('igcText');
+  textInp.oninput=function(){
+    if(!igcState.ov.length)igcState.ov=[{t:'',x:50,y:42,c:'#ffffff',fs:26}];
+    igcState.ov[0].t=this.value;
+    var el=ov.querySelector('[data-ov="0"]');
+    if(el)el.textContent=this.value;else igcRenderEditor();
+  };
+  Array.prototype.forEach.call(ov.querySelectorAll('[data-ov]'),function(el){
+    el.onpointerdown=function(e){
+      e.preventDefault();
+      var cv=document.getElementById('igcCv'),r=cv.getBoundingClientRect();
+      var o=igcState.ov[Number(el.getAttribute('data-ov'))];
+      var move=function(ev){
+        o.x=Math.max(5,Math.min(95,(ev.clientX-r.left)/r.width*100));
+        o.y=Math.max(5,Math.min(95,(ev.clientY-r.top)/r.height*100));
+        el.style.left=o.x+'%';el.style.top=o.y+'%';
+      };
+      var up=function(){document.removeEventListener('pointermove',move);
+        document.removeEventListener('pointerup',up)};
+      document.addEventListener('pointermove',move);
+      document.addEventListener('pointerup',up);
+    };
+  });
+  document.getElementById('igcPub').onclick=igcPublish;
+}
+function igcPublish(){
+  var btn=document.getElementById('igcPub');btn.disabled=true;btn.textContent='發布中…';
+  var job=igcState.files.length?uploadFamilyImages(igcState.files,'ig-story')
+    :Promise.resolve(igcState.paths.slice());
+  job.then(function(paths){
+    var text=igcState.ov.map(function(o){return o.t}).filter(Boolean).join(' ');
+    var data={t:'story',text:text,img:paths[0]||'',imgs:paths,bg:igcState.bg,
+      ov:igcState.ov.filter(function(o){return o.t}),prompt:igcState.prompt||'',
+      music:igcState.music?{id:igcState.music.id,name:igcState.music.name,
+        artist:igcState.music.artist,cover:igcState.music.cover||''}:null};
+    return igEmit(data).then(function(){return paths});
+  }).then(function(paths){
+    var save=true;try{save=localStorage.getItem('fam_ig_story_save')!=='0'}catch(e){}
+    if(save&&paths.length)igcSaveRecent(paths);
+    igcClose();famCopyToast('限時動態已發布');showIg('home');
+  }).catch(function(){btn.disabled=false;btn.textContent='限時動態';famCopyToast('沒發出去，檢查網路再試一次')});
 }
 function igStoryViewer(role){
   var list=igStoriesOf(role);
@@ -2565,14 +2916,32 @@ function igStoryViewer(role){
         return '<i class="'+(i<=idx?'on':'')+'"></i>'}).join('')+'</div>'
       +'<div class="ig-shead">'+avatarHtml(role)+'<b>'+esc(nameOf(role))+'</b><small>'+igAgo(s.ts)+'</small>'
       +'<button id="igStoryClose" aria-label="關閉">✕</button></div>'
-      +'<div class="ig-stage">'
-      +(s.img?'<img data-sticker-path="'+esc(s.img)+'" src="'+esc(state.stickerUrls[s.img]||'')+'" alt="限時動態">':'')
-      +(s.text?'<div class="ig-stext">'+esc(s.text)+'</div>':'')+'</div>'
+      +'<div class="ig-stage" style="background:'+esc(s.bg||'#000')+'">'
+      +((s.imgs&&s.imgs.length>1)
+        ?'<div class="collage" style="grid-template-columns:repeat('+(s.imgs.length>4?3:2)+',1fr)">'
+          +s.imgs.map(function(p){return '<img data-sticker-path="'+esc(p)+'" src="'+esc(state.stickerUrls[p]||'')+'" alt="">'}).join('')+'</div>'
+        :(s.img?'<img data-sticker-path="'+esc(s.img)+'" src="'+esc(state.stickerUrls[s.img]||'')+'" alt="限時動態">':''))
+      +((s.ov&&s.ov.length)?s.ov.map(function(o){
+          return '<div class="ig-sov" style="left:'+o.x+'%;top:'+o.y+'%;color:'+esc(o.c||'#fff')+';font-size:'+(o.fs||26)+'px">'+esc(o.t)+'</div>';
+        }).join('')
+        :(s.text?'<div class="ig-stext">'+esc(s.text)+'</div>':''))
+      +(s.music?'<button class="ig-smusic" id="igStoryMusic">'
+        +(s.music.cover?'<img src="'+esc(s.music.cover)+'" alt="">':'')
+        +'<span><b>'+esc(s.music.name)+'</b><small>'+esc(s.music.artist)+' · 點我播放</small></span></button>':'')
+      +'</div>'
       +(role!==myRole()
         ?'<div class="ig-sfoot"><input id="igStoryReply" placeholder="回覆 '+esc(nameOf(role))+'…">'
           +'<button id="igStorySend">↑</button></div>'
         :'<div class="ig-sfoot"><span>24 小時後消失</span></div>');
     signStickerImgs(ov);
+    var musBtn=document.getElementById('igStoryMusic');
+    if(musBtn)musBtn.onclick=function(e){
+      e.stopPropagation();
+      ncmGet('/song/url/v1?id='+s.music.id+'&level=standard').then(function(j){
+        var d=j.data&&j.data[0];if(!d||!d.url)throw new Error('no-url');
+        var a=new Audio(d.url);a.play();
+      }).catch(function(){famCopyToast('這首歌現在播不了')});
+    };
     document.getElementById('igStoryClose').onclick=close;
     ov.querySelector('.ig-stage').onclick=function(){
       idx++;if(idx>=list.length)close();else draw();
@@ -2952,14 +3321,18 @@ function openRoom(room,channel){
     +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
     +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
     +'<div class="plus-panel" id="plusPanel">'
-    +'<button id="btnImage"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg></span>圖片</button>'
-    +'<button id="btnPlusSticker"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg></span>表情包</button>'
+    +'<button id="btnImage"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg></span>圖片/視頻</button>'
+    +'<button id="btnCamera"><span class="pi"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></span>拍攝</button>'
+    +'<button id="btnVoiceCall"><span class="pi"><svg viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>語音通話</button>'
+    +'<button id="btnVideoCall"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span>視頻通話</button>'
     +'<button id="btnTransfer"><span class="pi"><svg viewBox="0 0 24 24"><path d="M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4"/></svg></span>轉帳</button>'
     +'<button id="btnRedPacket"><span class="pi"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="2.4"/></svg></span>紅包</button>'
-    +'<button id="btnWallet2"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span>仿錢包</button>'
-    +'<button id="btnPlusBg"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l6-5 4 3 3-2 5 4"/></svg></span>聊天背景</button></div>'
+    +'<button id="btnDice"><span class="pi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg></span>骰子</button>'
+    +'<button id="btnPoll"><span class="pi"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></span>問卷</button>'
+    +'</div>'
     +'<div class="sticker-panel" id="stickerPanel"></div>'
-    +'<input id="imgInput" type="file" accept="image/*" multiple style="display:none">'
+    +'<input id="imgInput" type="file" accept="image/*,video/*" multiple style="display:none">'
+    +'<input id="camInput" type="file" accept="image/*,video/*" capture="environment" style="display:none">'
     +'<div class="quote-bar" id="quoteBar"><span class="q-text" id="quoteText"></span><button id="quoteCancel" aria-label="取消引用">✕</button></div>'
     +'<div class="composer"><button class="mic" id="btnMic" title="語音">'
     +(channel==='wechat'?'<svg viewBox="0 0 24 24"><path d="M5 10v4M8.5 7.5v9M12 5v14M15.5 7.5v9M19 10v4"/></svg>':'🎙')+'</button>'
@@ -2980,12 +3353,12 @@ function openRoom(room,channel){
     document.getElementById('plusPanel').classList.toggle('on')};
   document.getElementById('btnRedPacket').onclick=function(){openMoneySheet('redpacket')};
   document.getElementById('btnTransfer').onclick=function(){openMoneySheet('transfer')};
-  document.getElementById('btnWallet2').onclick=function(){showWallet(function(){openRoom(room,channel)})};
-  var bps=document.getElementById('btnPlusSticker');
-  if(bps)bps.onclick=function(){document.getElementById('plusPanel').classList.remove('on');
-    var sb=document.getElementById('btnSticker');if(sb)sb.click();};
-  var bpb=document.getElementById('btnPlusBg');
-  if(bpb)bpb.onclick=function(){document.getElementById('plusPanel').classList.remove('on');openChatBgSheet()};
+  var hidePlus=function(){document.getElementById('plusPanel').classList.remove('on')};
+  document.getElementById('btnCamera').onclick=function(){hidePlus();pickCamera()};
+  document.getElementById('btnVoiceCall').onclick=function(){hidePlus();startFamCall(false)};
+  document.getElementById('btnVideoCall').onclick=function(){hidePlus();startFamCall(true)};
+  document.getElementById('btnDice').onclick=function(){hidePlus();sendDice()};
+  document.getElementById('btnPoll').onclick=function(){hidePlus();openPollSheet()};
   if(channel==='wechat'){
     var ti=document.getElementById('txtInput'),sd=document.getElementById('btnSend'),pl=document.getElementById('btnPlus');
     var syncSend=function(){var has=!!ti.value.trim();sd.style.display=has?'':'none';pl.style.display=has?'none':''};
@@ -3076,6 +3449,13 @@ function renderMessages(scrollBottom){
     return;
   }
   var html='',lastDay='';
+  var pollVotes={};
+  state.messages.forEach(function(x){
+    if(x.kind==='system'&&String(x.body||'').indexOf('__POLLV1__')===0){
+      try{var v=JSON.parse(String(x.body).slice(10));
+        pollVotes[v.pollId]=pollVotes[v.pollId]||{};pollVotes[v.pollId][x.sender]=v.choice;}catch(e){}
+    }
+  });
   state.messages.forEach(function(m){
     var d=new Date(m.created_at),day=d.toLocaleDateString('zh-TW');
     if(day!==lastDay){html+='<div class="day">'+esc(day)+'</div>';lastDay=day}
@@ -3083,8 +3463,13 @@ function renderMessages(scrollBottom){
     var role=mine?myRole():(senderRole(m.sender)||(ROOMS[state.room].members.filter(function(r){return r!==myRole()})[0]));
     if(m.kind==='system'){
       if(String(m.body||'').indexOf('__IG1__')===0)return;
+      if(String(m.body||'').indexOf('__POLLV1__')===0)return;
       html+='<div class="sys-pill"><span>'+esc(m.body||'')+'</span></div>';
       return;
+    }
+    var pollData=null;
+    if(m.kind==='text'&&String(m.body||'').indexOf('__POLL__')===0){
+      try{pollData=JSON.parse(String(m.body).slice(8))}catch(e){}
     }
     var inner;
     if(m.kind==='invite'){
@@ -3103,7 +3488,9 @@ function renderMessages(scrollBottom){
     }else if(m.kind==='money'){
       inner=moneyCardHtml(m,mine);
     }else if(m.kind==='image'){
-      inner='<img class="chat-img" data-sticker-path="'+esc(m.body||'')+'" data-image-path="'+esc(m.body||'')+'" alt="圖片" src="'+esc(state.stickerUrls[m.body]||'')+'">';
+      inner=/\.(mp4|mov|webm)$/i.test(m.body||'')
+        ?'<video class="chat-img" controls playsinline data-sticker-path="'+esc(m.body||'')+'" src="'+esc(state.stickerUrls[m.body]||'')+'"></video>'
+        :'<img class="chat-img" data-sticker-path="'+esc(m.body||'')+'" data-image-path="'+esc(m.body||'')+'" alt="圖片" src="'+esc(state.stickerUrls[m.body]||'')+'">';
     }else if(m.kind==='sticker'){
       inner='<img class="sticker-img" data-sticker-path="'+esc(m.body||'')+'" alt="表情包" src="'+esc(state.stickerUrls[m.body]||'')+'">';
     }else if(m.kind==='voice'){
@@ -3115,8 +3502,24 @@ function renderMessages(scrollBottom){
           +(m.body?'<span class="v-trans">'+esc(m.body)+'</span>':'')+'</button>'
         :'<button class="voice-btn" data-voice="'+esc(m.audio_path||'')+'">'
           +'<span class="play">▶</span><span>語音 '+dur+'</span></button>';
+    }else if(m.kind==='text'&&String(m.body||'').indexOf('__POLL__')===0){
+      inner='__POLLHTML__';
+    }else if(m.kind==='text'&&/^🎲骰子：/.test(stripQuoteMarker(m.body||''))){
+      var dv=stripQuoteMarker(m.body).replace('🎲骰子：','');
+      inner='<div class="dice-msg">'+esc(dv.split(' ')[0])+'<small>骰子 '+esc(dv.split(' ')[1]||'')+' 點</small></div>';
     }else{
       inner=linkifyHtml(stripQuoteMarker(m.body||''));
+    }
+    if(inner==='__POLLHTML__'&&pollData){
+      var pv=pollVotes[pollData.id]||{},counts=pollData.options.map(function(){return 0});
+      Object.keys(pv).forEach(function(u){if(counts[pv[u]]!==undefined)counts[pv[u]]++});
+      var tot=counts.reduce(function(a,b){return a+b},0),myVote=pv[state.session.user_id];
+      inner='<div class="poll-card"><b>📋 '+esc(pollData.q)+'</b>'
+        +pollData.options.map(function(op,i){
+          var pct=tot?Math.round(counts[i]/tot*100):0;
+          return '<button type="button" class="poll-opt'+(myVote===i?' mine':'')+'" data-poll-vote="'+esc(pollData.id)+':'+i+'">'
+            +'<i style="width:'+pct+'%"></i><span>'+esc(op)+'</span><em>'+counts[i]+' 票 '+pct+'%</em></button>';
+        }).join('')+'<small style="color:#999">共 '+tot+' 人投票，點選項投票</small></div>';
     }
     var mq=parseQuoteMarker(m.body);
     var qPrev=m.quote_preview||(mq&&mq.preview)||'';
@@ -3127,13 +3530,14 @@ function renderMessages(scrollBottom){
     html+='<div class="row'+(mine?' me':'')+'" data-mid="'+m.id+'">'
       +avatarHtml(role)
       +'<div class="msgwrap"><div class="sender">'+esc(mine?nameOf(myRole()):nameOf(role))
-      +'<span class="stime">'+fmtTime(m.created_at)+'</span></div>'
+      +(state.channel==='wechat'?'':'<span class="stime">'+fmtTime(m.created_at)+'</span>')+'</div>'
       +(state.channel==='moru'?'<div class="moru-hearts">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>':'')
       +(state.channel==='wechat'?'':quoteHtml)
       +((m.kind==='money'||m.kind==='invite')?inner:'<div class="bubble'+(m.kind==='sticker'?' sticker-bubble':m.kind==='image'?' image-bubble':'')+'">'+inner+'</div>')
-      +(state.channel==='wechat'?quoteHtml.replace('：','：').replace(/>([^<]*)/,function(_,t){return '>Reply @'+t}):'')
+      +(state.channel==='wechat'?quoteHtml.replace(/>([^<]*)/,function(_,t){return '>Reply @'+t}):'')
+      +(state.channel==='wechat'?'<div class="wx-time">'+fmtTime(m.created_at)+'</div>':'')
       +(mine?receiptHtml(m):'')+'</div>'
-      +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
+      +(state.channel==='wechat'?'':'<div class="mtime">'+fmtTime(m.created_at)+'</div>')+'</div>';
   });
   box.innerHTML=html;
   Array.prototype.forEach.call(box.querySelectorAll('[data-voice]'),function(el){
@@ -3159,6 +3563,16 @@ function renderMessages(scrollBottom){
   });
   Array.prototype.forEach.call(box.querySelectorAll('[data-readers]'),function(el){
     el.onclick=function(){var n=el.getAttribute('data-readers');if(n)alert('已讀：'+n)};
+  });
+  Array.prototype.forEach.call(box.querySelectorAll('[data-poll-vote]'),function(btn){
+    btn.onclick=function(){
+      var parts=btn.getAttribute('data-poll-vote').split(':');
+      var body={room:state.room,sender:state.session.user_id,kind:'system',
+        body:'__POLLV1__'+JSON.stringify({pollId:parts[0],choice:Number(parts[1])})};
+      if(state.channelReady)body.channel=state.channel;
+      api('/rest/v1/fam_messages',{method:'POST',prefer:'return=representation',body:body})
+        .then(function(r){if(r.json&&r.json[0]){state.messages.push(r.json[0]);renderMessages(false)}});
+    };
   });
   bindMessageLongPress(box);
   Array.prototype.forEach.call(box.querySelectorAll('[data-quote-id]'),function(el){
@@ -3312,6 +3726,8 @@ function msgPreviewText(m){
   if(m.kind==='voice')return'[語音]';
   if(m.kind==='money'){try{var d=JSON.parse(m.body||'{}');return d.kind==='transfer'?'[轉帳]':'[紅包]'}catch(e){return'[紅包]'}}
   if(m.kind==='invite')return'[邀請]';
+  if(String(m.body||'').indexOf('__POLL__')===0)return'[問卷]';
+  if(/^🎲骰子：/.test(stripQuoteMarker(m.body||'')))return'[骰子]';
   return stripQuoteMarker(m.body||'').slice(0,80);
 }
 function loadStickers(){
@@ -3448,6 +3864,83 @@ function renderStickerPanel(){
     };
   });
 }
+
+function pickCamera(){var i=document.getElementById('camInput');if(i)i.click()}
+function sendDice(){
+  var faces=['⚀','⚁','⚂','⚃','⚄','⚅'],n=1+Math.floor(Math.random()*6);
+  insertMessage({kind:'text',body:'🎲骰子：'+faces[n-1]+' '+n})
+    .catch(function(){alert('骰子沒送出去，檢查一下網路')});
+}
+function openPollSheet(){
+  igCloseSheet();
+  var ov=document.createElement('div');ov.className='ig-nov';ov.id='igSheet';
+  ov.innerHTML='<div class="ig-nsh" style="text-align:left"><div class="ig-nbar"></div>'
+    +'<h3 class="ig-sheet-h" style="text-align:center">發起問卷</h3>'
+    +'<div class="ig-edit"><label>問題<input id="pollQ" maxlength="80" placeholder="例如：今晚吃什麼？"></label>'
+    +'<label>選項一<input class="poll-op" maxlength="40" placeholder="選項一"></label>'
+    +'<label>選項二<input class="poll-op" maxlength="40" placeholder="選項二"></label>'
+    +'<div id="pollMore"></div></div>'
+    +'<button class="ig-lnk" id="pollAdd">＋ 再加一個選項</button>'
+    +'<div class="ig-sheet-row"><button id="pollCancel">取消</button>'
+    +'<button class="pri" id="pollSend">發送問卷</button></div></div>';
+  ov.onclick=function(e){if(e.target===ov)igCloseSheet()};
+  document.body.appendChild(ov);
+  document.getElementById('pollCancel').onclick=igCloseSheet;
+  document.getElementById('pollAdd').onclick=function(){
+    var d=document.createElement('div');d.className='ig-edit';
+    d.innerHTML='<label>選項<input class="poll-op" maxlength="40" placeholder="再一個選項"></label>';
+    document.getElementById('pollMore').appendChild(d);
+  };
+  document.getElementById('pollSend').onclick=function(){
+    var q=document.getElementById('pollQ').value.trim();
+    var ops=Array.prototype.map.call(document.querySelectorAll('.poll-op'),
+      function(i){return i.value.trim()}).filter(Boolean);
+    if(!q||ops.length<2){famCopyToast('寫好問題，至少兩個選項');return}
+    var data={id:'poll'+Date.now()+Math.floor(Math.random()*1e6),q:q,options:ops};
+    igCloseSheet();
+    insertMessage({kind:'text',body:'__POLL__'+JSON.stringify(data)})
+      .catch(function(){alert('問卷沒送出去，檢查一下網路')});
+  };
+}
+function startFamCall(video){
+  var others=ROOMS[state.room].members.filter(function(r){return r!==myRole()});
+  var role=others[0];
+  var title=state.room==='family'?'我們一家':nameOf(role);
+  insertMessage({kind:'text',body:(video?'📹 發起了視頻通話':'📞 發起了語音通話')}).catch(function(){});
+  var ov=document.createElement('div');ov.className='call-ov';ov.id='famCall';
+  ov.innerHTML=(video?'<video id="callVid" autoplay playsinline muted></video>':'')
+    +avatarHtml(role)+'<h2>'+esc(title)+'</h2>'
+    +'<div class="call-st" id="callSt">正在呼叫…</div>'
+    +'<div class="call-btns"><button id="callMute" aria-label="靜音">🎙</button>'
+    +'<button class="hang" id="callHang" aria-label="掛斷">📞</button>'
+    +'<button id="callSpk" aria-label="擴音">🔊</button></div>';
+  document.body.appendChild(ov);
+  var stream=null,sec=0,timer=null;
+  if(video&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+    navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){
+      stream=st;var v=document.getElementById('callVid');if(v)v.srcObject=st;
+    }).catch(function(){var st2=document.getElementById('callSt');if(st2)st2.textContent='相機沒開，先用語音聊';});
+  }
+  setTimeout(function(){
+    var st=document.getElementById('callSt');if(!st)return;
+    st.textContent='已接通 00:00';
+    timer=setInterval(function(){sec++;
+      st.textContent='已接通 '+String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+    },1000);
+  },2600);
+  var mute=document.getElementById('callMute'),spk=document.getElementById('callSpk');
+  mute.onclick=function(){mute.classList.toggle('on');
+    if(stream)stream.getAudioTracks().forEach(function(t){t.enabled=!mute.classList.contains('on')});
+    famCopyToast(mute.classList.contains('on')?'已靜音':'已取消靜音');};
+  spk.onclick=function(){spk.classList.toggle('on');
+    famCopyToast(spk.classList.contains('on')?'擴音已開':'擴音已關');};
+  document.getElementById('callHang').onclick=function(){
+    if(timer)clearInterval(timer);
+    if(stream)stream.getTracks().forEach(function(t){t.stop()});
+    ov.remove();
+    insertMessage({kind:'text',body:'通話結束 '+(sec?Math.floor(sec/60)+'分'+(sec%60)+'秒':'未接通')}).catch(function(){});
+  };
+}
 function bindComposerExtras(){
   var btn=document.getElementById('btnSticker');
   if(btn)btn.onclick=function(){
@@ -3466,6 +3959,11 @@ function bindComposerExtras(){
   if(imgBtn)imgBtn.onclick=function(){
     var plus=document.getElementById('plusPanel');if(plus)plus.classList.remove('on');
     pickImages();
+  };
+  var camInput=document.getElementById('camInput');
+  if(camInput)camInput.onchange=function(){
+    var files=Array.prototype.slice.call(camInput.files||[]);camInput.value='';
+    if(files.length)uploadImages(files);
   };
   var imgInput=document.getElementById('imgInput');
   if(imgInput)imgInput.onchange=function(){
@@ -3658,6 +4156,19 @@ function uploadImages(files){
   if(bar){bar.classList.add('on');bar.textContent='圖片上傳中… 0/'+files.length;}
   files.forEach(function(file,idx){
     chain=chain.then(function(){
+      if(/^video\//.test(file.type)){
+        var ext=(file.name.split('.').pop()||'mp4').toLowerCase();
+        var vpath='videos/'+state.session.user_id+'/'+Date.now()+'-'+idx+'.'+ext;
+        return ensureFresh().then(function(sess){
+          return req('/storage/v1/object/fam-voice/'+vpath,
+            {method:'POST',token:sess.access_token,json:false,rawBody:file});
+        }).then(function(r){
+          if(r.status!==200&&r.status!==201)throw new Error('upload-'+r.status);
+          try{state.stickerUrls[vpath]=URL.createObjectURL(file)}catch(e){}
+          return insertMessage({kind:'image',body:vpath});
+        }).then(function(){done++}).catch(function(){failed++})
+        .then(function(){if(bar)bar.textContent='上傳中… '+(done+failed)+'/'+files.length});
+      }
       return compressImageFile(file).then(function(out){
         var path='images/'+state.session.user_id+'/'+Date.now()+'-'+idx+'.jpg';
         return ensureFresh().then(function(s){
@@ -6182,22 +6693,63 @@ function avatarOfUid(uid){
 }
 
 /* 朋友圈 */
+function momCover(){try{return localStorage.getItem('fam_mom_cover')||''}catch(e){return''}}
+function momSign(){try{return localStorage.getItem('fam_mom_sign')||'我們一家人的日常'}catch(e){return'我們一家人的日常'}}
+function momAgo(iso){
+  var t=new Date(iso).getTime(),m=Math.floor((Date.now()-t)/6e4);
+  if(m<1)return'剛剛';if(m<60)return m+'分鐘前';
+  if(m<1440)return Math.floor(m/60)+'小時前';
+  if(m<2880)return'昨天';
+  var d=new Date(iso);return (d.getMonth()+1)+'月'+d.getDate()+'日';
+}
 function showMoments(back){
   if(back)state.momentsBack=back;
   stopPolling();state.view='moments';state.room=null;
   var goBack=state.momentsBack||showDesktop;
-  app.innerHTML=famPageHead('朋友圈')
-    +'<div class="fam-scroll"><div class="mom-cover">'+avatarHtml(myRole())
-    +'<div><b>'+esc(nameOf(myRole()))+'</b><div>我們一家人的日常</div></div></div>'
-    +'<div class="fam-compose"><textarea id="momText" maxlength="1000" placeholder="分享一下今天的事…"></textarea>'
+  var cover=momCover();
+  app.innerHTML='<div class="mom-page">'
+    +'<div class="mm-cover" id="momCover" title="點一下換封面">'
+    +(cover?'<img class="mm-cover-img" src="'+esc(cover)+'" alt="">':'')
+    +'<div class="mm-cover-top"><button class="mm-cover-back" id="btnBack" aria-label="返回">‹</button>'
+    +'<button class="mm-cover-cam" id="momCam" aria-label="發朋友圈"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg></button></div>'
+    +'<div class="mm-me"><b>'+esc(nameOf(myRole()))+'</b>'+avatarHtml(myRole())+'</div></div>'
+    +'<div class="mm-sign" id="momSign" title="點一下改簽名">'+esc(momSign())+'</div>'
+    +'<input id="momCoverInput" type="file" accept="image/*" style="display:none">'
+    +'<div class="mm-feed" id="momFeed"><div class="notice">載入中…</div></div></div>';
+  document.getElementById('btnBack').onclick=function(e){e.stopPropagation();goBack()};
+  document.getElementById('momCam').onclick=function(e){e.stopPropagation();momComposeSheet()};
+  document.getElementById('momCover').onclick=function(){
+    document.getElementById('momCoverInput').click();
+  };
+  document.getElementById('momCoverInput').onchange=function(){
+    var f=this.files[0];this.value='';if(!f)return;
+    compressImageFile(f).then(function(out){
+      try{localStorage.setItem('fam_mom_cover',out.dataUrl)}catch(e){alert('這台手機存不下封面，換一張小一點的');return}
+      showMoments(back);famCopyToast('封面換好了');
+    }).catch(function(){alert('這張圖讀不出來，換一張試試')});
+  };
+  document.getElementById('momSign').onclick=function(){
+    var v=prompt('朋友圈簽名',momSign());if(v===null)return;
+    try{localStorage.setItem('fam_mom_sign',v.trim())}catch(e){}
+    showMoments(back);
+  };
+  loadMoments();
+}
+function momComposeSheet(){
+  var old=document.getElementById('momSheetWrap');if(old)old.remove();
+  var wrap=document.createElement('div');wrap.className='mom-sheet-wrap';wrap.id='momSheetWrap';
+  wrap.innerHTML='<div class="mom-sheet">'
+    +'<textarea id="momText" maxlength="1000" placeholder="這一刻的想法…"></textarea>'
     +'<div class="row"><label class="fam-addimg" for="momImgInput">＋ 加照片</label>'
     +'<input id="momImgInput" type="file" accept="image/*" multiple style="display:none">'
     +'<span class="fam-msg" id="momImgCount" style="margin:0"></span>'
     +'<button class="fam-publish" id="momPublish" style="margin-left:auto">發表</button></div>'
     +'<div class="fam-msg" id="momMsg"></div></div>'
-    +'<div id="momFeed"><div class="notice">載入中…</div></div></div>';
-  document.getElementById('btnBack').onclick=function(){goBack()};
+    +'<button class="mom-sheet-cancel" id="momCancel">取消</button>';
+  document.body.appendChild(wrap);
   var picked=[];
+  document.getElementById('momCancel').onclick=function(){wrap.remove()};
+  wrap.onclick=function(e){if(e.target===wrap)wrap.remove()};
   document.getElementById('momImgInput').onchange=function(){
     picked=Array.prototype.slice.call(this.files||[]).slice(0,9);
     document.getElementById('momImgCount').textContent=picked.length?('已選 '+picked.length+' 張'):'';
@@ -6212,11 +6764,10 @@ function showMoments(back){
         body:{author:state.session.user_id,body:text,image_paths:JSON.stringify(paths)}});
     }).then(function(r){
       btn.disabled=false;
-      if(r.status===200||r.status===201){showMoments(back);return}
+      if(r.status===200||r.status===201){wrap.remove();showMoments();return}
       msg.textContent='沒發出去，請葙葙確認朋友圈那段設定貼好了';
     }).catch(function(){btn.disabled=false;msg.textContent='沒發出去，檢查一下網路再試一次'});
   };
-  loadMoments();
 }
 function loadMoments(){
   var feed=document.getElementById('momFeed');
@@ -6226,7 +6777,7 @@ function loadMoments(){
     if(state.view!=='moments')return;
     if(r.status!==200||!Array.isArray(r.json)){feed.innerHTML=famNotReady('朋友圈');return}
     var moments=r.json;
-    if(!moments.length){feed.innerHTML='<div class="notice">還沒有人發朋友圈<br>在上面寫第一條吧</div>';return}
+    if(!moments.length){feed.innerHTML='<div class="notice">還沒有人發朋友圈<br>點右上角相機發第一條吧</div>';return}
     var ids=moments.map(function(m){return m.id}).join(',');
     return Promise.all([
       api('/rest/v1/fam_moment_likes?select=moment_id,user_id&moment_id=in.('+ids+')'),
@@ -6240,27 +6791,43 @@ function loadMoments(){
         var myLikes=likes.filter(function(l){return l.moment_id===m.id});
         var liked=myLikes.some(function(l){return l.user_id===state.session.user_id});
         var myComments=comments.filter(function(c){return c.moment_id===m.id});
-        return '<div class="mom-card" data-moment="'+m.id+'">'
-          +'<div class="mom-head">'+avatarOfUid(m.author)
-          +'<div><b>'+esc(roleNameOfUid(m.author))+'</b><div class="mom-time">'+fmtTime(m.created_at)+'</div></div></div>'
-          +(m.body?'<div class="mom-body">'+esc(m.body)+'</div>':'')
-          +(paths.length?'<div class="mom-imgs'+(paths.length===1?' one':'')+'">'
-            +paths.map(function(p){return '<img data-sticker-path="'+esc(p)+'" data-mom-img="'+esc(p)+'" alt="照片" src="'+esc(state.stickerUrls[p]||'')+'">'}).join('')
-            +'</div>':'')
-          +(myLikes.length?'<div class="mom-likes">♥ '+myLikes.map(function(l){return esc(roleNameOfUid(l.user_id))}).join('、')+'</div>':'')
-          +(myComments.length?'<div class="mom-comments">'
-            +myComments.map(function(c){return '<div><b>'+esc(roleNameOfUid(c.author))+'：</b>'+esc(c.body)+'</div>'}).join('')
-            +'</div>':'')
-          +'<div class="mom-actions"><button class="mom-like'+(liked?' on':'')+'" data-mom-like="'+m.id+'">'
-          +(liked?'♥ 已讚':'♡ 讚')+(myLikes.length?' '+myLikes.length:'')+'</button>'
+        return '<div class="mm-post" data-moment="'+m.id+'">'
+          +avatarOfUid(m.author)
+          +'<div class="mm-c"><b>'+esc(roleNameOfUid(m.author))+'</b>'
+          +(m.body?'<div class="mm-t">'+esc(m.body)+'</div>':'')
+          +(paths.length===1?'<img class="mm-img" data-sticker-path="'+esc(paths[0])+'" data-mom-img="'+esc(paths[0])+'" alt="照片" src="'+esc(state.stickerUrls[paths[0]]||'')+'">'
+            :paths.length?'<div class="mm-imgs">'+paths.map(function(p){
+              return '<img data-sticker-path="'+esc(p)+'" data-mom-img="'+esc(p)+'" alt="照片" src="'+esc(state.stickerUrls[p]||'')+'">'}).join('')+'</div>':'')
+          +'<div class="mm-bar"><span class="mm-time">'+momAgo(m.created_at)+'</span>'
+          +'<button class="mm-more" data-mom-more="'+m.id+'" aria-label="讚和留言">··</button></div>'
+          +'<div class="mm-menu" id="momMenu-'+m.id+'">'
+          +'<button class="mom-like'+(liked?' on':'')+'" data-mom-like="'+m.id+'">'+(liked?'♥ 已讚':'♡ 讚')+'</button>'
+          +'<button data-mom-cmt-btn="'+m.id+'">💬 留言</button>'
           +(m.author===state.session.user_id?'<button class="mom-del" data-mom-del="'+m.id+'">刪除</button>':'')
           +'</div>'
-          +'<div class="mom-cmt-row"><input data-mom-cmt="'+m.id+'" maxlength="300" placeholder="留言…">'
-          +'<button data-mom-send="'+m.id+'">送出</button></div></div>';
+          +(myLikes.length?'<div class="mm-likes">♥ '+myLikes.map(function(l){return esc(roleNameOfUid(l.user_id))}).join('、')+'</div>':'')
+          +(myComments.length?'<div class="mm-cm'+(myLikes.length?'':' only')+'">'
+            +myComments.map(function(c){return '<div><b>'+esc(roleNameOfUid(c.author))+'</b> '+esc(c.body)+'</div>'}).join('')
+            +'</div>':'')
+          +'<div class="mom-cmt-row" id="momCmtRow-'+m.id+'" style="display:none"><input data-mom-cmt="'+m.id+'" maxlength="300" placeholder="留言…">'
+          +'<button data-mom-send="'+m.id+'">送出</button></div>'
+          +'</div></div>';
       }).join('');
       signStickerImgs(feed);
       Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-img]'),function(img){
         img.onclick=function(){openImageViewer(img.getAttribute('data-mom-img'))};
+      });
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-more]'),function(btn){
+        btn.onclick=function(){
+          var menu=document.getElementById('momMenu-'+btn.getAttribute('data-mom-more'));
+          if(menu)menu.classList.toggle('on');
+        };
+      });
+      Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-cmt-btn]'),function(btn){
+        btn.onclick=function(){
+          var row=document.getElementById('momCmtRow-'+btn.getAttribute('data-mom-cmt-btn'));
+          if(row){row.style.display='flex';var inp=row.querySelector('input');if(inp)inp.focus()}
+        };
       });
       Array.prototype.forEach.call(feed.querySelectorAll('[data-mom-like]'),function(btn){
         btn.onclick=function(){
