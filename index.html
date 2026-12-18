@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-23">
-<!-- FAM_VERSION:20261217-23 -->
+<meta name="fam-version" content="20261217-24">
+<!-- FAM_VERSION:20261217-24 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,6 +17,63 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<script>
+/* 開機兜底：主程式還沒跑起來就出錯/卡住時，顯示可截圖的提示+重新整理，不要白屏 */
+(function(){
+  var shown=false,timer=null;
+  function panel(msg){
+    if(shown||window.__famReady)return;
+    var app=document.getElementById('app');
+    if(app&&app.children.length&&!document.getElementById('famBootSkeleton'))return;
+    shown=true;
+    var d=document.createElement('div');
+    d.id='famBootFallback';
+    d.setAttribute('style','position:fixed;inset:0;z-index:99999;background:#faf6f1;color:#3d3330;'
+      +'font-family:-apple-system,"PingFang TC",sans-serif;display:flex;flex-direction:column;'
+      +'align-items:center;justify-content:center;padding:28px;text-align:center');
+    d.innerHTML='<div style="font-size:34px">⌂</div>'
+      +'<div style="font-size:22px;font-weight:700;letter-spacing:.1em;margin:8px 0 6px">葙葙小屋</div>'
+      +'<div style="color:#9a8b84;font-size:15px;line-height:1.7;max-width:320px">小屋開門卡住了，'
+      +'通常是網路或快取的問題。<br>點下面重新整理就會好，登入和設定不會消失。</div>'
+      +(msg?'<div style="color:#b0524a;font-size:12.5px;margin-top:12px;max-width:340px;word-break:break-all">'
+        +String(msg).replace(/[<>&"]/g,'')+'</div>':'')
+      +'<button id="famBootReload" style="margin-top:22px;border:0;background:#c98a6b;color:#fff;'
+      +'font-size:17px;font-weight:700;padding:15px 38px;border-radius:999px">重新整理</button>'
+      +'<button id="famBootClear" style="margin-top:12px;border:1px solid #e8d9cb;background:#fff;'
+      +'color:#8a6a55;font-size:15px;padding:12px 30px;border-radius:999px">清除快取再開（不刪登入）</button>';
+    (document.body||document.documentElement).appendChild(d);
+    document.getElementById('famBootReload').onclick=function(){
+      try{location.replace(location.pathname+'?v=boot&t='+Date.now())}catch(e){location.reload()}
+    };
+    document.getElementById('famBootClear').onclick=function(){
+      var go=function(){try{location.replace(location.pathname+'?v=boot&t='+Date.now())}catch(e){location.reload()}};
+      var jobs=[];
+      try{if('serviceWorker' in navigator)jobs.push(navigator.serviceWorker.getRegistrations()
+        .then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}))}catch(e){}
+      try{if(window.caches)jobs.push(caches.keys()
+        .then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}))}catch(e){}
+      if(jobs.length)Promise.all(jobs).then(go,go);else go();
+      setTimeout(go,2500);
+    };
+  }
+  window.__famBootFail=function(msg){panel(msg)};
+  window.__famBootOk=function(){
+    if(timer)clearTimeout(timer);
+    var d=document.getElementById('famBootFallback');
+    if(d)d.remove();
+    shown=false;
+  };
+  window.addEventListener('error',function(e){
+    if(!window.__famReady)panel(e&&e.message?e.message:'載入出錯');
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    if(!window.__famReady)panel(e&&e.reason?(e.reason.message||e.reason):'載入出錯');
+  });
+  timer=setTimeout(function(){
+    if(!window.__famReady)panel('載入太久了（網路可能不穩）');
+  },9000);
+})();
+</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* 系統長按選取/拷貝提示不要出現；輸入框仍可選取編輯 */
@@ -748,11 +805,11 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div id="famBootSkeleton" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#faf6f1;color:#3d3330;padding:28px;text-align:center"><div style="font-size:34px;color:#c98a6b">⌂</div><div style="font-size:24px;font-weight:700;letter-spacing:.12em;margin:8px 0 4px">葙葙小屋</div><div style="color:#9a8b84;font-size:15px">正在進小屋…</div></div></div>
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-23';
+const FAM_VERSION='20261217-24';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -776,6 +833,52 @@ var state={session:null,member:null,members:{},view:'boot',room:null,messages:[]
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function lsGet(){try{var s=localStorage.getItem(LS_KEY);return s?JSON.parse(s):null}catch(e){return null}}
 function lsSet(v){try{if(v)localStorage.setItem(LS_KEY,JSON.stringify(v));else localStorage.removeItem(LS_KEY)}catch(e){}}
+/* 開機自癒：壞掉的本機資料清掉，不要讓它卡住開機（只清壞的，好的不動） */
+function famHealStorage(){
+  function badJson(k,want){
+    try{
+      var raw=localStorage.getItem(k);
+      if(raw==null)return;
+      var j=JSON.parse(raw);
+      var ok=want==='array'?Array.isArray(j)
+        :want==='object'?(!!j&&typeof j==='object'&&!Array.isArray(j))
+        :true;
+      if(!ok)localStorage.removeItem(k);
+    }catch(e){try{localStorage.removeItem(k)}catch(e2){}}
+  }
+  try{
+    /* session 形狀不對就清掉走登入頁，不要卡在轉圈 */
+    var rawS=localStorage.getItem(LS_KEY);
+    if(rawS!=null){
+      var sj=null;try{sj=JSON.parse(rawS)}catch(e){}
+      if(!sj||typeof sj!=='object'||typeof sj.access_token!=='string'||!sj.access_token)
+        localStorage.removeItem(LS_KEY);
+    }
+    badJson('fam_bubble_view_v1','object');
+    badJson('fam_app_icons_v1','object');
+    badJson('fam_chat_bg_v1','object');
+    badJson('fam_members_cache_v1','array');
+    ['fam_music_history','fam_music_liked','fam_music_counts','fam_watch_history',
+     'fam_watch_fav','fam_listen_records'].forEach(function(k){badJson(k,'any')});
+    for(var i=localStorage.length-1;i>=0;i--){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf('fam_together_')===0)badJson(k,'any');
+    }
+    var w=localStorage.getItem(WALL_KEY);
+    if(w&&(w.indexOf('data:image/')!==0||w.length>4000000))localStorage.removeItem(WALL_KEY);
+  }catch(e){}
+}
+function famClearStuck(){
+  try{
+    if(app){app.style.transform='';app.style.opacity=''}
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.fam-edge-backing,.fam-edge-return'),function(el){
+        el.classList.remove('fam-edge-backing','fam-edge-return');
+        el.style.transform='';el.style.opacity='';
+      });
+  }catch(e){}
+}
+
 function req(path,opts){
   opts=opts||{};
   var headers={'apikey':SB_KEY};
@@ -1003,21 +1106,75 @@ function loadMembers(){
         });
     });
 }
+var MEMBERS_CACHE_KEY='fam_members_cache_v1';
+function saveMembersCache(){
+  try{
+    var list=Object.keys(state.members).map(function(r){
+      var m=state.members[r];
+      return{user_id:m.user_id,role:m.role,display_name:m.display_name,
+        avatar_path:m.avatar_path||null,bubble_css:m.bubble_css||null};
+    });
+    if(list.length)localStorage.setItem(MEMBERS_CACHE_KEY,JSON.stringify(list));
+  }catch(e){}
+}
+function cachedMembers(){
+  try{
+    var list=JSON.parse(localStorage.getItem(MEMBERS_CACHE_KEY)||'null');
+    if(!Array.isArray(list)||!list.length)return false;
+    var members={},me=null;
+    list.forEach(function(m){
+      if(m&&ROLE_NAME[m.role]&&m.user_id){
+        members[m.role]=m;
+        if(state.session&&m.user_id===state.session.user_id)me=m;
+      }
+    });
+    if(!me)return false;
+    state.members=members;state.member=me;
+    return true;
+  }catch(e){return false}
+}
+function famBootTimeoutMs(){
+  var v=Number(window.__famBootTimeoutMs);
+  return v>0?v:15000;
+}
 function enterApp(){
-  app.innerHTML='<div class="spin"></div><div class="empty">正在進小屋…</div>';
+  famClearStuck();
+  var fromCache=cachedMembers();
+  if(fromCache){
+    /* 先用上次的成員資料把鎖屏畫出來，網路慢/斷線也不白屏，背景再同步 */
+    showLock();
+  }else{
+    app.innerHTML='<div class="spin"></div><div class="empty">正在進小屋…</div>';
+  }
+  var settled=false;
+  var timer=setTimeout(function(){
+    if(settled)return;
+    settled=true;
+    if(!fromCache)showAuth('login','連線太慢了，檢查一下網路，再登入一次試試');
+    /* 有快取就留在鎖屏，背景同步回來會自己更新 */
+  },famBootTimeoutMs());
   return loadMembers().then(function(isMember){
-    if(!isMember){showRedeem();return}
+    if(!isMember){settled=true;clearTimeout(timer);showRedeem();return}
+    saveMembersCache();
     return loadSummaries().then(function(){
+      settled=true;clearTimeout(timer);
       startNoticePoll();maybeNotifyPrompt();
       var q=new URLSearchParams(location.search);
       var pr=q.get('room'),pc=q.get('channel')||'wechat';
       if(pr&&ROOMS[pr]&&ROOMS[pr].members.indexOf(myRole())>=0&&CHANNELS[pc]){
         try{history.replaceState(null,'',location.pathname)}catch(e){}
         openRoom(pr,pc);
-      }else showLock();
+      }else if(!fromCache||state.view==='boot'){
+        showLock();
+      }else if(state.view==='desktop'){
+        showDesktopBadge();
+      }
+      /* fromCache 且使用者已在鎖屏/桌面：不把畫面搶走 */
     });
   }).catch(function(){
-    showAuth('login','連不上，檢查一下網路再登入一次');
+    settled=true;clearTimeout(timer);
+    if(!fromCache)showAuth('login','連不上，檢查一下網路再登入一次');
+    /* 有快取：留在鎖屏，離線也能進桌面看 */
   });
 }
 function sumKey(channel,room){return channel+'|'+room}
@@ -2666,8 +2823,16 @@ function sanitizeCss(css){
 var BUBBLE_VIEW_KEY='fam_bubble_view_v1';
 var bubbleViewCache=null;
 function normBubbleCfg(j){
-  if(j&&typeof j==='object')
-    return{preset:j.preset||'default',css:j.css||'',apps:j.apps||{}};
+  if(j&&typeof j==='object'&&!Array.isArray(j)){
+    var apps={};
+    if(j.apps&&typeof j.apps==='object'&&!Array.isArray(j.apps)){
+      Object.keys(j.apps).forEach(function(k){
+        if(typeof j.apps[k]==='string')apps[k]=j.apps[k];
+      });
+    }
+    return{preset:typeof j.preset==='string'?j.preset:'default',
+      css:typeof j.css==='string'?j.css:'',apps:apps};
+  }
   return{preset:'default',css:'',apps:{}};
 }
 function bubbleViewCfg(){
@@ -5142,6 +5307,8 @@ window.__famUpdate={version:FAM_VERSION,check:famCheckUpdate,maybeReload:famMayb
   pending:function(){return famPendingVersion}};
 
 /* ---------- 開機 ---------- */
+famHealStorage();
+famClearStuck();
 state.session=lsGet();
 if(state.session&&state.session.access_token){
   enterApp();
@@ -5149,6 +5316,8 @@ if(state.session&&state.session.access_token){
   showAuth('login');
 }
 window.__famReady=true;
+if(window.__famBootOk)window.__famBootOk();
+window.addEventListener('pageshow',function(){famClearStuck()});
 famCheckUpdate();
 })();
 </script>
