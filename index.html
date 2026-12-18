@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-27">
-<!-- FAM_VERSION:20261217-27 -->
+<meta name="fam-version" content="20261217-28">
+<!-- FAM_VERSION:20261217-28 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -834,7 +834,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-27';
+const FAM_VERSION='20261217-28';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -3717,7 +3717,7 @@ function lastPushNote(){
   try{var j=JSON.parse(localStorage.getItem('fam_push_last_v1')||'null');return j&&j.text?j:null}catch(e){return null}
 }
 function recordRealPushNote(text){
-  try{localStorage.setItem('fam_push_last_real_v1',JSON.stringify({text:String(text||'').slice(0,400),at:Date.now()}))}catch(e){}
+  try{localStorage.setItem('fam_push_last_real_v1',JSON.stringify({text:String(text||'').slice(0,600),at:Date.now()}))}catch(e){}
   recordPushNote('real',text);
 }
 function lastRealPushNote(){
@@ -3841,6 +3841,7 @@ function notifyPush(room,channel,preview){
       else recordRealPushNote('上次真訊息推播失敗：HTTP '+r.status+(j.reason?'（'+j.reason+'）':'')
         +(r.status===404?'，推播函數（bright-handler）可能還沒部署':'')
         +(j.reason==='no_vapid'?'，VAPID Secrets 還沒設定':'')
+        +(j.message?'，伺服器說：'+String(j.message).slice(0,200):'')
         +(r.status===200?'，回應格式是舊版的，請把新版 edge-fam-push.ts 貼進 bright-handler 重新 Deploy':'')+errs);
     }).catch(function(e){recordRealPushNote('上次真訊息推播連不上：'+(e&&e.message?e.message:e))});
   }catch(e){}
@@ -3918,13 +3919,13 @@ function testPush(){
                 var j2=r2.json||{};
                 if(r2.status===200&&j2.ok)return localMsg+'\n伺服器測試：已推播給你的 '+(j2.sent||0)+' 台裝置'
                   +((j2.errors&&j2.errors.length)?'，失敗 '+j2.errors.length+' 台（'+j2.errors.join('、')+'）':'');
-                return localMsg+'\n伺服器測試失敗：HTTP '+r2.status+(j2.reason?'（'+j2.reason+'）':'');
+                return localMsg+'\n伺服器測試失敗：HTTP '+r2.status+(j2.reason?'（'+j2.reason+'）':'')+(j2.message?'，伺服器說：'+String(j2.message).slice(0,200):'');
               });
           }
           return localMsg+'\n伺服器測試：bright-handler 是舊版。舊版查不到收件人訂閱、真訊息推不出去，'
             +'請葙葙把新版 edge-fam-push.ts 整份貼進 bright-handler 重新 Deploy，名字不用改。';
         }
-        return localMsg+'\n伺服器測試：HTTP '+r.status+(j.reason?'（'+j.reason+'）':'');
+        return localMsg+'\n伺服器測試：HTTP '+r.status+(j.reason?'（'+j.reason+'）':'')+(j.message?'，伺服器說：'+String(j.message).slice(0,200):'');
       })
       .catch(function(e){return localMsg+'\n伺服器測試連不上：'+(e&&e.message?e.message:e)});
   }).then(function(msg){
