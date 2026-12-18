@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-29">
-<!-- FAM_VERSION:20261217-29 -->
+<meta name="fam-version" content="20261217-30">
+<!-- FAM_VERSION:20261217-30 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -969,6 +969,98 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 .skin-ig .composer{border-top:1px solid #efefef;background:#fff}
 .skin-ig .composer input{border:1px solid #dbdbdb;border-radius:999px;padding:11px 16px}
 .skin-ig .composer .send{background:#0095f6;border-radius:999px;color:#fff}
+/* -30 fix: IG circles/back, WeChat chat match single-L */
+.ig-top{display:grid;grid-template-columns:92px 1fr 40px;align-items:center}
+.ig-top .back,.page-head .back-home{width:auto;height:auto;min-width:0;flex:none;white-space:nowrap;text-align:left;background:transparent;border:0;color:#77809a;font-size:15px;padding:6px 2px;font-family:inherit;border-radius:0}
+.ig-top h1{white-space:nowrap}
+.page-head .back-home{color:#77809a}
+.ig-bub{border-radius:999px}
+.ig-bub::before,.ig-bub::after{content:none!important;display:none!important}
+.ig-ringwrap{display:block;flex:none;flex-shrink:0;aspect-ratio:1/1;overflow:hidden}
+.ig-ringwrap .avatar{width:100%!important;height:100%!important;aspect-ratio:1/1;flex:none;border-radius:50%}
+.ig-note-item{flex:none}
+.ig-empty{grid-column:1/-1;text-align:center;color:#8e8e93;font-size:14px;padding:34px 16px;line-height:1.6;background:#fff}
+.ig-cell-txt{font-size:13px!important;color:#333;padding:10px;text-align:center;line-height:1.45;word-break:break-word}
+.skin-wechat .messages{background:#ededed}
+.skin-wechat .row{align-items:flex-start;gap:8px;margin:10px 0}
+.skin-wechat .row .avatar{width:38px;height:38px;border-radius:6px;flex:none;margin-top:16px;font-size:15px}
+.skin-wechat .row .msgwrap{max-width:min(74vw,340px)}
+.skin-wechat .sender{font-size:11px;color:#8a8a8a;margin:0 2px 3px;white-space:nowrap}
+.skin-wechat .row.me .sender{text-align:right}
+.skin-wechat .bubble{border:0;border-radius:6px;padding:9px 12px;background:#fff;color:#111;box-shadow:none;line-height:1.45;font-size:15.5px}
+.skin-wechat .row.me .bubble{background:#95ec69;color:#111;margin-left:auto}
+.skin-wechat .row:not(.me) .bubble::before{left:-5px;top:12px;border:5px solid transparent;border-right-color:#fff;border-left:0}
+.skin-wechat .row.me .bubble::after{right:-5px;top:12px;border:5px solid transparent;border-left-color:#95ec69;border-right:0}
+.skin-wechat .quote-cap{margin:5px 0 0;padding:4px 10px;border-radius:999px;background:#e7e7e7;color:#666;font-size:12px;max-width:min(72vw,330px)}
+.skin-wechat .row.me .quote-cap{margin-left:auto}
+.skin-wechat .receipt{font-size:11px;color:#8a8a8a;text-align:right;margin-top:3px}
+.skin-wechat .voice-btn{flex-direction:column;align-items:flex-start;gap:5px;min-width:132px;color:#111;padding:1px 0}
+.skin-wechat .voice-btn .play{width:28px;height:28px;background:rgba(120,125,140,.2);color:#111;font-size:11px}
+.skin-wechat .v-bars{display:flex;align-items:center;gap:2px;height:22px}
+.skin-wechat .v-bars i{flex:none;width:2px;background:#333;opacity:.55;border-radius:2px}
+.skin-wechat .v-dur{font-size:14px}
+.skin-wechat .v-trans{border-top:1px solid rgba(0,0,0,.08);padding-top:6px;font-size:14px;line-height:1.45;align-self:stretch}
+.skin-wechat .composer{gap:7px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:#f7f7f7;border-top:1px solid #e3e3e3;align-items:center}
+.skin-wechat .composer input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:0;border-radius:6px;padding:9px 11px;background:#fff;font-size:16px}
+.skin-wechat .composer .mic{width:34px;height:34px;flex:none;border:1.5px solid #111;border-radius:50%;background:transparent;color:#111;display:grid;place-items:center;padding:0}
+.skin-wechat .composer .mic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.skin-wechat .composer .mic.rec{background:#c95f4a;border-color:#c95f4a;color:#fff}
+.skin-wechat .composer .sticker-btn{width:34px;height:34px;flex:none;border:0;background:transparent;color:#111;display:grid;place-items:center;padding:0}
+.skin-wechat .composer .sticker-btn svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.skin-wechat .composer .plus-btn{width:31px;height:31px;flex:none;border:1.6px solid #111;border-radius:50%;background:transparent;color:#111;font-size:23px;font-weight:300;padding:0;line-height:1}
+.skin-wechat .composer .send{height:36px;padding:0 14px;border:0;border-radius:6px;background:#07c160;color:#fff;font-size:15px;font-weight:400}
+.plus-panel.on{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 0;padding:20px 10px calc(16px + env(safe-area-inset-bottom));background:#f7f7f7;border-top:1px solid #e3e3e3}
+.plus-panel button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:#8a8a8a;padding:0;font-size:12px;font-weight:400;border-radius:0}
+.plus-panel .pi{width:58px;height:58px;border-radius:18px;background:#fff;color:#333;display:grid;place-items:center;border:1px solid #e3e3e3;box-sizing:border-box}
+.plus-panel .pi svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ig-stories-row{display:flex;gap:14px;overflow-x:auto;padding:10px 2px 12px;scrollbar-width:none}
+.ig-plus-badge{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#222;color:#fff;font-size:12px;display:grid;place-items:center;font-style:normal;border:2px solid #fff;z-index:2}
+.ig-ringwrap{position:relative}
+.ig-nov{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.ig-nsh{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:10px 22px calc(20px + env(safe-area-inset-bottom));text-align:center;max-height:88vh;overflow-y:auto;box-sizing:border-box}
+.ig-nbar{width:42px;height:5px;border-radius:3px;background:#d9d9de;margin:2px auto 16px}
+.ig-nsh .ig-nav{width:72px;height:72px;margin:0 auto;font-size:28px}
+.ig-ntx{font-size:19px;font-weight:600;color:#111;margin:14px 0 6px;line-height:1.45;word-break:break-word}
+.ig-nmeta{color:#8e8e93;font-size:13.5px;margin-bottom:14px}
+.ig-nsh hr{border:0;border-top:1px solid #efefef;margin:0 0 14px}
+.ig-big{display:block;width:100%;border:0;border-radius:12px;background:#0095f6;color:#fff;font-size:16px;font-weight:700;padding:14px;margin:8px 0}
+.ig-lnk{display:block;width:100%;border:0;background:none;color:#0095f6;font-size:15.5px;font-weight:600;padding:11px}
+.ig-nrep{display:flex;gap:9px;align-items:center;margin-top:10px}
+.ig-nrep input{flex:1;min-width:0;border:1px solid #dbdbdb;border-radius:999px;padding:11px 15px;font-size:15px;outline:none}
+.ig-nrep button{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:#0095f6;color:#fff;font-size:18px}
+.ig-sheet-h{font-size:17px;margin:2px 0 14px;color:#111}
+.ig-nsh textarea{width:100%;box-sizing:border-box;border:1px solid #dbdbdb;border-radius:14px;padding:12px;font-size:15.5px;min-height:74px;font-family:inherit;resize:vertical}
+.ig-file-lbl{display:block;border:1.5px dashed #c7c7cc;border-radius:14px;padding:16px;color:#555;font-size:15px;margin:10px 0;cursor:pointer}
+.ig-sheet-row{display:flex;gap:10px;margin-top:14px}
+.ig-sheet-row button{flex:1;border:0;border-radius:12px;padding:13px;font-size:15.5px;font-weight:700;background:#efefef;color:#111}
+.ig-sheet-row button.pri{background:#0095f6;color:#fff}
+.ig-sheet-note{color:#8e8e93;font-size:13px;min-height:18px;margin-top:8px}
+.ig-menu-item{display:block;width:100%;text-align:left;border:0;background:none;padding:15px 4px;font-size:16px;color:#111;border-bottom:1px solid #f0f0f0}
+.ig-story-view{position:fixed;inset:0;z-index:96;background:#000;display:flex;flex-direction:column;color:#fff}
+.ig-bars{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;display:flex;gap:4px;z-index:3}
+.ig-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.ig-bars i.on{background:#fff}
+.ig-shead{position:absolute;top:calc(env(safe-area-inset-top) + 20px);left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:3}
+.ig-shead .avatar{width:34px;height:34px;font-size:14px}
+.ig-shead small{opacity:.8}
+.ig-shead button{margin-left:auto;border:0;background:none;color:#fff;font-size:21px}
+.ig-stage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.ig-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.ig-stext{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);font-size:26px;text-align:center;line-height:1.5;word-break:break-word;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.ig-sfoot{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));font-size:13px;color:#ccc}
+.ig-sfoot input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:999px;padding:11px 15px;font-size:15px;outline:none}
+.ig-sfoot button{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:#0095f6;color:#fff;font-size:18px}
+.ig-act{border:0;background:none;font-size:16px;padding:4px 8px 4px 0;color:#111}
+.ig-del{color:#8e8e93;font-size:13.5px;float:right}
+.ig-cm{font-size:14px;margin:5px 0;line-height:1.45}
+.ig-edit label{display:block;text-align:left;font-size:13.5px;color:#555;margin:14px 0}
+.ig-edit input,.ig-edit textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #dbdbdb;border-radius:12px;padding:12px;font-size:16px;margin-top:6px;font-family:inherit}
+.ig-edit-av{display:flex;align-items:center;gap:14px;border:0;background:none;font-size:15px;font-weight:600;color:#0095f6;padding:6px 0}
+.ig-edit-av .avatar{width:64px;height:64px;font-size:24px}
+.ig-notif .n-thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
+.ig-notif .n-thumb{padding:0;overflow:hidden}
+
+
 /* 備忘錄資料夾 */
 .notes-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#f2f2f7}
 .notes-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 4px}
@@ -999,7 +1091,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-29';
+const FAM_VERSION='20261217-30';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -1422,7 +1514,7 @@ function loadSummaries(){
     ['wechat','moru','ig','imessage'].forEach(function(channel){
       myRooms().forEach(function(room){
         var inRoom=msgs.filter(function(m){
-          return m.room===room&&((withChannel?m.channel:'wechat')===channel);
+          return m.room===room&&((withChannel?m.channel:'wechat')===channel)&&String(m.body||'').indexOf('__IG1__')!==0;
         });
         var last=inRoom[0]||null;
         var readId=state.reads[sumKey(channel,room)]||0;
@@ -2226,7 +2318,7 @@ function showList(channel){
       +'<h1>微信</h1><button class="wx-plus" id="wxPlus" aria-label="通訊錄">＋</button></div>'
       +'<div class="wx-scroll"><div class="wx-search"><input id="wxSearch" type="search" placeholder="🔍 搜索" autocomplete="off"></div>'
     :'<div class="chat-skin skin-'+channel+' list-'+channel+'">'
-    +'<div class="page-head"><button class="back" id="btnDesktop">‹ 主屏幕</button>'
+    +'<div class="page-head"><button class="back back-home" id="btnDesktop">‹ 主屏幕</button>'
     +'<div style="flex:1;text-align:center"><h1>'+esc(meta.name)+'</h1></div><span style="width:64px"></span></div>'
     +'<div class="rooms"><div class="list-hint">選擇家人開始 '+esc(meta.name)+'</div>';
   rooms.forEach(function(room){
@@ -2268,14 +2360,22 @@ function igTabBar(active){
 }
 function igShell(tab,body){
   return '<div class="ig-wrap skin-ig"><div class="ig-top">'
-    +'<button class="back" id="btnDesktop">‹ 主屏幕</button><h1>Instagram</h1>'
+    +'<button class="back back-home" id="btnDesktop">‹ 主屏幕</button><h1>Instagram</h1>'
     +'<button class="ig-plus" id="igPlus" aria-label="新訊息">＋</button></div>'
     +'<div class="ig-scroll">'+body+'</div>'+igTabBar(tab)+'</div>';
 }
 function bindIg(tab){
   document.getElementById('btnDesktop').onclick=function(){showDesktop()};
   var plus=document.getElementById('igPlus');
-  if(plus)plus.onclick=function(){showIg('dm')};
+  if(plus)plus.onclick=function(){
+    var ov=igSheet('<h3 class="ig-sheet-h">新增</h3>'
+      +'<button class="ig-menu-item" id="igMenuPost">📷 發布貼文（必須有圖片）</button>'
+      +'<button class="ig-menu-item" id="igMenuStory">◎ 發布限時動態</button>'
+      +'<button class="ig-menu-item" id="igMenuNote">📝 發布便利貼</button>');
+    document.getElementById('igMenuPost').onclick=function(){igCloseSheet();igPostCompose()};
+    document.getElementById('igMenuStory').onclick=function(){igCloseSheet();igStoryCompose()};
+    document.getElementById('igMenuNote').onclick=function(){igCloseSheet();igNoteCompose()};
+  };
   Array.prototype.forEach.call(document.querySelectorAll('[data-igtab]'),function(el){
     el.onclick=function(){showIg(el.getAttribute('data-igtab'))};
   });
@@ -2307,12 +2407,347 @@ function bindIgStories(){
     };
   });
 }
+
+/* IG 資料：走既有 fam_messages 同步通道（kind=system + __IG1__ 標記），不用新 SQL；
+   聊天/摘要會過濾掉這些標記訊息。離線時本機快取降級。 */
+var IG_MARK='__IG1__';
+function igCache(){try{return JSON.parse(localStorage.getItem('fam_ig_cache_v1')||'[]')||[]}catch(e){return[]}}
+function igSaveCache(list){try{localStorage.setItem('fam_ig_cache_v1',JSON.stringify(list.slice(0,300)))}catch(e){}}
+function igParse(m){
+  if(!m||m.kind!=='system'||String(m.body||'').indexOf(IG_MARK)!==0)return null;
+  try{var d=JSON.parse(String(m.body).slice(IG_MARK.length));d._mid=m.id;d._sender=m.sender;d._at=m.created_at;return d}catch(e){return null}
+}
+function igFetchData(){
+  var local=igCache();
+  return api('/rest/v1/fam_messages?select=id,sender,kind,body,created_at&room=eq.family'
+    +(state.channelReady?'&channel=eq.ig':'')+'&kind=eq.system&order=id.desc&limit=300')
+  .then(function(r){
+    var remote=[];
+    if(r.status===200&&Array.isArray(r.json))r.json.forEach(function(m){var d=igParse(m);if(d)remote.push(d)});
+    var seen={},out=[];
+    remote.concat(local).forEach(function(d){if(d&&d.id&&!seen[d.id]){seen[d.id]=1;out.push(d)}});
+    out.sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+    igSaveCache(out);state.igData=out;return out;
+  }).catch(function(){state.igData=local;return local});
+}
+function igEmit(d){
+  d.id=d.id||('ig'+Date.now()+Math.floor(Math.random()*1e6));d.ts=d.ts||Date.now();
+  d._sender=state.session.user_id;
+  var list=state.igData||igCache();list.unshift(d);state.igData=list;igSaveCache(list);
+  var body={room:'family',sender:state.session.user_id,kind:'system',body:IG_MARK+JSON.stringify(d)};
+  if(state.channelReady)body.channel='ig';
+  return api('/rest/v1/fam_messages',{method:'POST',prefer:'return=representation',body:body})
+    .then(function(r){
+      if(r.status!==200&&r.status!==201)throw new Error('ig-'+r.status);
+      return d;
+    }).catch(function(){famCopyToast('先存在這台，網路好了家人就看得到');return d});
+}
+function igRoleOf(d){return senderRole(d._sender)||(d._sender===state.session.user_id?myRole():null)}
+function igEvents(t){return (state.igData||[]).filter(function(d){return d.t===t})}
+function igDeletedIds(t){var s={};igEvents(t).forEach(function(d){s[d.target]=1});return s}
+function igPostsAll(){
+  var del=igDeletedIds('delpost');
+  return igEvents('post').filter(function(p){return !del[p.id]});
+}
+function igStoriesOf(role){
+  var cut=Date.now()-864e5;
+  return igEvents('story').filter(function(d){return igRoleOf(d)===role&&d.ts>cut})
+    .sort(function(a,b){return a.ts-b.ts});
+}
+function igNoteOf(role){
+  var cut=Date.now()-864e5,del=igDeletedIds('delnote');
+  var list=igEvents('note').filter(function(d){return igRoleOf(d)===role&&d.ts>cut&&!del[d.id]});
+  return list[0]||null;
+}
+function igBioOf(role){
+  var list=igEvents('bio').filter(function(d){return igRoleOf(d)===role});
+  return list.length?list[0].text:'我們一家人的小屋 ⌂';
+}
+function igLikesOf(postId){
+  var latest={};
+  igEvents('like').filter(function(d){return d.postId===postId})
+    .sort(function(a,b){return a.ts-b.ts})
+    .forEach(function(d){latest[d._sender]=d.on});
+  return Object.keys(latest).filter(function(u){return latest[u]});
+}
+function igCommentsOf(postId){
+  return igEvents('comment').filter(function(d){return d.postId===postId})
+    .sort(function(a,b){return a.ts-b.ts});
+}
+function igAgo(ts){var m=Math.floor((Date.now()-ts)/6e4);return m<1?'剛剛':m<60?m+' 分鐘':Math.floor(m/60)+' 小時'}
+function igSheet(html){
+  igCloseSheet();
+  var ov=document.createElement('div');ov.className='ig-nov';ov.id='igSheet';
+  ov.innerHTML='<div class="ig-nsh"><div class="ig-nbar"></div>'+html+'</div>';
+  ov.onclick=function(e){if(e.target===ov)igCloseSheet()};
+  document.body.appendChild(ov);return ov;
+}
+function igCloseSheet(){var o=document.getElementById('igSheet');if(o)o.remove()}
+function igSendDm(role,text){
+  var room=pairRoom(role);
+  var body={room:room,sender:state.session.user_id,kind:'text',body:text};
+  if(state.channelReady)body.channel='ig';
+  return api('/rest/v1/fam_messages',{method:'POST',prefer:'return=representation',body:body})
+    .then(function(){notifyPush(room,'ig',text)});
+}
+function igNoteSheet(role){
+  var n=igNoteOf(role),me=role===myRole();
+  if(!n){if(me)igNoteCompose();return}
+  var ov=igSheet(avatarHtml(role)
+    +'<div class="ig-ntx">'+esc(n.text)+'</div>'
+    +'<div class="ig-nmeta">'+(me?'已與家人分享 · '+igAgo(n.ts):esc(nameOf(role))+' · '+igAgo(n.ts))+'</div><hr>'
+    +(me?'<button class="ig-big" id="igNoteNew">留下新便利貼</button>'
+        +'<button class="ig-lnk" id="igNoteDel">刪除便利貼</button>'
+      :'<div class="ig-nrep"><input id="igNoteReply" placeholder="回覆 '+esc(nameOf(role))+' 的便利貼…">'
+        +'<button id="igNoteSend" aria-label="傳送">↑</button></div>'));
+  ov.querySelector('.avatar').classList.add('ig-nav');
+  if(me){
+    document.getElementById('igNoteNew').onclick=function(){igCloseSheet();igNoteCompose()};
+    document.getElementById('igNoteDel').onclick=function(){
+      if(!confirm('確定刪除這條便利貼？'))return;
+      igEmit({t:'delnote',target:n.id}).then(function(){igCloseSheet();showIg(state.igTab||'dm')});
+    };
+  }else{
+    var send=function(){
+      var inp=document.getElementById('igNoteReply'),t=inp.value.trim();if(!t)return;
+      igSendDm(role,'回覆你的便利貼「'+n.text+'」：'+t).then(function(){
+        igCloseSheet();famCopyToast('已回覆，內容已傳到私信');
+      });
+    };
+    document.getElementById('igNoteSend').onclick=send;
+    document.getElementById('igNoteReply').onkeydown=function(e){if(e.key==='Enter')send()};
+  }
+}
+function igNoteCompose(){
+  var ov=igSheet('<h3 class="ig-sheet-h">便利貼 · 我</h3>'
+    +'<textarea id="igNoteText" maxlength="60" placeholder="便利貼內容"></textarea>'
+    +'<div class="ig-sheet-row"><button id="igNoteCancel">取消</button>'
+    +'<button class="pri" id="igNoteShare">分享</button></div>');
+  var cur=igNoteOf(myRole());
+  if(cur)document.getElementById('igNoteText').value=cur.text;
+  document.getElementById('igNoteCancel').onclick=igCloseSheet;
+  document.getElementById('igNoteShare').onclick=function(){
+    var t=document.getElementById('igNoteText').value.trim();
+    if(!t){famCopyToast('請輸入便利貼內容');return}
+    igEmit({t:'note',text:t}).then(function(){igCloseSheet();famCopyToast('便利貼已發布');showIg(state.igTab||'dm')});
+  };
+}
+function igStoryCompose(){
+  var ov=igSheet('<h3 class="ig-sheet-h">限時動態</h3>'
+    +'<textarea id="igStoryText" maxlength="120" placeholder="寫點什麼…（可只發文字）"></textarea>'
+    +'<label class="ig-file-lbl">選圖片<input id="igStoryImg" type="file" accept="image/*" style="display:none"></label>'
+    +'<div class="ig-sheet-note" id="igStoryMsg"></div>'
+    +'<div class="ig-sheet-row"><button id="igStoryCancel">取消</button>'
+    +'<button class="pri" id="igStoryShare">分享到限時動態</button></div>');
+  document.getElementById('igStoryCancel').onclick=igCloseSheet;
+  document.getElementById('igStoryShare').onclick=function(){
+    var t=document.getElementById('igStoryText').value.trim();
+    var f=document.getElementById('igStoryImg').files[0];
+    if(!t&&!f){famCopyToast('寫點什麼或選張圖片');return}
+    var msg=document.getElementById('igStoryMsg');msg.textContent='發布中…';
+    var job=f?uploadFamilyImages([f],'ig-story'):Promise.resolve([]);
+    job.then(function(paths){
+      return igEmit({t:'story',text:t,img:paths[0]||''});
+    }).then(function(){igCloseSheet();famCopyToast('限時動態已發布');showIg('home')})
+      .catch(function(){msg.textContent='沒發出去，檢查網路再試一次'});
+  };
+}
+function igStoryViewer(role){
+  var list=igStoriesOf(role);
+  if(!list.length){famCopyToast(nameOf(role)+'還沒發限時動態');return}
+  var idx=0,timer=null;
+  var ov=document.createElement('div');ov.className='ig-story-view';ov.id='igStoryView';
+  document.body.appendChild(ov);
+  function close(){if(timer)clearTimeout(timer);ov.remove()}
+  function draw(){
+    var s=list[idx];
+    ov.innerHTML='<div class="ig-bars">'+list.map(function(_,i){
+        return '<i class="'+(i<=idx?'on':'')+'"></i>'}).join('')+'</div>'
+      +'<div class="ig-shead">'+avatarHtml(role)+'<b>'+esc(nameOf(role))+'</b><small>'+igAgo(s.ts)+'</small>'
+      +'<button id="igStoryClose" aria-label="關閉">✕</button></div>'
+      +'<div class="ig-stage">'
+      +(s.img?'<img data-sticker-path="'+esc(s.img)+'" src="'+esc(state.stickerUrls[s.img]||'')+'" alt="限時動態">':'')
+      +(s.text?'<div class="ig-stext">'+esc(s.text)+'</div>':'')+'</div>'
+      +(role!==myRole()
+        ?'<div class="ig-sfoot"><input id="igStoryReply" placeholder="回覆 '+esc(nameOf(role))+'…">'
+          +'<button id="igStorySend">↑</button></div>'
+        :'<div class="ig-sfoot"><span>24 小時後消失</span></div>');
+    signStickerImgs(ov);
+    document.getElementById('igStoryClose').onclick=close;
+    ov.querySelector('.ig-stage').onclick=function(){
+      idx++;if(idx>=list.length)close();else draw();
+    };
+    var sendBtn=document.getElementById('igStorySend');
+    if(sendBtn)sendBtn.onclick=function(){
+      var t=document.getElementById('igStoryReply').value.trim();if(!t)return;
+      igSendDm(role,'回覆你的限時動態：'+t).then(function(){close();famCopyToast('已回覆，內容已傳到私信')});
+    };
+    if(timer)clearTimeout(timer);
+    timer=setTimeout(function(){idx++;if(idx>=list.length)close();else draw()},5000);
+  }
+  draw();
+}
+function igPostCompose(){
+  var ov=igSheet('<h3 class="ig-sheet-h">發布貼文</h3>'
+    +'<label class="ig-file-lbl">選圖片（貼文必須有圖片）<input id="igPostImg" type="file" accept="image/*" style="display:none"></label>'
+    +'<textarea id="igPostText" maxlength="300" placeholder="寫點說明…"></textarea>'
+    +'<div class="ig-sheet-note" id="igPostMsg"></div>'
+    +'<div class="ig-sheet-row"><button id="igPostCancel">取消</button>'
+    +'<button class="pri" id="igPostShare">分享</button></div>');
+  document.getElementById('igPostCancel').onclick=igCloseSheet;
+  document.getElementById('igPostShare').onclick=function(){
+    var f=document.getElementById('igPostImg').files[0];
+    var t=document.getElementById('igPostText').value.trim();
+    if(!f){famCopyToast('貼文必須有圖片，先選一張吧');return}
+    var msg=document.getElementById('igPostMsg');msg.textContent='發布中…';
+    uploadFamilyImages([f],'ig-post').then(function(paths){
+      return igEmit({t:'post',text:t,img:paths[0]||''});
+    }).then(function(){igCloseSheet();famCopyToast('貼文已發布');showIg('home')})
+      .catch(function(){msg.textContent='沒發出去，檢查網路再試一次'});
+  };
+}
+function igPostHtml(p){
+  var role=igRoleOf(p),likes=igLikesOf(p.id),comments=igCommentsOf(p.id);
+  var liked=likes.indexOf(state.session.user_id)>=0;
+  return '<div class="ig-post" data-igpost="'+esc(p.id)+'">'
+    +'<div class="ig-ph">'+avatarHtml(role)+'<div><b>'+esc(nameOf(role))+'</b>'
+    +'<span>'+igAgo(p.ts)+'</span></div></div>'
+    +(p.img?'<div class="ig-pimg"><img data-sticker-path="'+esc(p.img)+'" src="'+esc(state.stickerUrls[p.img]||'')+'" alt="貼文圖片"></div>':'')
+    +'<div class="ig-pf"><button class="ig-act" data-iglike="'+esc(p.id)+'">'+(liked?'♥':'♡')+' '+likes.length+'</button>'
+    +'<button class="ig-act" data-igcomments="'+esc(p.id)+'">💬 '+comments.length+'</button>'
+    +(role===myRole()?'<button class="ig-act ig-del" data-igdelpost="'+esc(p.id)+'">刪除</button>':'')
+    +(p.text?'<div><b>'+esc(nameOf(role))+'</b> '+esc(p.text)+'</div>':'')
+    +'<div class="ig-comments" id="igCm-'+esc(p.id)+'" style="display:none"></div>'
+    +'</div></div>';
+}
+function bindIgPosts(root){
+  Array.prototype.forEach.call(root.querySelectorAll('[data-iglike]'),function(btn){
+    btn.onclick=function(){
+      var id=btn.getAttribute('data-iglike');
+      var on=igLikesOf(id).indexOf(state.session.user_id)<0;
+      igEmit({t:'like',postId:id,on:on}).then(function(){showIg(state.igTab||'home')});
+    };
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-igdelpost]'),function(btn){
+    btn.onclick=function(){
+      if(!confirm('刪除這則貼文？'))return;
+      igEmit({t:'delpost',target:btn.getAttribute('data-igdelpost')})
+        .then(function(){showIg(state.igTab||'home')});
+    };
+  });
+  Array.prototype.forEach.call(root.querySelectorAll('[data-igcomments]'),function(btn){
+    btn.onclick=function(){
+      var id=btn.getAttribute('data-igcomments');
+      var box=document.getElementById('igCm-'+id);if(!box)return;
+      if(box.style.display!=='none'){box.style.display='none';return}
+      var list=igCommentsOf(id);
+      box.innerHTML=list.map(function(c){
+          var r=igRoleOf(c);
+          return '<div class="ig-cm"><b>'+esc(nameOf(r))+'</b> '+esc(c.text)+'</div>';
+        }).join('')
+        +'<div class="ig-nrep"><input placeholder="留言…" id="igCmIn-'+esc(id)+'">'
+        +'<button id="igCmSend-'+esc(id)+'">↑</button></div>';
+      box.style.display='block';
+      document.getElementById('igCmSend-'+id).onclick=function(){
+        var t=document.getElementById('igCmIn-'+id).value.trim();if(!t)return;
+        igEmit({t:'comment',postId:id,text:t}).then(function(){showIg(state.igTab||'home')});
+      };
+    };
+  });
+  signStickerImgs(root);
+}
+function igStoriesRowHtml(){
+  var roles=[myRole()].concat(Object.keys(ROLE_NAME).filter(function(r){return r!==myRole()}));
+  return '<div class="ig-stories-row">'+roles.map(function(role){
+    var has=igStoriesOf(role).length>0,me=role===myRole();
+    return '<button class="ig-note-item" data-igstory="'+role+'">'
+      +'<span class="ig-ringwrap'+(has?'':' plain')+'">'+avatarHtml(role)
+      +(me?'<i class="ig-plus-badge" data-igstory-add="1">＋</i>':'')+'</span>'
+      +'<div class="ig-nm">'+(me?'限時動態':esc(nameOf(role)))+'</div></button>';
+  }).join('')+'</div>';
+}
+function igNotesRowHtml(){
+  var roles=[myRole()].concat(Object.keys(ROLE_NAME).filter(function(r){return r!==myRole()}));
+  return '<div class="ig-notes-row">'+roles.map(function(role){
+    var n=igNoteOf(role),me=role===myRole();
+    return '<button class="ig-note-item" data-ignote="'+role+'">'
+      +(n?'<span class="ig-bub">'+esc(n.text)+'</span>'
+         :(me?'<span class="ig-bub empty">你的便利貼</span>':''))
+      +'<span class="ig-ringwrap'+(igStoriesOf(role).length?'':' plain')+'">'+avatarHtml(role)+'</span>'
+      +'<div class="ig-nm">'+(me?'你':esc(nameOf(role)))+'</div></button>';
+  }).join('')+'</div>';
+}
+function bindIgStories(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-igstory]'),function(el){
+    el.onclick=function(e){
+      var role=el.getAttribute('data-igstory');
+      if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-igstory-add')){igStoryCompose();return}
+      if(igStoriesOf(role).length)igStoryViewer(role);
+      else if(role===myRole())igStoryCompose();
+      else famCopyToast(nameOf(role)+'還沒發限時動態');
+    };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ignote]'),function(el){
+    el.onclick=function(){
+      var role=el.getAttribute('data-ignote');
+      if(igNoteOf(role)||role===myRole())igNoteSheet(role);
+      else if(state.members[role])openRoom(pairRoom(role),'ig');
+      else famCopyToast(nameOf(role)+'還沒加入小屋');
+    };
+  });
+}
+function igEditProfile(){
+  var me=myRole();
+  app.innerHTML=igShell('me',
+    '<div class="ig-edit">'
+    +'<button class="ig-edit-av" id="igEditAv">'+avatarHtml(me)+'<span>更換頭像</span></button>'
+    +'<input id="igAvInput" type="file" accept="image/*" style="display:none">'
+    +'<div class="ig-sheet-note" id="avatarMsg"></div>'
+    +'<label>名字<input id="igNameInput" maxlength="20" value="'+esc(nameOf(me))+'"></label>'
+    +'<label>簡介<textarea id="igBioInput" maxlength="80">'+esc(igBioOf(me))+'</textarea></label>'
+    +'<div class="ig-sheet-note" id="igEditMsg"></div>'
+    +'<button class="ig-big" id="igEditSave">儲存</button>'
+    +'<button class="ig-lnk" id="igEditBack">返回個人檔案</button></div>');
+  bindIg('me');
+  document.getElementById('igEditAv').onclick=function(){document.getElementById('igAvInput').click()};
+  document.getElementById('igAvInput').onchange=function(){
+    if(this.files[0])uploadAvatar(this.files[0]);
+  };
+  document.getElementById('igEditBack').onclick=function(){showIg('me')};
+  document.getElementById('igEditSave').onclick=function(){
+    var name=document.getElementById('igNameInput').value.trim();
+    var bio=document.getElementById('igBioInput').value.trim();
+    var msg=document.getElementById('igEditMsg');msg.textContent='儲存中…';
+    var jobs=[];
+    if(name&&name!==nameOf(me)){
+      jobs.push(api('/rest/v1/fam_members?user_id=eq.'+encodeURIComponent(state.session.user_id),
+        {method:'PATCH',prefer:'return=representation',body:{display_name:name}})
+        .then(function(r){
+          if(r.status===200&&Array.isArray(r.json)&&r.json.length){
+            if(state.member)state.member.display_name=name;
+            if(state.members[me])state.members[me].display_name=name;
+          }else{
+            try{localStorage.setItem('fam_my_name_local',name)}catch(e){}
+          }
+        }).catch(function(){try{localStorage.setItem('fam_my_name_local',name)}catch(e){}}));
+    }
+    if(bio!==igBioOf(me))jobs.push(igEmit({t:'bio',text:bio}));
+    Promise.all(jobs).then(function(){famCopyToast('已儲存');showIg('me')});
+  };
+}
 function showIg(tab){
-  tab=tab||'dm';state.channel='ig';state.room=null;stopPolling();
+  tab=tab||'dm';state.channel='ig';state.room=null;state.igTab=tab;stopPolling();
   state.view=tab==='dm'?'list':'ig';
+  igFetchData().then(function(){
+    if(state.channel!=='ig'||state.igTab!==tab)return;
+    renderIgTab(tab);
+  });
+  renderIgTab(tab);
+}
+function renderIgTab(tab){
   if(tab==='dm'){
     var rooms=myRooms();
-    var html=igStoriesHtml('我們一家');
+    var html=igNotesRowHtml();
     rooms.forEach(function(room){
       var av=roomAvatar(room),sum=state.summaries[sumKey('ig',room)]||{};
       html+='<button class="ig-conv" data-room="'+room+'">'
@@ -2332,95 +2767,74 @@ function showIg(tab){
     return;
   }
   if(tab==='notify'){
-    var now=Date.now(),week=[],earlier=[];
-    myRooms().forEach(function(room){
-      var sum=state.summaries[sumKey('ig',room)]||{};
-      if(!sum.last)return;
-      var item={room:room,sum:sum};
-      if(now-new Date(sum.last.created_at).getTime()<7*864e5)week.push(item);else earlier.push(item);
+    var myPosts={};igPostsAll().forEach(function(p){if(igRoleOf(p)===myRole())myPosts[p.id]=p});
+    var items=[];
+    igEvents('like').forEach(function(d){
+      if(d.on&&myPosts[d.postId]&&d._sender!==state.session.user_id)
+        items.push({ts:d.ts,role:igRoleOf(d),text:'說你的貼文讚',post:myPosts[d.postId]});
     });
+    igEvents('comment').forEach(function(d){
+      if(myPosts[d.postId]&&d._sender!==state.session.user_id)
+        items.push({ts:d.ts,role:igRoleOf(d),text:'回覆了你的貼文：'+d.text,post:myPosts[d.postId]});
+    });
+    items.sort(function(a,b){return b.ts-a.ts});
+    var now=Date.now();
     function notifHtml(list){
       if(!list.length)return '<div class="ig-notif-card"><div class="ig-notif"><div class="n-mid">這段時間還沒有新動靜</div></div></div>';
       return '<div class="ig-notif-card">'+list.map(function(it){
-        var av=roomAvatar(it.room),m=it.sum.last;
-        var days=Math.max(0,Math.floor((now-new Date(m.created_at).getTime())/864e5));
-        var when=days===0?'今天':days+' 天';
-        var thumb=m.kind==='image'||m.kind==='sticker'?'🖼':m.kind==='voice'?'🎙':m.kind==='money'?'🧧':'💬';
-        return '<button class="ig-notif" data-room="'+it.room+'"><span class="n-av">'
-          +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
-          +'<span class="n-badge" style="background:'+(it.sum.unread?'#0095f6':'#ff3040')+'">'+(it.sum.unread?'💬':'♥')+'</span></span>'
-          +'<span class="n-mid"><b>'+esc(roomTitle(it.room))+'</b> '
-          +(it.sum.unread?'傳了新訊息給你':'你們聊過：'+esc(previewText(m)))
-          +' <span class="n-when">'+when+'</span></span>'
-          +'<span class="n-thumb" style="background:linear-gradient(145deg,#f2b8c6,#a83bd8)">'+thumb+'</span></button>';
+        var days=Math.floor((now-it.ts)/864e5);
+        return '<div class="ig-notif"><span class="n-av">'+avatarHtml(it.role)
+          +'<span class="n-badge" style="background:#ff3040">♥</span></span>'
+          +'<span class="n-mid"><b>'+esc(nameOf(it.role))+'</b> '+esc(it.text)
+          +' <span class="n-when">'+(days===0?'今天':days+' 天')+'</span></span>'
+          +(it.post.img?'<span class="n-thumb"><img data-sticker-path="'+esc(it.post.img)+'" src="'+esc(state.stickerUrls[it.post.img]||'')+'" alt=""></span>':'')
+          +'</div>';
       }).join('')+'</div>';
     }
-    app.innerHTML=igShell('notify','<div class="ig-sec">本週</div>'+notifHtml(week)
-      +'<div class="ig-sec">更早</div>'+notifHtml(earlier));
-    bindIg('notify');return;
+    app.innerHTML=igShell('notify','<div class="ig-sec">本週</div>'
+      +notifHtml(items.filter(function(i){return now-i.ts<7*864e5}))
+      +'<div class="ig-sec">更早</div>'
+      +notifHtml(items.filter(function(i){return now-i.ts>=7*864e5})));
+    bindIg('notify');signStickerImgs(app);return;
   }
   if(tab==='me'){
     var me=myRole();
+    var mine=igPostsAll().filter(function(p){return igRoleOf(p)===me});
     app.innerHTML=igShell('me',
       '<div class="ig-prof-name">'+esc(nameOf(me))+' ⌄</div>'
       +'<div class="ig-prof-head"><span class="ig-ringwrap plain">'+avatarHtml(me)+'</span>'
-      +'<div class="ig-stats"><div><b id="igPostCount">–</b><span>貼文</span></div>'
+      +'<div class="ig-stats"><div><b id="igPostCount">'+mine.length+'</b><span>貼文</span></div>'
       +'<div><b>3</b><span>位家人</span></div><div><b>3</b><span>追蹤中</span></div></div></div>'
-      +'<div class="ig-bio"><b>'+esc(nameOf(me))+'</b>我們一家人的小屋 ⌂</div>'
+      +'<div class="ig-bio"><b>'+esc(nameOf(me))+'</b>'+esc(igBioOf(me))+'</div>'
       +'<div class="ig-prof-btns"><button id="igEdit">編輯個人檔案</button>'
       +'<button id="igShare">分享個人檔案</button></div>'
       +'<div class="ig-highlights">'
       +'<button class="ig-hl" id="igHlNew"><span class="hl-c">＋</span>新增</button>'
       +'<button class="ig-hl" id="igHlDaily"><span class="hl-c">⌂</span>日常</button></div>'
-      +'<div class="ig-grid" id="igGrid"><div class="ig-cell">⌂</div><div class="ig-cell">♥</div><div class="ig-cell">✿</div></div>');
-    bindIg('me');
-    document.getElementById('igEdit').onclick=function(){showSettings(function(){showIg('me')},'Instagram')};
+      +'<div class="ig-grid" id="igGrid">'
+      +(mine.length?mine.map(function(p){
+          return p.img?'<div class="ig-cell"><img data-sticker-path="'+esc(p.img)+'" src="'+esc(state.stickerUrls[p.img]||'')+'" alt="貼文"></div>'
+            :'<div class="ig-cell ig-cell-txt">'+esc(p.text)+'</div>';
+        }).join('')
+        :'<div class="ig-empty">還沒有貼文<br>點右上角「＋」發布第一條吧</div>')
+      +'</div>');
+    bindIg('me');signStickerImgs(app);
+    document.getElementById('igEdit').onclick=igEditProfile;
     document.getElementById('igShare').onclick=function(){
       var url=location.href.split('?')[0];
       if(navigator.share)navigator.share({title:'葙葙小屋',url:url}).catch(function(){});
       else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){famCopyToast('連結已複製')});
     };
-    document.getElementById('igHlNew').onclick=function(){showMoments(function(){showIg('me')})};
-    document.getElementById('igHlDaily').onclick=function(){showAlbum()};
-    api('/rest/v1/fam_moments?select=id,image_paths&order=id.desc&limit=30').then(function(r){
-      if(state.view!=='ig')return;
-      var pc=document.getElementById('igPostCount'),grid=document.getElementById('igGrid');
-      if(r.status!==200||!Array.isArray(r.json)){if(pc)pc.textContent='0';return}
-      if(pc)pc.textContent=r.json.length;
-      var paths=[];
-      r.json.forEach(function(m){try{(JSON.parse(m.image_paths||'[]')).forEach(function(p){paths.push(p)})}catch(e){}});
-      if(grid&&paths.length){
-        grid.innerHTML=paths.slice(0,9).map(function(p){
-          return '<div class="ig-cell"><img data-sticker-path="'+esc(p)+'" alt="照片" src="'+esc(state.stickerUrls[p]||'')+'"></div>';
-        }).join('');
-        signStickerImgs(grid);
-      }
-    }).catch(function(){});
+    document.getElementById('igHlNew').onclick=igStoryCompose;
+    document.getElementById('igHlDaily').onclick=function(){showIg('home')};
     return;
   }
   /* home */
-  app.innerHTML=igShell('home',igStoriesHtml('限時動態')
-    +'<button class="ig-prof-btns" style="width:100%" id="igNewPost"><span style="flex:1;border:0;background:#efefef;border-radius:999px;padding:11px;font-size:14.5px;font-weight:600">✦ 分享今天的事</span></button>'
-    +'<div id="igFeed" style="margin-top:14px"><div class="notice">載入中…</div></div>');
-  bindIg('home');bindIgStories();
-  document.getElementById('igNewPost').onclick=function(){showMoments(function(){showIg('home')})};
-  api('/rest/v1/fam_moments?select=id,author,body,image_paths,created_at&order=id.desc&limit=20').then(function(r){
-    if(state.view!=='ig')return;
-    var feed=document.getElementById('igFeed');if(!feed)return;
-    if(r.status!==200||!Array.isArray(r.json)||!r.json.length){
-      feed.innerHTML='<div class="ig-post"><div class="ig-pimg">⌂</div>'
-        +'<div class="ig-pf">家人發的日常會出現在這裡，先去分享第一條吧。</div></div>';return;
-    }
-    feed.innerHTML=r.json.map(function(m){
-      var paths=[];try{paths=JSON.parse(m.image_paths||'[]')}catch(e){}
-      return '<div class="ig-post"><div class="ig-ph">'+avatarOfUid(m.author)
-        +'<div><b>'+esc(roleNameOfUid(m.author))+'</b><span>'+fmtTime(m.created_at)+'</span></div></div>'
-        +(paths.length?'<div class="ig-pimg"><img data-sticker-path="'+esc(paths[0])+'" alt="照片" src="'+esc(state.stickerUrls[paths[0]]||'')+'"></div>':'')
-        +(m.body?'<div class="ig-pf"><b>'+esc(roleNameOfUid(m.author))+'</b> '+esc(m.body)+'</div>':'')
-        +'</div>';
-    }).join('');
-    signStickerImgs(feed);
-  }).catch(function(){});
+  var posts=igPostsAll();
+  app.innerHTML=igShell('home',igStoriesRowHtml()
+    +(posts.length?posts.map(igPostHtml).join('')
+      :'<div class="ig-post"><div class="ig-pf" style="text-align:center;color:#8e8e93;padding:28px 16px">還沒有貼文，點右上角「＋」發布（貼文必須有圖片）</div></div>'));
+  bindIg('home');bindIgStories();bindIgPosts(app);
 }
 
 /* ---------- 聊天室 ---------- */
@@ -2538,20 +2952,24 @@ function openRoom(room,channel){
     +'<div class="messages" id="msgBox"><div class="empty">載入中…</div></div>'
     +'<div class="rec-bar" id="recBar">正在錄音…再按一次麥克風送出</div>'
     +'<div class="plus-panel" id="plusPanel">'
-    +'<button id="btnImage">🖼 圖片</button>'
-    +'<button class="pp-rp" id="btnRedPacket">🧧 紅包</button>'
-    +'<button id="btnTransfer">💸 轉帳</button>'
-    +'<button id="btnWallet2">👛 仿錢包</button></div>'
+    +'<button id="btnImage"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 3-2 6 4"/></svg></span>圖片</button>'
+    +'<button id="btnPlusSticker"><span class="pi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"/><circle cx="9" cy="9.5" r=".6" fill="currentColor"/><circle cx="15" cy="9.5" r=".6" fill="currentColor"/></svg></span>表情包</button>'
+    +'<button id="btnTransfer"><span class="pi"><svg viewBox="0 0 24 24"><path d="M4 8h13M14 4l4 4-4 4M20 16H7M10 12l-4 4 4 4"/></svg></span>轉帳</button>'
+    +'<button id="btnRedPacket"><span class="pi"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="10" r="2.4"/></svg></span>紅包</button>'
+    +'<button id="btnWallet2"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></span>仿錢包</button>'
+    +'<button id="btnPlusBg"><span class="pi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l6-5 4 3 3-2 5 4"/></svg></span>聊天背景</button></div>'
     +'<div class="sticker-panel" id="stickerPanel"></div>'
     +'<input id="imgInput" type="file" accept="image/*" multiple style="display:none">'
     +'<div class="quote-bar" id="quoteBar"><span class="q-text" id="quoteText"></span><button id="quoteCancel" aria-label="取消引用">✕</button></div>'
-    +'<div class="composer"><button class="mic" id="btnMic" title="語音">🎙</button>'
+    +'<div class="composer"><button class="mic" id="btnMic" title="語音">'
+    +(channel==='wechat'?'<svg viewBox="0 0 24 24"><path d="M5 10v4M8.5 7.5v9M12 5v14M15.5 7.5v9M19 10v4"/></svg>':'🎙')+'</button>'
     +'<input id="txtInput" type="text" placeholder="'
-    +(channel==='moru'?'message…':channel==='imessage'?'iMessage訊息':channel==='ig'?'傳訊息…':'輸入訊息')
+    +(channel==='moru'?'message…':channel==='imessage'?'iMessage訊息':channel==='ig'?'傳訊息…':'發送訊息…')
     +'" autocomplete="off">'
-    +'<button class="sticker-btn" id="btnSticker" title="表情包">😊</button>'
+    +'<button class="sticker-btn" id="btnSticker" title="表情包">'
+    +(channel==='wechat'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M8 13.5c1 1.9 2.4 2.7 4 2.7s3-.8 4-2.7"/><circle cx="9" cy="9.7" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9.7" r="1.1" fill="currentColor" stroke="none"/></svg>':'😊')+'</button>'
     +'<button class="plus-btn" id="btnPlus" title="更多">＋</button>'
-    +'<button class="send" id="btnSend">'+(channel==='wechat'?'送出':channel==='ig'?'傳送':'↑')+'</button></div></div>';
+    +'<button class="send" id="btnSend">'+(channel==='wechat'?'發送':channel==='ig'?'傳送':'↑')+'</button></div></div>';
   document.getElementById('btnBack').onclick=function(){
     loadSummaries().then(function(){showList(channel)}).catch(function(){showList(channel)});
   };
@@ -2563,6 +2981,16 @@ function openRoom(room,channel){
   document.getElementById('btnRedPacket').onclick=function(){openMoneySheet('redpacket')};
   document.getElementById('btnTransfer').onclick=function(){openMoneySheet('transfer')};
   document.getElementById('btnWallet2').onclick=function(){showWallet(function(){openRoom(room,channel)})};
+  var bps=document.getElementById('btnPlusSticker');
+  if(bps)bps.onclick=function(){document.getElementById('plusPanel').classList.remove('on');
+    var sb=document.getElementById('btnSticker');if(sb)sb.click();};
+  var bpb=document.getElementById('btnPlusBg');
+  if(bpb)bpb.onclick=function(){document.getElementById('plusPanel').classList.remove('on');openChatBgSheet()};
+  if(channel==='wechat'){
+    var ti=document.getElementById('txtInput'),sd=document.getElementById('btnSend'),pl=document.getElementById('btnPlus');
+    var syncSend=function(){var has=!!ti.value.trim();sd.style.display=has?'':'none';pl.style.display=has?'none':''};
+    ti.addEventListener('input',syncSend);syncSend();
+  }
   var dots=document.getElementById('btnWxDots');
   if(dots){dots.onclick=function(){var m=document.getElementById('wxMenu');m.style.display=m.style.display==='none'?'block':'none'};
     document.getElementById('wxMenuBg').onclick=function(){
@@ -2654,6 +3082,7 @@ function renderMessages(scrollBottom){
     var mine=m.sender===state.session.user_id;
     var role=mine?myRole():(senderRole(m.sender)||(ROOMS[state.room].members.filter(function(r){return r!==myRole()})[0]));
     if(m.kind==='system'){
+      if(String(m.body||'').indexOf('__IG1__')===0)return;
       html+='<div class="sys-pill"><span>'+esc(m.body||'')+'</span></div>';
       return;
     }
@@ -2679,8 +3108,13 @@ function renderMessages(scrollBottom){
       inner='<img class="sticker-img" data-sticker-path="'+esc(m.body||'')+'" alt="表情包" src="'+esc(state.stickerUrls[m.body]||'')+'">';
     }else if(m.kind==='voice'){
       var dur=m.duration_sec?Math.max(1,Math.round(m.duration_sec))+'″':'';
-      inner='<button class="voice-btn" data-voice="'+esc(m.audio_path||'')+'">'
-        +'<span class="play">▶</span><span>語音 '+dur+'</span></button>';
+      var bars='';[6,12,18,10,16,20,9,14,7,12].forEach(function(h){bars+='<i style="height:'+h+'px"></i>'});
+      inner=state.channel==='wechat'
+        ?'<button class="voice-btn" data-voice="'+esc(m.audio_path||'')+'"><span class="play">▶</span>'
+          +'<span class="v-bars">'+bars+'</span><span class="v-dur">'+dur+'</span>'
+          +(m.body?'<span class="v-trans">'+esc(m.body)+'</span>':'')+'</button>'
+        :'<button class="voice-btn" data-voice="'+esc(m.audio_path||'')+'">'
+          +'<span class="play">▶</span><span>語音 '+dur+'</span></button>';
     }else{
       inner=linkifyHtml(stripQuoteMarker(m.body||''));
     }
@@ -2695,8 +3129,9 @@ function renderMessages(scrollBottom){
       +'<div class="msgwrap"><div class="sender">'+esc(mine?nameOf(myRole()):nameOf(role))
       +'<span class="stime">'+fmtTime(m.created_at)+'</span></div>'
       +(state.channel==='moru'?'<div class="moru-hearts">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>':'')
-      +quoteHtml
+      +(state.channel==='wechat'?'':quoteHtml)
       +((m.kind==='money'||m.kind==='invite')?inner:'<div class="bubble'+(m.kind==='sticker'?' sticker-bubble':m.kind==='image'?' image-bubble':'')+'">'+inner+'</div>')
+      +(state.channel==='wechat'?quoteHtml.replace('：','：').replace(/>([^<]*)/,function(_,t){return '>Reply @'+t}):'')
       +(mine?receiptHtml(m):'')+'</div>'
       +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
   });
