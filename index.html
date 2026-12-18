@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-22">
-<!-- FAM_VERSION:20261217-22 -->
+<meta name="fam-version" content="20261217-23">
+<!-- FAM_VERSION:20261217-23 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,6 +19,13 @@
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* 系統長按選取/拷貝提示不要出現；輸入框仍可選取編輯 */
+html,body,#app,#app *, .bottom-sheet,.bottom-sheet *,.fam-modal,.fam-modal *,.player-page,.player-page *,.cine-player-page,.cine-player-page *,.img-viewer,.img-viewer *,.msg-menu,.msg-menu *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img{-webkit-user-drag:none}
+input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
+input::selection,textarea::selection{background:rgba(201,138,107,.35)}
+.fam-edge-backing{transition:none!important;will-change:transform;box-shadow:-18px 0 36px rgba(61,51,48,.18)}
+.fam-edge-return{transition:transform .22s ease!important}
 :root{--bg:#faf6f1;--card:#fff;--ink:#3d3330;--muted:#9a8b84;--accent:#c98a6b;--accent2:#a8b89a;--line:#f0e6dd;--bubble-me:#f3ddcb;--bubble-them:#fff}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
 #app{max-width:520px;margin:0 auto;height:100dvh;display:flex;flex-direction:column}
@@ -745,7 +752,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-22';
+const FAM_VERSION='20261217-23';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -4620,8 +4627,9 @@ function avatarOfUid(uid){
 
 /* 朋友圈 */
 function showMoments(back){
+  if(back)state.momentsBack=back;
   stopPolling();state.view='moments';state.room=null;
-  var goBack=back||showDesktop;
+  var goBack=state.momentsBack||showDesktop;
   app.innerHTML=famPageHead('朋友圈')
     +'<div class="fam-scroll"><div class="mom-cover">'+avatarHtml(myRole())
     +'<div><b>'+esc(nameOf(myRole()))+'</b><div>我們一家人的日常</div></div></div>'
@@ -4900,6 +4908,159 @@ function loadAlbum(){
 }
 window.__famLife={showMoments:showMoments,showNotes:showNotes,showAlbum:showAlbum,
   loadMoments:loadMoments,loadAlbum:loadAlbum};
+
+
+/* ---------- 系統長按選取抑制 + 左邊緣右滑返回 ---------- */
+function famEditableTarget(t){
+  return !!(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"],[contenteditable=""]'));
+}
+document.addEventListener('selectstart',function(e){
+  if(!famEditableTarget(e.target))e.preventDefault();
+},true);
+document.addEventListener('contextmenu',function(e){
+  /* 只擋系統選單，不 stopPropagation：聊天長按選單照常開 */
+  if(!famEditableTarget(e.target))e.preventDefault();
+},true);
+document.addEventListener('dragstart',function(e){
+  if(e.target&&e.target.tagName==='IMG')e.preventDefault();
+},true);
+function famVisibleSheet(){
+  var sheets=document.querySelectorAll('.bottom-sheet');
+  for(var i=sheets.length-1;i>=0;i--){
+    if(!sheets[i].hidden&&sheets[i].offsetParent!==null)return sheets[i];
+  }
+  return null;
+}
+function famCloseTopSheet(sheet){
+  var id=sheet&&sheet.id;
+  if(id==='inviteSheet'){closeInviteSheet();return}
+  if(id==='bgSheet'){closeChatBgSheet();return}
+  var maskId=id==='ppMoreSheet'?'ppMoreMask':id==='queueSheet'?'queueMask':null;
+  if(sheet)sheet.remove();
+  if(maskId){var m=document.getElementById(maskId);if(m)m.remove()}
+  else{
+    var masks=document.querySelectorAll('.sheet-mask.on');
+    if(masks.length)masks[masks.length-1].classList.remove('on');
+  }
+}
+function famBackTarget(){
+  var viewer=document.getElementById('imgViewer');
+  if(viewer)return{el:viewer,action:closeImageViewer};
+  var modal=document.getElementById('famModal');
+  if(modal)return{el:modal,action:closeSheet};
+  var sheet=famVisibleSheet();
+  if(sheet)return{el:sheet,action:function(){famCloseTopSheet(sheet)}};
+  var pp=document.getElementById('playerPage');
+  if(pp&&pp.classList.contains('on'))return{el:pp,action:closePlayerPage};
+  var cp=document.getElementById('cinePlayerPage');
+  if(cp&&cp.classList.contains('on'))
+    return{el:cp,action:function(){closeCinePlayerPage();renderWatchBar()}};
+  var page=app.firstElementChild||app;
+  var channel=state.channel;
+  switch(state.view){
+    case 'room':
+      return{el:page,action:function(){
+        loadSummaries().then(function(){showList(channel)})
+          .catch(function(){showList(channel)})}};
+    case 'list': case 'wx-contacts': case 'wx-discover': case 'wx-me':
+    case 'placeholder': case 'notes': case 'album':
+      return{el:page,action:showDesktop};
+    case 'wx-fav':
+      return{el:page,action:function(){showWeChat('me')}};
+    case 'settings':
+      return{el:page,action:function(){(state.settingsBack||showDesktop)()}};
+    case 'wallet':
+      return{el:page,action:function(){
+        (state.walletBack||function(){showWeChat('me')})()}};
+    case 'mall':
+      return{el:page,action:function(){
+        (state.mallBack||function(){showWeChat('discover')})()}};
+    case 'moments':
+      return{el:page,action:function(){(state.momentsBack||showDesktop)()}};
+    case 'note-edit':
+      return{el:page,action:function(){showNotes()}};
+    case 'music':
+      return{el:page,action:function(){
+        stopSessionPoll();closePlayerPage();showDesktop()}};
+    case 'cinema':
+      return{el:page,action:function(){stopSessionPoll();showDesktop()}};
+    default:
+      return null;
+  }
+}
+var famEdge=null;
+function famEdgeReset(animate){
+  if(!famEdge)return;
+  var el=famEdge.el;
+  if(el){
+    if(animate){
+      el.classList.add('fam-edge-return');
+      el.style.transform='translate3d(0,0,0)';
+      setTimeout(function(){
+        el.classList.remove('fam-edge-return','fam-edge-backing');
+        el.style.transform='';
+      },240);
+    }else{
+      el.classList.remove('fam-edge-return','fam-edge-backing');
+      el.style.transform='';
+    }
+  }
+  famEdge=null;
+}
+function famEdgeHorizontalScroller(t){
+  var el=t&&t.closest?t.closest('.bili-tabs,.bili-actions,.ncm-chips,.pl-row,input[type="range"]'):null;
+  return !!el;
+}
+document.addEventListener('touchstart',function(e){
+  if(famEdge||!e.touches||e.touches.length!==1)return;
+  var t=e.touches[0];
+  if(t.clientX>=24)return;
+  if(famEditableTarget(e.target)||famEdgeHorizontalScroller(e.target))return;
+  var target=famBackTarget();
+  if(!target)return;
+  famEdge={id:t.identifier,x0:t.clientX,y0:t.clientY,x:t.clientX,y:t.clientY,
+    at:Date.now(),locked:false,dead:false,el:target.el,action:target.action};
+},{passive:true});
+document.addEventListener('touchmove',function(e){
+  if(!famEdge||!e.touches)return;
+  var t=null;
+  for(var i=0;i<e.touches.length;i++)
+    if(e.touches[i].identifier===famEdge.id)t=e.touches[i];
+  if(!t||famEdge.dead)return;
+  var dx=t.clientX-famEdge.x0,dy=t.clientY-famEdge.y0;
+  famEdge.x=t.clientX;famEdge.y=t.clientY;
+  if(!famEdge.locked){
+    if(Math.abs(dy)>12&&Math.abs(dy)>=Math.abs(dx)){famEdge.dead=true;return}
+    if(dx>10&&dx>Math.abs(dy)*1.4){
+      famEdge.locked=true;
+      if(famEdge.el)famEdge.el.classList.add('fam-edge-backing');
+    }else return;
+  }
+  if(dx<0)dx=0;
+  if(famEdge.el)famEdge.el.style.transform='translate3d('+dx+'px,0,0)';
+  e.preventDefault();
+},{passive:false});
+function famEdgeEnd(e){
+  if(!famEdge)return;
+  var dx=famEdge.x-famEdge.x0;
+  var dt=Math.max(1,Date.now()-famEdge.at);
+  var velocity=dx/dt;
+  var should=famEdge.locked&&!famEdge.dead&&(dx>=72||(dx>=36&&velocity>0.45));
+  var action=famEdge.action;
+  famEdgeReset(!should);
+  if(should){
+    /* 吞掉滑動結束後可能補發的 click，避免點到返回後頁面的按鈕 */
+    var swallow=function(ev){ev.preventDefault();ev.stopPropagation()};
+    document.addEventListener('click',swallow,true);
+    setTimeout(function(){document.removeEventListener('click',swallow,true)},90);
+    if(action)action();
+  }
+}
+document.addEventListener('touchend',famEdgeEnd,{passive:true});
+document.addEventListener('touchcancel',function(){famEdgeReset(true)},{passive:true});
+window.__famEdgeBack={backTarget:famBackTarget,
+  goBack:function(){var t=famBackTarget();if(t)t.action();return !!t},
+  editable:famEditableTarget};
 
 /* ---------- 自動更新（桌面圖標版不用手動刷新） ---------- */
 var famPendingVersion=null,famUpdateTimer=null,famChecking=false;
