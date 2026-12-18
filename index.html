@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-28">
-<!-- FAM_VERSION:20261217-28 -->
+<meta name="fam-version" content="20261217-29">
+<!-- FAM_VERSION:20261217-29 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -827,6 +827,171 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 .album-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f3ece5;display:block}
 .album-del{position:absolute;top:5px;right:5px;border:0;background:rgba(0,0,0,.45);color:#fff;width:26px;height:26px;border-radius:50%;font-size:14px;line-height:1}
 .album-who{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.4);color:#fff;font-size:11px;border-radius:999px;padding:2px 8px}
+
+/* ===== -29 自用站美化搬移（值取自單一L站 moru/ig/im 樣式） ===== */
+/* moru 玻璃 */
+.skin-moru{background:linear-gradient(165deg,#e8eef4,#f4ece7 55%,#eae4f1)}
+.skin-moru .chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 6px;background:transparent;border-bottom:0;position:relative;z-index:3}
+.skin-moru .chat-head .back,.skin-moru .wx-dots{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.65);color:#3a3f4a;font-size:20px;box-shadow:0 2px 10px rgba(60,64,80,.12)}
+.skin-moru .head-pill{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:5px 18px 5px 6px;box-shadow:0 2px 12px rgba(60,64,80,.12);min-width:0}
+.skin-moru .head-pill .avatar{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.92)}
+.skin-moru .head-pill b{font-size:16px;color:#23252b}
+.skin-moru .head-pill .sub{font-size:11.5px;color:#8a8e99}
+.skin-moru .messages{padding:6px 12px 10px}
+.skin-moru .row{gap:8px;margin:7px 0;align-items:flex-start}
+.skin-moru .row .avatar{width:34px;height:34px;border-radius:10px;border:1.5px solid rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(60,64,80,.2)}
+.skin-moru .sender{font-size:11px;color:#5f636e;margin:0 2px 1px}
+.skin-moru .sender .stime{display:block;font-size:10px;color:#8a8e99;margin-top:1px}
+.skin-moru .row.me .sender{text-align:right}
+.skin-moru .moru-hearts{font-size:9px;letter-spacing:3px;color:#9a9ea9;margin:2px 2px 4px;white-space:nowrap;overflow:hidden}
+.skin-moru .mtime{display:none}
+.skin-moru .bubble{background:linear-gradient(115deg,rgba(255,255,255,.62),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:19px;box-shadow:0 3px 14px rgba(60,64,80,.1);color:#2b2d33;padding:9px 14px}
+.skin-moru .row.me .bubble{background:linear-gradient(115deg,rgba(196,216,236,.66),rgba(220,228,242,.45))}
+.skin-moru .invite-msg,.skin-moru .money-card{border-radius:22px;background:linear-gradient(115deg,rgba(255,255,255,.66),rgba(255,255,255,.4));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(60,64,80,.12);color:#2b2d33}
+.skin-moru .money-card.tf{background:linear-gradient(115deg,rgba(255,255,255,.66),rgba(255,240,226,.45))}
+.skin-moru .sys-pill span{background:rgba(255,255,255,.65);color:#5f636e;backdrop-filter:blur(10px)}
+.skin-moru .composer{display:flex;align-items:center;gap:8px;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:transparent;border-top:0}
+.skin-moru .composer input{flex:1;background:rgba(255,255,255,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:12px 16px;box-shadow:0 2px 12px rgba(60,64,80,.1)}
+.skin-moru .composer .mic,.skin-moru .composer .sticker-btn,.skin-moru .composer .plus-btn{flex:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.65);color:#3a3f4a;box-shadow:0 2px 10px rgba(60,64,80,.12)}
+.skin-moru .composer .send{flex:none;width:42px;height:42px;border-radius:50%;background:#3a3f4a;color:#fff;font-size:17px;padding:0}
+.list-moru{background:linear-gradient(165deg,#e8eef4,#f4ece7 55%,#eae4f1)}
+.list-moru .page-head{background:rgba(255,255,255,.35);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.55)}
+.list-moru .page-head h1{font-size:17px}
+.list-moru .rooms{padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px}
+.list-moru .list-hint{color:#6f7380;font-size:13px;margin:2px 2px 0}
+.list-moru .room{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:rgba(255,255,255,.58);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:26px;padding:13px 16px;margin:0;box-shadow:0 3px 14px rgba(60,64,80,.09)}
+.list-moru .room .avatar{width:46px;height:46px;border-radius:14px;border:1.5px solid rgba(255,255,255,.92)}
+.list-moru .room .name{font-size:16.5px;font-weight:600;color:#23252b}
+.list-moru .room .last{color:#8a8e99;font-size:13px}
+.list-moru .room .chev{color:#b9bdc7;font-size:19px;flex:none}
+/* WeChat 列表搜尋 */
+.wx-search{padding:9px 12px 4px}
+.wx-search input{width:100%;box-sizing:border-box;border:0;background:#fff;border-radius:9px;padding:9px 14px;font-size:15px;text-align:center;outline:none;font-family:inherit;color:#333}
+.wx-search input::placeholder{color:#b2b2b2}
+.wx-tabbar button{font-size:11px}
+.wx-tabbar .wico{font-size:23px}
+/* iMessage */
+.skin-imessage{background:#fff}
+.skin-imessage .chat-head{display:flex;align-items:flex-start;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;background:#f7f7f9e8;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #ececef;position:relative;z-index:3}
+.skin-imessage .chat-head .back,.skin-imessage .wx-dots{flex:none;width:34px;height:34px;border-radius:50%;background:#ececef;color:#1c1c1e;font-size:19px;border:0;display:grid;place-items:center}
+.skin-imessage .head-center{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.skin-imessage .head-center .avatar{width:52px;height:52px;border-radius:50%;font-size:21px}
+.skin-imessage .head-center b{font-size:13px;font-weight:500;color:#2c2c2e}
+.skin-imessage .head-center .sub{font-size:10px;color:#8e8e93}
+.skin-imessage .messages{padding:10px 12px 14px;background:#fff}
+.skin-imessage .row{gap:6px;margin:5px 0}
+.skin-imessage .row .avatar{display:none}
+.skin-imessage .sender{display:none}
+.skin-imessage.room-family .sender{display:block;font-size:11px;color:#8e8e93;margin:0 4px 2px}
+.skin-imessage .bubble{background:#e9e9eb;border:0;border-radius:18px;padding:8px 13px;font-size:15.5px;line-height:1.4;color:#111}
+.skin-imessage .row.me .bubble{background:#0a84ff;color:#fff}
+.skin-imessage .mtime{display:none}
+.skin-imessage .receipt{font-size:11px;color:#8e8e93;text-align:right;margin:2px 4px 0}
+.skin-imessage .day{color:#8e8e93;font-size:11px}
+.skin-imessage .composer{display:flex;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #e5e5ea;background:#fafafa}
+.skin-imessage .composer input{flex:1;border:1px solid #d9d9de;border-radius:999px;padding:10px 15px;background:#fff}
+.skin-imessage .composer .mic,.skin-imessage .composer .sticker-btn,.skin-imessage .composer .plus-btn{flex:none;width:36px;height:36px;border-radius:50%;background:#ececef;color:#333;border:0}
+.skin-imessage .composer .send{flex:none;width:36px;height:36px;border-radius:50%;background:#0a84ff;color:#fff;font-size:17px;padding:0}
+.list-imessage{background:#fff}
+.list-imessage .page-head{border-bottom:1px solid #ececef;background:#f7f7f9e8;backdrop-filter:blur(16px)}
+.list-imessage .list-hint{color:#8e8e93;font-size:13px;margin:8px 4px 4px}
+.list-imessage .rooms{padding:2px 8px 16px}
+.list-imessage .room{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #f1f1f3;border-radius:0;padding:10px 8px;margin:0}
+.list-imessage .room .avatar{width:50px;height:50px;border-radius:50%}
+.list-imessage .room .name{font-size:16px;font-weight:600;color:#111}
+.list-imessage .room .last{color:#8e8e93;font-size:13.5px}
+.list-imessage .room .chev{color:#c7c7cc;flex:none}
+/* Instagram */
+.ig-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#fff}
+.ig-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid #efefef}
+.ig-top .back{border:0;background:transparent;color:#77809a;font-size:15px;padding:6px 2px;font-family:inherit}
+.ig-top h1{flex:1;text-align:center;font-size:17px;margin:0;font-weight:700;color:#111}
+.ig-top .ig-plus{border:0;background:transparent;font-size:22px;color:#111;width:34px}
+.ig-scroll{flex:1;overflow-y:auto;min-height:0;padding:8px 14px 18px}
+.ig-tabbar{display:flex;background:#fff;border-top:1px solid #efefef;padding-bottom:env(safe-area-inset-bottom)}
+.ig-tabbar button{flex:1;border:0;background:transparent;padding:9px 0 8px;font-size:12px;color:#737373;font-family:inherit}
+.ig-tabbar button.on{color:#0095f6;font-weight:700}
+.ig-notes-row{display:flex;gap:14px;overflow-x:auto;padding:34px 2px 10px;scrollbar-width:none}
+.ig-note-item{flex:none;width:76px;text-align:center;font-size:11.5px;position:relative;border:0;background:none;font-family:inherit;color:#111;padding:0}
+.ig-bub{position:absolute;top:-30px;left:50%;transform:translateX(-50%);max-width:86px;padding:4px 9px;border-radius:12px;background:#fff;box-shadow:0 1px 6px #0002;font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:2;color:#555}
+.ig-ringwrap{width:66px;height:66px;border-radius:50%;padding:3px;margin:0 auto;background:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7);box-sizing:border-box}
+.ig-ringwrap.plain{background:#dbdbdb}
+.ig-ringwrap .avatar{width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;box-sizing:border-box;font-size:24px}
+.ig-note-item .ig-nm{margin-top:5px}
+.ig-conv{display:flex;align-items:center;gap:12px;background:#fff;border:0;width:100%;padding:10px 6px;border-radius:16px;text-align:left;margin-top:4px;font-family:inherit}
+.ig-conv .ig-ringwrap{width:58px;height:58px;flex:none;margin:0}
+.ig-conv .mid{flex:1;min-width:0}
+.ig-conv .name{font-size:16px;font-weight:600;color:#111}
+.ig-conv .last{color:#8e8e93;font-size:13.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ig-conv .time{color:#b2b2b2;font-size:11.5px;flex:none}
+.ig-sec{font-size:17px;font-weight:800;color:#111;margin:16px 2px 9px}
+.ig-notif-card{background:#fff;border:1px solid #f0f0f0;border-radius:20px;box-shadow:0 2px 12px #0000000a;padding:6px 12px}
+.ig-notif{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;padding:11px 0;border-bottom:1px solid #f5f5f5;font-family:inherit}
+.ig-notif:last-child{border-bottom:0}
+.ig-notif .n-av{position:relative;flex:none}
+.ig-notif .n-av .avatar{width:48px;height:48px;border-radius:50%}
+.ig-notif .n-badge{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;color:#fff;font-size:11px;display:grid;place-items:center;border:2px solid #fff}
+.ig-notif .n-mid{flex:1;min-width:0;font-size:14.5px;color:#111;line-height:1.45}
+.ig-notif .n-mid .n-when{color:#8e8e93;font-size:13px}
+.ig-notif .n-thumb{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:12px;text-align:center;padding:4px;box-sizing:border-box;line-height:1.3}
+.ig-prof-name{font-size:21px;font-weight:800;color:#111;margin:6px 0 12px}
+.ig-prof-head{display:flex;align-items:center;gap:22px}
+.ig-prof-head .ig-ringwrap{width:88px;height:88px;margin:0;flex:none}
+.ig-stats{flex:1;display:flex;justify-content:space-around;text-align:center}
+.ig-stats b{display:block;font-size:17px;color:#111}
+.ig-stats span{font-size:12.5px;color:#555}
+.ig-bio{margin-top:12px;font-size:14.5px;color:#111;line-height:1.55}
+.ig-bio b{display:block}
+.ig-prof-btns{display:flex;gap:9px;margin-top:14px}
+.ig-prof-btns button{flex:1;border:0;background:#efefef;border-radius:999px;padding:11px;font-size:14.5px;font-weight:600;color:#111;font-family:inherit}
+.ig-highlights{display:flex;gap:18px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+.ig-hl{flex:none;width:70px;text-align:center;font-size:12px;color:#111;border:0;background:none;font-family:inherit;padding:0}
+.ig-hl .hl-c{width:64px;height:64px;border-radius:50%;border:1.5px solid #dbdbdb;display:grid;place-items:center;font-size:26px;margin:0 auto 5px;background:#fafafa}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:16px -14px 0}
+.ig-grid .ig-cell{aspect-ratio:1;background:linear-gradient(145deg,#f3e8ee,#e4ebf5);display:grid;place-items:center;font-size:30px;overflow:hidden}
+.ig-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-post{background:#fff;border:1px solid #f0f0f0;border-radius:16px;margin:0 0 14px;overflow:hidden;box-shadow:0 2px 12px #00000008}
+.ig-post .ig-ph{display:flex;align-items:center;gap:9px;padding:10px 12px}
+.ig-post .ig-ph .avatar{width:38px;height:38px;border-radius:50%}
+.ig-post .ig-ph b{font-size:14.5px;color:#111}
+.ig-post .ig-ph span{display:block;font-size:12px;color:#8e8e93}
+.ig-post .ig-pimg{aspect-ratio:1;background:linear-gradient(160deg,#fdeef2,#e8f2fb);display:grid;place-items:center;font-size:64px;overflow:hidden}
+.ig-post .ig-pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-post .ig-pf{padding:10px 12px;font-size:14.5px;line-height:1.55;color:#111;white-space:pre-wrap;word-break:break-word}
+.skin-ig .chat-head{background:#fff;border-bottom:1px solid #efefef}
+.skin-ig .chat-head .avatar{border-radius:50%}
+.skin-ig .row .avatar{border-radius:50%}
+.skin-ig .sender{display:none}
+.skin-ig.room-family .sender{display:block;font-size:11px;color:#8e8e93;margin:0 4px 2px}
+.skin-ig .bubble{background:#efefef;border:0;border-radius:20px;padding:9px 14px;font-size:15px;line-height:1.4}
+.skin-ig .row.me .bubble{background:#000;color:#fff}
+.skin-ig .mtime{display:none}
+.skin-ig .composer{border-top:1px solid #efefef;background:#fff}
+.skin-ig .composer input{border:1px solid #dbdbdb;border-radius:999px;padding:11px 16px}
+.skin-ig .composer .send{background:#0095f6;border-radius:999px;color:#fff}
+/* 備忘錄資料夾 */
+.notes-wrap{flex:1;display:flex;flex-direction:column;min-height:0;background:#f2f2f7}
+.notes-top{display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 4px}
+.notes-round{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:21px;box-shadow:0 2px 10px #00000014;display:grid;place-items:center}
+.notes-edit{border:0;background:#fff;border-radius:999px;padding:12px 22px;font-size:16px;color:#111;box-shadow:0 2px 10px #00000014;font-family:inherit}
+.notes-top-right{display:flex;gap:10px;align-items:center}
+.notes-big{font-size:34px;font-weight:800;color:#111;margin:10px 18px 4px}
+.notes-sec{font-size:19px;font-weight:700;color:#111;margin:14px 18px 9px}
+.notes-scroll{flex:1;overflow-y:auto;min-height:0;padding-bottom:14px}
+.folder-card{background:#fff;border-radius:24px;margin:0 16px;overflow:hidden}
+.folder-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:#fff;border:0;padding:15px 18px;font-size:16.5px;color:#111;font-family:inherit}
+.folder-row+.folder-row{border-top:1px solid #f0f0f2}
+.folder-row .f-ico{color:#e8b93e;font-size:21px;flex:none}
+.folder-row .f-name{flex:1;min-width:0}
+.folder-row.on .f-name{font-weight:700}
+.folder-row .f-count{color:#8e8e93;font-size:15px}
+.folder-row .f-chev{color:#c7c7cc;font-size:17px}
+.notes-list-card{background:#fff;border-radius:24px;margin:0 16px;overflow:hidden}
+.notes-list-card .note-card{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:0;padding:15px 18px;margin:0;font-family:inherit}
+.notes-list-card .note-card+.note-card{border-top:1px solid #f0f0f2}
+.notes-bottom{display:flex;gap:11px;align-items:center;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.notes-search{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:12px 18px;box-shadow:0 2px 12px #00000012;color:#8e8e93}
+.notes-search input{flex:1;border:0;outline:none;font-size:16px;font-family:inherit;min-width:0;background:transparent}
 </style>
 </head>
 <body>
@@ -834,7 +999,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-28';
+const FAM_VERSION='20261217-29';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -901,6 +1066,7 @@ function famHealStorage(){
     badJson('fam_app_icons_v1','object');
     badJson('fam_chat_bg_v1','object');
     badJson('fam_members_cache_v1','array');
+    badJson('fam_nicknames_v1','object');
     ['fam_music_history','fam_music_liked','fam_music_counts','fam_watch_history',
      'fam_watch_fav','fam_listen_records'].forEach(function(k){badJson(k,'any')});
     for(var i=localStorage.length-1;i>=0;i--){
@@ -981,10 +1147,27 @@ function api(path,opts){
   });
 }
 function myRole(){return state.member&&state.member.role}
-function nameOf(role){
-  var m=state.members[role];
-  return (m&&m.display_name)||ROLE_NAME[role]||role;
+var NICK_KEY='fam_nicknames_v1';
+function nickMap(){try{return JSON.parse(localStorage.getItem(NICK_KEY)||'{}')||{}}catch(e){return{}}}
+function setNickname(role,name){
+  var map=nickMap();
+  if(name)map[role]=name;else delete map[role];
+  try{localStorage.setItem(NICK_KEY,JSON.stringify(map))}catch(e){}
 }
+function nameOf(role){
+  /* 顯示名解析：本機暱稱（只給別人）> 對方自設名 > 角色預設 */
+  if(role!==myRole()){
+    var nick=nickMap()[role];
+    if(nick)return nick;
+  }
+  var m=state.members[role];
+  if(m&&m.display_name)return m.display_name;
+  if(role===myRole()){
+    try{var local=localStorage.getItem('fam_my_name_local');if(local)return local}catch(e){}
+  }
+  return ROLE_NAME[role]||role;
+}
+function familyNames(){return ROOMS.family.members.map(function(r){return nameOf(r)}).join('、')}
 function avatarInner(role){
   var url=state.avatarUrls[role];
   if(url)return '<img src="'+esc(url)+'" alt="">';
@@ -1474,6 +1657,7 @@ var SET_ITEMS=[
   {id:'appearance',icon:'🖼️',name:'外觀與桌面'},
   {id:'icons',icon:'🎀',name:'圖標更換'},
   {id:'avatar',icon:'👤',name:'頭像'},
+  {id:'names',icon:'✏️',name:'我的名字與暱稱'},
   {id:'bubble',icon:'💭',name:'APP 氣泡更換'},
   {id:'chatbg',icon:'🌄',name:'聊天背景圖'},
   {id:'stickers',icon:'😊',name:'表情包'},
@@ -1530,6 +1714,22 @@ function showSetPage(page){
       +'<div class="set-card"><h2>小屋</h2>'
       +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
       +'<button class="set-btn danger" id="btnLogout">登出</button></div>';
+  }else if(page==='names'){
+    var others=Object.keys(ROLE_NAME).filter(function(r){return r!==myRole()});
+    var nicks=nickMap();
+    body='<div class="set-card"><h2>我的名字</h2>'
+      +'<div class="set-note" style="margin-top:0">改好全家人都看得到這個名字，通知標題也會用它。留空就回到預設（'+esc(ROLE_NAME[myRole()])+'）。</div>'
+      +'<input class="set-input" id="myNameInput" maxlength="20" placeholder="'+esc(ROLE_NAME[myRole()])+'" value="'+esc((state.member&&state.member.display_name)||'')+'">'
+      +'<button class="set-btn" id="btnMyName">儲存我的名字</button>'
+      +'<div class="set-note" id="myNameMsg"></div></div>'
+      +'<div class="set-card"><h2>家人暱稱（只有我看得到）</h2>'
+      +'<div class="set-note" style="margin-top:0">給家人取你專屬的叫法，只存在這台手機，不會同步、對方也不會知道。留空就用對方自己設的名字。</div>'
+      +others.map(function(r){
+        return '<label class="set-note">'+esc(ROLE_NAME[r])+'（自設名：'+esc((state.members[r]&&state.members[r].display_name)||ROLE_NAME[r])+'）</label>'
+          +'<input class="set-input" data-nick="'+r+'" maxlength="20" placeholder="給'+esc(ROLE_NAME[r])+'的暱稱" value="'+esc(nicks[r]||'')+'">';
+      }).join('')
+      +'<button class="set-btn" id="btnNicks">儲存暱稱</button>'
+      +'<div class="set-note" id="nickMsg"></div></div>';
   }else if(page==='appearance'){
     var w=wallpaper();
     body='<div class="set-card"><h2>桌面壁紙</h2>'
@@ -1603,7 +1803,35 @@ function showSetPage(page){
   wireSetPage(page);
 }
 function wireSetPage(page){
-  if(page==='avatar'){
+  if(page==='names'){
+    document.getElementById('btnMyName').onclick=function(){
+      var name=document.getElementById('myNameInput').value.trim().slice(0,20);
+      var msg=document.getElementById('myNameMsg');msg.textContent='儲存中…';
+      api('/rest/v1/fam_members?user_id=eq.'+encodeURIComponent(state.session.user_id),
+        {method:'PATCH',prefer:'return=representation',body:{display_name:name||null}})
+      .then(function(r){
+        if(r.status===200&&Array.isArray(r.json)&&r.json.length){
+          if(state.member)state.member.display_name=name||null;
+          if(state.members[myRole()])state.members[myRole()].display_name=name||null;
+          try{localStorage.removeItem('fam_my_name_local')}catch(e){}
+          saveMembersCache();refreshAvatars();
+          msg.textContent='改好了，全家人看到的都是「'+nameOf(myRole())+'」';
+        }else{
+          try{if(name)localStorage.setItem('fam_my_name_local',name);
+            else localStorage.removeItem('fam_my_name_local')}catch(e){}
+          refreshAvatars();
+          msg.textContent='先存在這台手機了；要同步給全家，請葙葙貼「名字」那段設定再儲存一次';
+        }
+      }).catch(function(){msg.textContent='沒存好，檢查一下網路再試一次'});
+    };
+    document.getElementById('btnNicks').onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-nick]'),function(inp){
+        setNickname(inp.getAttribute('data-nick'),inp.value.trim().slice(0,20));
+      });
+      refreshAvatars();
+      document.getElementById('nickMsg').textContent='暱稱存好了，只有這台手機看得到';
+    };
+  }else if(page==='avatar'){
     document.getElementById('avatarInput').onchange=function(){
       var f=this.files&&this.files[0];
       if(f)uploadAvatar(f);
@@ -1988,6 +2216,7 @@ function showList(channel){
     document.getElementById('btnDesktop').onclick=function(){showDesktop()};
     return;
   }
+  if(channel==='ig'){showIg('dm');return}
   var rooms=myRooms();
   var isWx=channel==='wechat';
   if(isWx)state.wxTab='chats';
@@ -1995,25 +2224,29 @@ function showList(channel){
     ?'<div class="wx-wrap skin-wechat">'
       +'<div class="wx-topbar"><button class="back" id="btnDesktop" aria-label="返回桌面">‹</button>'
       +'<h1>微信</h1><button class="wx-plus" id="wxPlus" aria-label="通訊錄">＋</button></div>'
-      +'<div class="wx-scroll">'
+      +'<div class="wx-scroll"><div class="wx-search"><input id="wxSearch" type="search" placeholder="🔍 搜索" autocomplete="off"></div>'
     :'<div class="chat-skin skin-'+channel+' list-'+channel+'">'
-    +'<div class="page-head"><button class="back" id="btnDesktop">‹</button>'
-    +'<div><h1>'+esc(meta.name)+'</h1><div class="sub" style="color:var(--muted);font-size:12px">葙葙小屋</div></div></div>'
-    +'<div class="rooms">';
+    +'<div class="page-head"><button class="back" id="btnDesktop">‹ 主屏幕</button>'
+    +'<div style="flex:1;text-align:center"><h1>'+esc(meta.name)+'</h1></div><span style="width:64px"></span></div>'
+    +'<div class="rooms"><div class="list-hint">選擇家人開始 '+esc(meta.name)+'</div>';
   rooms.forEach(function(room){
     var av=roomAvatar(room),sum=state.summaries[sumKey(channel,room)]||{};
-    html+='<button class="'+(isWx?'wx-room':'room')+'" data-room="'+room+'">'
+    html+='<button class="'+(isWx?'wx-room':'room')+'" data-room="'+room+'" data-search="'+esc(roomTitle(room))+'">'
       +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
       +'<div class="mid"><div class="name">'+esc(roomTitle(room))+'</div>'
       +'<div class="last">'+esc(previewText(sum.last))+'</div></div>'
       +'<div class="side"><div class="time">'+(sum.last?fmtTime(sum.last.created_at):'')+'</div>'
       +(sum.unread?'<span class="badge">'+sum.unread+'</span>':'')
-      +'</div></button>';
+      +'</div>'+(isWx?'':'<span class="chev">›</span>')+'</button>';
   });
   html+=isWx?'</div>'+wxTabBar('chats')+'</div>':'</div></div>';
   app.innerHTML=html;
   document.getElementById('btnDesktop').onclick=function(){showDesktop()};
-  if(isWx){bindWxTabs();var wp=document.getElementById('wxPlus');if(wp)wp.onclick=function(){showWeChat('contacts')}}
+  if(isWx){bindWxTabs();var wp=document.getElementById('wxPlus');if(wp)wp.onclick=function(){showWeChat('contacts')};
+    var ws=document.getElementById('wxSearch');
+    if(ws)ws.oninput=function(){var q=ws.value.trim();
+      Array.prototype.forEach.call(document.querySelectorAll('[data-room]'),function(el){
+        el.style.display=(!q||el.getAttribute('data-search').indexOf(q)>=0)?'':'none'});};}
   Array.prototype.forEach.call(document.querySelectorAll('[data-room]'),function(el){
     el.onclick=function(){openRoom(el.getAttribute('data-room'),channel)};
   });
@@ -2023,6 +2256,171 @@ function showList(channel){
       if(state.view==='list'&&state.channel===channel)showList(channel);
     }).catch(function(){});
   },5000);
+}
+
+
+/* ---------- Instagram 四分頁：首頁/通知/私信/個人（家人版） ---------- */
+function igTabBar(active){
+  var tabs=[['home','首頁'],['notify','通知'],['dm','私信'],['me','個人']];
+  return '<nav class="ig-tabbar">'+tabs.map(function(t){
+    return '<button data-igtab="'+t[0]+'"'+(active===t[0]?' class="on"':'')+'>'+t[1]+'</button>';
+  }).join('')+'</nav>';
+}
+function igShell(tab,body){
+  return '<div class="ig-wrap skin-ig"><div class="ig-top">'
+    +'<button class="back" id="btnDesktop">‹ 主屏幕</button><h1>Instagram</h1>'
+    +'<button class="ig-plus" id="igPlus" aria-label="新訊息">＋</button></div>'
+    +'<div class="ig-scroll">'+body+'</div>'+igTabBar(tab)+'</div>';
+}
+function bindIg(tab){
+  document.getElementById('btnDesktop').onclick=function(){showDesktop()};
+  var plus=document.getElementById('igPlus');
+  if(plus)plus.onclick=function(){showIg('dm')};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-igtab]'),function(el){
+    el.onclick=function(){showIg(el.getAttribute('data-igtab'))};
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-room]'),function(el){
+    el.onclick=function(){openRoom(el.getAttribute('data-room'),'ig')};
+  });
+}
+function igStoriesHtml(noteText){
+  var others=Object.keys(ROLE_NAME).filter(function(r){return r!==myRole()});
+  var html='<div class="ig-notes-row">'
+    +'<button class="ig-note-item" data-igstory="'+myRole()+'"><span class="ig-bub">'+esc(noteText||'我們一家')+'</span>'
+    +'<span class="ig-ringwrap plain">'+avatarHtml(myRole())+'</span><div class="ig-nm">你</div></button>';
+  others.forEach(function(role){
+    var sum=state.summaries[sumKey('ig',pairRoom(role))]||{};
+    html+='<button class="ig-note-item" data-igstory="'+role+'">'
+      +(sum.unread?'<span class="ig-bub">'+sum.unread+' 則新訊息</span>':'')
+      +'<span class="ig-ringwrap">'+avatarHtml(role)+'</span>'
+      +'<div class="ig-nm">'+esc(nameOf(role))+'</div></button>';
+  });
+  return html+'</div>';
+}
+function bindIgStories(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-igstory]'),function(el){
+    el.onclick=function(){
+      var role=el.getAttribute('data-igstory');
+      if(role===myRole()){showIg('me');return}
+      if(!state.members[role]){alert(nameOf(role)+'還沒加入小屋');return}
+      openRoom(pairRoom(role),'ig');
+    };
+  });
+}
+function showIg(tab){
+  tab=tab||'dm';state.channel='ig';state.room=null;stopPolling();
+  state.view=tab==='dm'?'list':'ig';
+  if(tab==='dm'){
+    var rooms=myRooms();
+    var html=igStoriesHtml('我們一家');
+    rooms.forEach(function(room){
+      var av=roomAvatar(room),sum=state.summaries[sumKey('ig',room)]||{};
+      html+='<button class="ig-conv" data-room="'+room+'">'
+        +'<span class="ig-ringwrap">'+(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')+'</span>'
+        +'<div class="mid"><div class="name">'+esc(roomTitle(room))+'</div>'
+        +'<div class="last">'+esc(previewText(sum.last))+'</div></div>'
+        +(sum.unread?'<span class="badge">'+sum.unread+'</span>':'')
+        +'<span class="time">'+(sum.last?fmtTime(sum.last.created_at):'')+'</span></button>';
+    });
+    app.innerHTML=igShell('dm',html);bindIg('dm');bindIgStories();
+    state.listTimer=setInterval(function(){
+      if(state.view!=='list'||state.channel!=='ig')return;
+      loadSummaries().then(function(){
+        if(state.view==='list'&&state.channel==='ig')showIg('dm');
+      }).catch(function(){});
+    },5000);
+    return;
+  }
+  if(tab==='notify'){
+    var now=Date.now(),week=[],earlier=[];
+    myRooms().forEach(function(room){
+      var sum=state.summaries[sumKey('ig',room)]||{};
+      if(!sum.last)return;
+      var item={room:room,sum:sum};
+      if(now-new Date(sum.last.created_at).getTime()<7*864e5)week.push(item);else earlier.push(item);
+    });
+    function notifHtml(list){
+      if(!list.length)return '<div class="ig-notif-card"><div class="ig-notif"><div class="n-mid">這段時間還沒有新動靜</div></div></div>';
+      return '<div class="ig-notif-card">'+list.map(function(it){
+        var av=roomAvatar(it.room),m=it.sum.last;
+        var days=Math.max(0,Math.floor((now-new Date(m.created_at).getTime())/864e5));
+        var when=days===0?'今天':days+' 天';
+        var thumb=m.kind==='image'||m.kind==='sticker'?'🖼':m.kind==='voice'?'🎙':m.kind==='money'?'🧧':'💬';
+        return '<button class="ig-notif" data-room="'+it.room+'"><span class="n-av">'
+          +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
+          +'<span class="n-badge" style="background:'+(it.sum.unread?'#0095f6':'#ff3040')+'">'+(it.sum.unread?'💬':'♥')+'</span></span>'
+          +'<span class="n-mid"><b>'+esc(roomTitle(it.room))+'</b> '
+          +(it.sum.unread?'傳了新訊息給你':'你們聊過：'+esc(previewText(m)))
+          +' <span class="n-when">'+when+'</span></span>'
+          +'<span class="n-thumb" style="background:linear-gradient(145deg,#f2b8c6,#a83bd8)">'+thumb+'</span></button>';
+      }).join('')+'</div>';
+    }
+    app.innerHTML=igShell('notify','<div class="ig-sec">本週</div>'+notifHtml(week)
+      +'<div class="ig-sec">更早</div>'+notifHtml(earlier));
+    bindIg('notify');return;
+  }
+  if(tab==='me'){
+    var me=myRole();
+    app.innerHTML=igShell('me',
+      '<div class="ig-prof-name">'+esc(nameOf(me))+' ⌄</div>'
+      +'<div class="ig-prof-head"><span class="ig-ringwrap plain">'+avatarHtml(me)+'</span>'
+      +'<div class="ig-stats"><div><b id="igPostCount">–</b><span>貼文</span></div>'
+      +'<div><b>3</b><span>位家人</span></div><div><b>3</b><span>追蹤中</span></div></div></div>'
+      +'<div class="ig-bio"><b>'+esc(nameOf(me))+'</b>我們一家人的小屋 ⌂</div>'
+      +'<div class="ig-prof-btns"><button id="igEdit">編輯個人檔案</button>'
+      +'<button id="igShare">分享個人檔案</button></div>'
+      +'<div class="ig-highlights">'
+      +'<button class="ig-hl" id="igHlNew"><span class="hl-c">＋</span>新增</button>'
+      +'<button class="ig-hl" id="igHlDaily"><span class="hl-c">⌂</span>日常</button></div>'
+      +'<div class="ig-grid" id="igGrid"><div class="ig-cell">⌂</div><div class="ig-cell">♥</div><div class="ig-cell">✿</div></div>');
+    bindIg('me');
+    document.getElementById('igEdit').onclick=function(){showSettings(function(){showIg('me')},'Instagram')};
+    document.getElementById('igShare').onclick=function(){
+      var url=location.href.split('?')[0];
+      if(navigator.share)navigator.share({title:'葙葙小屋',url:url}).catch(function(){});
+      else if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){famCopyToast('連結已複製')});
+    };
+    document.getElementById('igHlNew').onclick=function(){showMoments(function(){showIg('me')})};
+    document.getElementById('igHlDaily').onclick=function(){showAlbum()};
+    api('/rest/v1/fam_moments?select=id,image_paths&order=id.desc&limit=30').then(function(r){
+      if(state.view!=='ig')return;
+      var pc=document.getElementById('igPostCount'),grid=document.getElementById('igGrid');
+      if(r.status!==200||!Array.isArray(r.json)){if(pc)pc.textContent='0';return}
+      if(pc)pc.textContent=r.json.length;
+      var paths=[];
+      r.json.forEach(function(m){try{(JSON.parse(m.image_paths||'[]')).forEach(function(p){paths.push(p)})}catch(e){}});
+      if(grid&&paths.length){
+        grid.innerHTML=paths.slice(0,9).map(function(p){
+          return '<div class="ig-cell"><img data-sticker-path="'+esc(p)+'" alt="照片" src="'+esc(state.stickerUrls[p]||'')+'"></div>';
+        }).join('');
+        signStickerImgs(grid);
+      }
+    }).catch(function(){});
+    return;
+  }
+  /* home */
+  app.innerHTML=igShell('home',igStoriesHtml('限時動態')
+    +'<button class="ig-prof-btns" style="width:100%" id="igNewPost"><span style="flex:1;border:0;background:#efefef;border-radius:999px;padding:11px;font-size:14.5px;font-weight:600">✦ 分享今天的事</span></button>'
+    +'<div id="igFeed" style="margin-top:14px"><div class="notice">載入中…</div></div>');
+  bindIg('home');bindIgStories();
+  document.getElementById('igNewPost').onclick=function(){showMoments(function(){showIg('home')})};
+  api('/rest/v1/fam_moments?select=id,author,body,image_paths,created_at&order=id.desc&limit=20').then(function(r){
+    if(state.view!=='ig')return;
+    var feed=document.getElementById('igFeed');if(!feed)return;
+    if(r.status!==200||!Array.isArray(r.json)||!r.json.length){
+      feed.innerHTML='<div class="ig-post"><div class="ig-pimg">⌂</div>'
+        +'<div class="ig-pf">家人發的日常會出現在這裡，先去分享第一條吧。</div></div>';return;
+    }
+    feed.innerHTML=r.json.map(function(m){
+      var paths=[];try{paths=JSON.parse(m.image_paths||'[]')}catch(e){}
+      return '<div class="ig-post"><div class="ig-ph">'+avatarOfUid(m.author)
+        +'<div><b>'+esc(roleNameOfUid(m.author))+'</b><span>'+fmtTime(m.created_at)+'</span></div></div>'
+        +(paths.length?'<div class="ig-pimg"><img data-sticker-path="'+esc(paths[0])+'" alt="照片" src="'+esc(state.stickerUrls[paths[0]]||'')+'"></div>':'')
+        +(m.body?'<div class="ig-pf"><b>'+esc(roleNameOfUid(m.author))+'</b> '+esc(m.body)+'</div>':'')
+        +'</div>';
+    }).join('');
+    signStickerImgs(feed);
+  }).catch(function(){});
 }
 
 /* ---------- 聊天室 ---------- */
@@ -2118,10 +2516,17 @@ function openRoom(room,channel){
   channel=channel||state.channel||'wechat';state.channel=channel;
   stopPolling();state.view='room';state.room=room;state.messages=[];state.lastId=0;
   var av=roomAvatar(room);
-  app.innerHTML='<div class="chat-skin skin-'+channel+'"><div class="chat-head"><button class="back" id="btnBack">‹</button>'
-    +(av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>')
-    +'<div class="wx-head-title"><b>'+esc(roomTitle(room))+'</b><div class="sub">'
-    +(room==='family'?'葙葙、爸爸、媽媽、弟弟':'一對一聊天')+'</div></div>'
+  var headAv=av.role?avatarHtml(av.role):'<div class="avatar '+av.cls+'">'+esc(av.ch)+'</div>';
+  var headMid=channel==='moru'
+    ?'<div class="head-pill">'+headAv+'<div><b>'+esc(roomTitle(room))+'</b><div class="sub">'
+      +(room==='family'?'我們一家':'一對一聊天')+'</div></div></div>'
+    :channel==='imessage'
+    ?'<div class="head-center">'+headAv+'<b>'+esc(roomTitle(room))+' ›</b><div class="sub">'
+      +(room==='family'?familyNames():'iMessage')+'</div></div>'
+    :headAv+'<div class="wx-head-title"><b>'+esc(roomTitle(room))+'</b><div class="sub">'
+      +(room==='family'?familyNames():'一對一聊天')+'</div></div>';
+  app.innerHTML='<div class="chat-skin skin-'+channel+(room==='family'?' room-family':'')+'"><div class="chat-head"><button class="back" id="btnBack">‹</button>'
+    +headMid
     +'<button class="wx-dots" id="btnWxDots" aria-label="更多">···</button></div>'
     +'<div class="wx-menu" id="wxMenu" style="display:none">'
       +'<button id="wxMenuBg">🖼 聊天背景</button>'
@@ -2141,10 +2546,12 @@ function openRoom(room,channel){
     +'<input id="imgInput" type="file" accept="image/*" multiple style="display:none">'
     +'<div class="quote-bar" id="quoteBar"><span class="q-text" id="quoteText"></span><button id="quoteCancel" aria-label="取消引用">✕</button></div>'
     +'<div class="composer"><button class="mic" id="btnMic" title="語音">🎙</button>'
-    +'<input id="txtInput" type="text" placeholder="輸入訊息" autocomplete="off">'
+    +'<input id="txtInput" type="text" placeholder="'
+    +(channel==='moru'?'message…':channel==='imessage'?'iMessage訊息':channel==='ig'?'傳訊息…':'輸入訊息')
+    +'" autocomplete="off">'
     +'<button class="sticker-btn" id="btnSticker" title="表情包">😊</button>'
     +'<button class="plus-btn" id="btnPlus" title="更多">＋</button>'
-    +'<button class="send" id="btnSend">送出</button></div></div>';
+    +'<button class="send" id="btnSend">'+(channel==='wechat'?'送出':channel==='ig'?'傳送':'↑')+'</button></div></div>';
   document.getElementById('btnBack').onclick=function(){
     loadSummaries().then(function(){showList(channel)}).catch(function(){showList(channel)});
   };
@@ -2285,7 +2692,9 @@ function renderMessages(scrollBottom){
       +esc((qName?qName+'：':'')+qPrev)+'</button>':'';
     html+='<div class="row'+(mine?' me':'')+'" data-mid="'+m.id+'">'
       +avatarHtml(role)
-      +'<div class="msgwrap"><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
+      +'<div class="msgwrap"><div class="sender">'+esc(mine?nameOf(myRole()):nameOf(role))
+      +'<span class="stime">'+fmtTime(m.created_at)+'</span></div>'
+      +(state.channel==='moru'?'<div class="moru-hearts">♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥ ♥</div>':'')
       +quoteHtml
       +((m.kind==='money'||m.kind==='invite')?inner:'<div class="bubble'+(m.kind==='sticker'?' sticker-bubble':m.kind==='image'?' image-bubble':'')+'">'+inner+'</div>')
       +(mine?receiptHtml(m):'')+'</div>'
@@ -5464,37 +5873,54 @@ function loadMoments(){
 function showNotes(tab){
   stopPolling();state.view='notes';state.room=null;
   tab=tab||'all';
-  app.innerHTML=famPageHead('備忘錄')
-    +'<div class="fam-scroll">'
-    +'<div class="note-tabs">'
-    +'<button data-note-tab="all"'+(tab==='all'?' class="on"':'')+'>全部</button>'
-    +'<button data-note-tab="shared"'+(tab==='shared'?' class="on"':'')+'>家人共享</button>'
-    +'<button data-note-tab="mine"'+(tab==='mine'?' class="on"':'')+'>我的私人</button></div>'
-    +'<button class="fam-publish" id="noteNew" style="width:100%;margin-bottom:14px">＋ 新備忘錄</button>'
-    +'<div id="noteList"><div class="notice">載入中…</div></div></div>';
+  app.innerHTML='<div class="notes-wrap">'
+    +'<div class="notes-top"><button class="notes-round" id="btnBack" aria-label="返回">‹</button>'
+    +'<div class="notes-top-right"><button class="notes-round" id="noteNew" aria-label="新備忘錄">🗂＋</button>'
+    +'<button class="notes-edit" id="noteEditBtn">編輯</button></div></div>'
+    +'<div class="notes-scroll"><div class="notes-big">檔案夾</div>'
+    +'<div class="notes-sec">我們一家</div>'
+    +'<div class="folder-card">'
+    +'<button class="folder-row'+(tab==='all'?' on':'')+'" data-note-tab="all"><span class="f-ico">🗂</span><span class="f-name">全部備忘錄</span><span class="f-count" id="cntAll"></span><span class="f-chev">›</span></button>'
+    +'<button class="folder-row'+(tab==='shared'?' on':'')+'" data-note-tab="shared"><span class="f-ico">🗂</span><span class="f-name">家人共享</span><span class="f-count" id="cntShared"></span><span class="f-chev">›</span></button>'
+    +'<button class="folder-row'+(tab==='mine'?' on':'')+'" data-note-tab="mine"><span class="f-ico">🔒</span><span class="f-name">我的私人</span><span class="f-count" id="cntMine"></span><span class="f-chev">›</span></button>'
+    +'</div><div class="notes-sec">備忘錄</div>'
+    +'<div id="noteList"><div class="notice">載入中…</div></div></div>'
+    +'<div class="notes-bottom"><label class="notes-search">🔍<input id="noteSearch" type="search" placeholder="搜尋" autocomplete="off"></label>'
+    +'<button class="notes-round" id="noteNew2" aria-label="新備忘錄">✎</button></div></div>';
   document.getElementById('btnBack').onclick=function(){showDesktop()};
   Array.prototype.forEach.call(document.querySelectorAll('[data-note-tab]'),function(b){
     b.onclick=function(){showNotes(b.getAttribute('data-note-tab'))};
   });
   document.getElementById('noteNew').onclick=function(){showNoteEditor(null)};
+  document.getElementById('noteNew2').onclick=function(){showNoteEditor(null)};
+  document.getElementById('noteEditBtn').onclick=function(){showNoteEditor(null)};
+  var nsearch=document.getElementById('noteSearch');
+  if(nsearch)nsearch.oninput=function(){var q=nsearch.value.trim();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-note]'),function(el){
+      el.style.display=(!q||el.textContent.indexOf(q)>=0)?'':'none'});};
   api('/rest/v1/fam_notes?select=id,owner,title,body,shared,created_at,updated_at&order=updated_at.desc&limit=100')
   .then(function(r){
     if(state.view!=='notes')return;
     var list=document.getElementById('noteList');
     if(r.status!==200||!Array.isArray(r.json)){list.innerHTML=famNotReady('備忘錄');return}
+    var allNotes=r.json;
+    var setCnt=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v};
+    setCnt('cntAll',allNotes.length);
+    setCnt('cntShared',allNotes.filter(function(n){return n.shared}).length);
+    setCnt('cntMine',allNotes.filter(function(n){return !n.shared&&n.owner===state.session.user_id}).length);
     var notes=r.json.filter(function(n){
       if(tab==='shared')return n.shared;
       if(tab==='mine')return !n.shared&&n.owner===state.session.user_id;
       return true;
     });
-    if(!notes.length){list.innerHTML='<div class="notice">這裡還沒有備忘錄<br>點上面新增一條吧</div>';return}
-    list.innerHTML=notes.map(function(n){
+    if(!notes.length){list.innerHTML='<div class="notice">這裡還沒有備忘錄<br>點右上角新增一條吧</div>';return}
+    list.innerHTML='<div class="notes-list-card">'+notes.map(function(n){
       return '<button class="note-card" data-note="'+n.id+'"><b>'+esc(n.title||'（無標題）')+'</b>'
         +(n.body?'<p>'+esc(n.body.length>120?n.body.slice(0,120)+'…':n.body)+'</p>':'')
         +'<div class="note-meta"><span class="note-badge'+(n.shared?'':' priv')+'">'
         +(n.shared?'家人共享':'我的私人')+'</span><span>'+esc(roleNameOfUid(n.owner))+'</span>'
         +'<span>'+fmtTime(n.updated_at||n.created_at)+'</span></div></button>';
-    }).join('');
+    }).join('')+'</div>';
     Array.prototype.forEach.call(list.querySelectorAll('[data-note]'),function(el){
       el.onclick=function(){
         var n=notes.filter(function(x){return String(x.id)===el.getAttribute('data-note')})[0];
@@ -5674,7 +6100,7 @@ function famBackTarget(){
       return{el:page,action:function(){
         loadSummaries().then(function(){showList(channel)})
           .catch(function(){showList(channel)})}};
-    case 'list': case 'wx-contacts': case 'wx-discover': case 'wx-me':
+    case 'list': case 'ig': case 'wx-contacts': case 'wx-discover': case 'wx-me':
     case 'placeholder': case 'notes': case 'album':
       return{el:page,action:showDesktop};
     case 'wx-fav':
