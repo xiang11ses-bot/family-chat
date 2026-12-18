@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-24">
-<!-- FAM_VERSION:20261217-24 -->
+<meta name="fam-version" content="20261217-25">
+<!-- FAM_VERSION:20261217-25 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -335,11 +335,33 @@ html,body{font-size:15px}
 .mall-item button{width:100%;border:0;border-radius:11px;padding:10px;background:#e56b8c;color:#fff;font-weight:700;font-size:14.5px}
 .balance-set{display:flex;gap:9px;margin:0 0 12px}.balance-set input{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}.balance-set button{border:0;border-radius:12px;padding:0 16px;background:#d97f36;color:#fff;font-weight:800}.mall-recipient{display:flex;align-items:center;gap:9px;margin:0 2px 11px;font-size:14px;color:var(--muted)}.mall-recipient select{flex:1;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:15px;font-family:inherit}
 .sec-title{font-size:16px;font-weight:800;margin:18px 2px 10px}
-.swatch-row{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 6px}
-.swatch{width:42px;height:42px;border-radius:13px;border:2px solid transparent;padding:0}
-.swatch.on{border-color:#8a6a55;box-shadow:0 0 0 2px #fff inset}
-.bubble-preview{background:#ededed;border-radius:14px;padding:14px;margin:10px 0}
-.bubble-preview .bubble{margin-left:auto}
+.set-page{flex:1;display:flex;flex-direction:column;min-height:0}
+.set-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.set-head h1{font-size:17px;margin:0;font-weight:700;text-align:center;color:var(--ink)}
+.set-back{justify-self:start;border:0;background:transparent;color:#77809a;font-size:15px;padding:6px 2px;font-family:inherit}
+.set-list{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.set-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff;padding:16px 14px;font-size:16px;color:var(--ink);text-align:left;border-bottom:1px solid #f3ece5;font-family:inherit}
+.set-item:last-child{border-bottom:0}
+.set-item .si{font-size:20px;width:28px;text-align:center;flex:none}
+.set-item .sn{flex:1;min-width:0}
+.set-item .sn small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.set-item .chev{color:#c7c7cc;font-size:18px;flex:none}
+.set-card h3{font-size:15px;margin:0 0 10px;color:var(--ink)}
+.bub-tip{font-size:12.5px;color:var(--muted);line-height:1.6;margin:2px 4px 12px}
+.bub-seg{display:flex;background:#eef0f5;border-radius:14px;padding:3px;margin-bottom:10px}
+.bub-seg button{flex:1;border:0;background:transparent;padding:10px;border-radius:11px;font-size:15px;color:#77809a;font-family:inherit}
+.bub-seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 2px 8px #3a3f5414}
+.bub-status{font-size:12px;color:var(--muted);margin:0 4px 6px}
+.bub-prev{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:#f1f3f8;border:1px solid #eceef3;margin:6px 0 12px}
+.bub-prev .row{margin:3px 0}
+.bub-tpls{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch}
+.bub-tpls button{flex:none;border:0;background:#eef0f5;color:#5d6579;border-radius:12px;padding:9px 14px;font-size:14px;font-family:inherit}
+.bub-code{width:100%;min-height:210px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;border:1px solid #e4e7ee;border-radius:14px;padding:12px;background:#fbfbfd;color:#2b2d33;resize:vertical;tab-size:2;white-space:pre;overflow:auto;box-sizing:border-box}
+.bub-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bub-btn{border:0;background:#eef0f5;color:#5d6579;border-radius:12px;padding:11px 16px;font-size:14.5px;font-weight:600;font-family:inherit}
+.bub-btn.main{background:#77809a;color:#fff}
+.bub-help{font-size:12.5px;line-height:1.75;color:#6f7380}
+.bub-help code{background:#f1f3f8;padding:1px 5px;border-radius:5px;font-size:11.5px;word-break:break-all}
 .icon-set-row{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--line)}
 .icon-set-row:last-child{border-bottom:0}
 .icon-set-row .glyph{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:20px;overflow:hidden;flex:none}
@@ -809,7 +831,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-24';
+const FAM_VERSION='20261217-25';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -855,6 +877,7 @@ function famHealStorage(){
         localStorage.removeItem(LS_KEY);
     }
     badJson('fam_bubble_view_v1','object');
+    ['wechat','moru','ig','imessage'].forEach(function(c){badJson('fam_bub_'+c,'object')});
     badJson('fam_app_icons_v1','object');
     badJson('fam_chat_bg_v1','object');
     badJson('fam_members_cache_v1','array');
@@ -1093,7 +1116,7 @@ function loadMembers(){
     r.json.forEach(function(m){state.members[m.role]=m});
     var me=r.json.filter(function(m){return m.user_id===state.session.user_id})[0];
     state.member=me||null;
-    if(me)loadAvatarUrls();
+    if(me){loadAvatarUrls();try{bubApplyAll()}catch(e){}}
     return !!me;
   }
   return api('/rest/v1/fam_members?select=user_id,role,display_name,avatar_path,bubble_css')
@@ -1426,252 +1449,393 @@ function uploadAvatar(file){
   };
   reader.readAsDataURL(file);
 }
-function showSettings(back){
-  if(back)state.settingsBack=back;
-  stopPolling();state.view='settings';state.room=null;
-  var w=wallpaper();
-  app.innerHTML='<div class="page-head"><button class="back" id="btnBack">‹</button><h1>設定</h1></div>'
-    +'<div class="set-body">'
-    +'<div class="set-card"><h2>目前帳號</h2><div class="set-row">'
-    +avatarHtml(myRole())
-    +'<div class="who"><b>'+esc(nameOf(myRole()))+'</b><div>'+esc(state.session.email)+'</div></div>'
-    +'</div>'
-    +'<label class="set-btn" for="avatarInput">換我的頭像</label>'
-    +'<input id="avatarInput" type="file" accept="image/*" style="display:none">'
-    +'<div class="set-note" id="avatarMsg">只能換自己的頭像，換好家人都看得到。</div></div>'
-    +'<div class="set-card"><h2>桌面壁紙</h2>'
-    +'<div class="wall-preview"'+(w?' style="background-image:url('+w+')"':'')+'></div>'
-    +'<label class="set-btn" for="wallInput">換一張壁紙</label>'
-    +'<input id="wallInput" type="file" accept="image/*" style="display:none">'
-    +(w?'<button class="set-btn" id="wallReset">恢復預設壁紙</button>':'')
-    +'<div class="set-note">壁紙只存在這台手機裡，不會傳給家人，每個人可以放自己喜歡的。</div></div>'
-    +'<div class="set-card"><h2>氣泡樣式（我這邊看的）</h2>'
-    +'<div class="set-note" style="margin-top:0">自己和對方的氣泡都能調，只存在這台手機、只影響你這邊看到的樣子，不會同步給家人；家人各自調他們那邊。</div>'
-    +[['me','我的氣泡',''],['them','對方的氣泡','Them']].map(function(g){
-        var suf=g[2];
-        return '<div class="set-note" style="font-weight:700;color:var(--ink)">'+g[1]+'</div>'
-        +'<div class="swatch-row" id="bubbleSwatches'+suf+'"></div>'
-        +['wechat','moru','ig','imessage'].map(function(c){
-            return '<div class="set-note">'+CHANNELS[c].name+'</div>'
-              +'<select class="set-select" data-bubble-app'+(suf?'-them':'')+'="'+c+'">'
-              +'<option value="">跟上面一樣</option>'
-              +Object.keys(BUBBLE_PRESETS).map(function(k){
-                  return '<option value="'+k+'">'+BUBBLE_PRESETS[k].name+'</option>'}).join('')
-              +'</select>'}).join('')
-        +'<label class="set-note">自訂 CSS（進階，可留空；例如 background:#ffe3c2;border-radius:20px）</label>'
-        +'<textarea class="set-textarea" id="bubbleCss'+suf+'" maxlength="500" placeholder="background:#ffe3c2;color:#7a4a22"></textarea>'
-        +'<div class="bubble-preview"><div class="bubble" id="bubblePreview'+suf+'">'+(suf?'對方這樣好看嗎':'這樣好看嗎')+'</div></div>';
-      }).join('')
-    +'<button class="set-btn" id="btnBubbleSave">儲存氣泡樣式（只存這台手機）</button>'
-    +'<div class="set-note" id="bubbleMsg"></div></div>'
-    +'<div class="set-card"><h2>表情包</h2>'
-    +'<div class="set-note" style="margin-top:0">在這裡批量導入／刪除自己的表情包，聊天時點 😊 就能用。看到家人傳的好看表情包，長按可以存到自己的表情包。</div>'
-    +'<div class="sticker-set-grid" id="stickerSetGrid"></div>'
-    +'<label class="set-btn" for="stickerInput">批量導入表情包</label>'
-    +'<input id="stickerInput" type="file" accept="image/*" multiple style="display:none">'
-    +'<div class="set-note" id="stickerMsg"></div></div>'
-    +'<div class="set-card"><h2>桌面圖標</h2>'
-    +'<div class="set-note" style="margin-top:0">上傳圖片換掉桌面 App 圖標，只存在這台手機，每個人可以放自己的。</div>'
-    +'<div id="iconSetList"></div></div>'
-    +'<div class="set-card"><h2>訊息提醒</h2>'
-    +'<div class="set-note" id="notifyStatus" style="margin-top:0">'+esc(notifyStatusText())+'</div>'
-    +'<button class="set-btn" id="btnNotify">開啟訊息提醒</button>'
-    +'<button class="set-btn" id="btnPush">開啟關閉網站也能收到的通知</button>'
-    +'<div class="set-note" id="pushStatus">推播狀態確認中…</div>'
-    +'<div class="set-note">開啟推播後，就算把網站退到後台或關掉，家人傳訊息也會跳系統通知，點一下直接進聊天室。iPhone 要先把小屋加入主畫面，再從桌面圖標打開來開啟（iOS 16.4 以上）。</div></div>'
-    +'<div class="set-card"><h2>加入桌面</h2>'
-    +(state.deferredInstall?'<button class="set-btn" id="btnInstall">安裝到桌面</button>':'')
-    +'<ol class="set-steps">'
-    +'<li>Android：用 <b>Chrome</b> 開這個網站，點右上角 ⋮，選「加入主畫面」或「安裝應用程式」。（Google 搜尋 App 裡面沒辦法加，要用 Chrome 開。）</li>'
-    +'<li>iPhone：用 Safari 開，點下方分享按鈕，選「加入主畫面」。</li></ol></div>'
-    +'<div class="set-card"><h2>音樂／影廳接口</h2>'
-    +'<div class="set-note" style="margin-top:0">不填也能用：預設用已驗證的公開接口，失敗會自動換備援。填了自己的接口會優先用，失敗再輪替公開備援。只存在這台手機。</div>'
-    +'<label class="set-note">網易雲接口地址（自訂，可留空）</label>'
-    +'<input class="set-input" id="ncmApiInput" type="url" placeholder="https://你的接口地址" value="'+esc(customNcmApi())+'">'
-    +'<label class="set-note">影廳 B 站代理前綴（自訂，可留空；例如 https://代理/?url=）</label>'
-    +'<input class="set-input" id="biliProxyInput" type="url" placeholder="留空用預設代理鏈" value="'+esc(customBiliProxy())+'">'
-    +'<button class="set-btn" id="btnApiSave">儲存接口設定</button>'
-    +'<button class="set-btn" id="btnApiTest">測試接口</button>'
-    +'<div class="set-note" id="apiMsg"></div>'
-    +'<div class="set-note">想要自己的網易雲接口：複製下面連結用瀏覽器打開，可在 Vercel 一鍵部署，部署好把你的地址填回上面。</div>'
-    +'<div class="api-link" id="apiDeployLink">https://vercel.com/new/clone?repository-url=https://github.com/NeteaseCloudMusicApiEnhanced/api-vercel-init</div>'
-    +'<button class="set-btn" id="btnApiCopy">複製一鍵部署連結</button>'
-    +'<button class="set-btn" id="btnApiOpen">打開一鍵部署</button></div>'
-    +'<div class="set-card"><h2>版本與更新</h2>'
-    +'<div class="set-note" style="margin-top:0">目前版本：<b id="famCurVer">'+FAM_VERSION+'</b></div>'
-    +'<button class="set-btn" id="btnCheckUpdate">檢查更新</button>'
-    +'<div class="set-note" id="updateMsg">小屋會自己檢查新版本；如果一直沒更新，點上面按鈕手動檢查。</div></div>'
-    +'<div class="set-card"><h2>小屋</h2>'
-    +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
-    +'<button class="set-btn danger" id="btnLogout">登出</button></div>'
-    +'</div>';
-  document.getElementById('btnBack').onclick=function(){(state.settingsBack||showDesktop)()};
-  /* 氣泡設定：本機視圖，自己/對方兩組，不同步給家人 */
-  var bubbleGroups=[{side:'me',suf:'',attr:'data-bubble-app'},
-                    {side:'them',suf:'Them',attr:'data-bubble-app-them'}];
-  bubbleGroups.forEach(function(g){
-    var cfg=bubbleCfgOf(g.side);
-    g.preset=cfg.preset||'default';
-    var swBox=document.getElementById('bubbleSwatches'+g.suf);
-    swBox.innerHTML=Object.keys(BUBBLE_PRESETS).map(function(k){
-      var pr=BUBBLE_PRESETS[k];
-      return '<button class="swatch'+(g.preset===k?' on':'')+'" data-preset="'+k
-        +'" title="'+pr.name+'" style="background:'+(pr.sw||'#f3ddcb')+'"></button>';
-    }).join('');
-    document.getElementById('bubbleCss'+g.suf).value=cfg.css||'';
-    Array.prototype.forEach.call(document.querySelectorAll('['+g.attr+']'),function(sel){
-      sel.value=(cfg.apps&&cfg.apps[sel.getAttribute(g.attr)])||'';
-      sel.onchange=function(){previewBubbleGroup(g)};
-    });
-    Array.prototype.forEach.call(swBox.querySelectorAll('[data-preset]'),function(el){
-      el.onclick=function(){
-        g.preset=el.getAttribute('data-preset');
-        Array.prototype.forEach.call(swBox.querySelectorAll('.swatch'),function(x){x.classList.remove('on')});
-        el.classList.add('on');previewBubbleGroup(g);
-      };
-    });
-    document.getElementById('bubbleCss'+g.suf).oninput=function(){previewBubbleGroup(g)};
-    previewBubbleGroup(g);
-  });
-  function collectBubbleGroup(g){
-    var apps={};
-    Array.prototype.forEach.call(document.querySelectorAll('['+g.attr+']'),function(sel){
-      if(sel.value)apps[sel.getAttribute(g.attr)]=sel.value;
-    });
-    return{preset:g.preset,
-      css:sanitizeCss(document.getElementById('bubbleCss'+g.suf).value.trim()),apps:apps};
-  }
-  function previewBubbleGroup(g){
-    var cfg=collectBubbleGroup(g),parts=[];
-    if(BUBBLE_PRESETS[cfg.preset]&&BUBBLE_PRESETS[cfg.preset].css)parts.push(BUBBLE_PRESETS[cfg.preset].css);
-    if(cfg.css)parts.push(cfg.css);
-    document.getElementById('bubblePreview'+g.suf).setAttribute('style',parts.join(';'));
-  }
-  document.getElementById('btnBubbleSave').onclick=function(){
-    var view={me:collectBubbleGroup(bubbleGroups[0]),them:collectBubbleGroup(bubbleGroups[1])};
-    saveBubbleView(view);
-    document.getElementById('bubbleMsg').textContent='儲存好了，只在你這台手機生效，家人那邊不會變';
-  };
-  /* 表情包設定 */
-  renderStickerSettings();
-  document.getElementById('stickerInput').onchange=function(){
-    var files=Array.prototype.slice.call(this.files||[]);
-    this.value='';
-    if(files.length)importStickers(files);
-  };
-  /* 圖標設定 */
-  var iconList=document.getElementById('iconSetList');
-  function renderIconList(){
-    var icons=appIcons();
-    iconList.innerHTML=APPS.map(function(a){
-      var custom=icons[a.id];
-      return '<div class="icon-set-row"><span class="glyph '+a.cls+'">'
-        +(custom?'<img src="'+custom+'" alt="">':a.glyph)+'</span>'
-        +'<span class="i-name">'+esc(a.name)+'</span>'
-        +'<label for="iconInput-'+a.id+'">上傳</label>'
-        +'<input id="iconInput-'+a.id+'" type="file" accept="image/*" style="display:none" data-icon-app="'+a.id+'">'
-        +(custom?'<button data-icon-reset="'+a.id+'">恢復</button>':'')
-        +'</div>';
-    }).join('');
-    Array.prototype.forEach.call(iconList.querySelectorAll('[data-icon-app]'),function(inp){
-      inp.onchange=function(){
-        var f=inp.files&&inp.files[0];if(!f)return;
-        var appId=inp.getAttribute('data-icon-app');
-        var reader=new FileReader();
-        reader.onload=function(){
-          var img=new Image();
-          img.onload=function(){
-            var side=Math.min(img.width,img.height),size=192;
-            var c=document.createElement('canvas');c.width=size;c.height=size;
-            c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
-            var icons2=appIcons();icons2[appId]=c.toDataURL('image/png');
-            saveAppIcons(icons2);renderIconList();
-          };
-          img.onerror=function(){alert('這張圖讀不出來，換一張試試')};
-          img.src=reader.result;
-        };
-        reader.readAsDataURL(f);
-      };
-    });
-    Array.prototype.forEach.call(iconList.querySelectorAll('[data-icon-reset]'),function(btn){
-      btn.onclick=function(){
-        var icons2=appIcons();delete icons2[btn.getAttribute('data-icon-reset')];
-        saveAppIcons(icons2);renderIconList();
-      };
-    });
-  }
-  renderIconList();
-  document.getElementById('btnApiSave').onclick=function(){
-    var ncm=cleanApiBase(document.getElementById('ncmApiInput').value);
-    var proxy=document.getElementById('biliProxyInput').value.trim();
-    try{
-      if(ncm)localStorage.setItem('fam_ncm_api_custom',ncm);else localStorage.removeItem('fam_ncm_api_custom');
-      if(proxy)localStorage.setItem('fam_bili_proxy_custom',proxy);else localStorage.removeItem('fam_bili_proxy_custom');
-      localStorage.removeItem('fam_ncm_api_good');
-    }catch(e){}
-    document.getElementById('apiMsg').textContent=ncm?'儲存好了，音樂會優先用你的接口，失敗自動換備援':'儲存好了，使用預設公開接口順序';
-  };
-  document.getElementById('btnApiTest').onclick=function(){
-    var msg=document.getElementById('apiMsg');msg.textContent='測試中…';
-    document.getElementById('btnApiSave').click();
-    ncmGet('/top/song?type=0').then(function(){msg.textContent='網易雲接口通了 ✓'})
-      .catch(function(){msg.textContent='網易雲接口現在不通，會自動換備援；檢查一下地址'});
-  };
-  document.getElementById('btnApiCopy').onclick=function(){
-    var link=document.getElementById('apiDeployLink').textContent;
-    if(navigator.clipboard)navigator.clipboard.writeText(link);
-    document.getElementById('apiMsg').textContent='一鍵部署連結已複製';
-  };
-  document.getElementById('btnApiOpen').onclick=function(){
-    window.open(document.getElementById('apiDeployLink').textContent,'_blank');
-  };
-  document.getElementById('btnNotify').onclick=function(){requestNotifyPermission().then(function(){enablePush()})};
-  document.getElementById('btnPush').onclick=function(){enablePush()};
-  refreshPushStatus();
-  var installBtn=document.getElementById('btnInstall');
-  if(installBtn)installBtn.onclick=function(){promptInstall()};
-  document.getElementById('btnCheckUpdate').onclick=function(){
-    var m=document.getElementById('updateMsg');m.textContent='檢查中…';
-    famCheckUpdate(true).then(function(v){
-      if(!v){m.textContent='檢查不到，網路可能不太穩，再點一次試試';return}
-      if(famVerNum(v)>famVerNum(FAM_VERSION))m.textContent='有新版本 '+v+'，正在更新…';
-      else m.textContent='已經是最新版了（'+FAM_VERSION+'）';
-    });
-  };
-  document.getElementById('btnLock').onclick=function(){showLock()};
-  document.getElementById('btnLogout').onclick=function(){
-    if(confirm('確定要登出嗎？'))logout();
-  };
-  var reset=document.getElementById('wallReset');
-  if(reset)reset.onclick=function(){
-    try{localStorage.removeItem(WALL_KEY)}catch(e){}
-    showSettings();
-  };
-  document.getElementById('avatarInput').onchange=function(){
-    var f=this.files&&this.files[0];
-    if(f)uploadAvatar(f);
-  };
-  document.getElementById('wallInput').onchange=function(){
-    var f=this.files&&this.files[0];
-    if(!f)return;
-    var reader=new FileReader();
-    reader.onload=function(){
-      var img=new Image();
-      img.onload=function(){
-        var max=1080,scale=Math.min(1,max/Math.max(img.width,img.height));
-        var c=document.createElement('canvas');
-        c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
-        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-        try{
-          localStorage.setItem(WALL_KEY,c.toDataURL('image/jpeg',0.82));
-          showSettings();
-        }catch(e){alert('這張圖太大了，換一張小一點的試試')}
-      };
-      img.onerror=function(){alert('這張圖讀不出來，換一張試試')};
-      img.src=reader.result;
+/* ---------- 總設定：清單 + 子頁（跟自用站一樣） ---------- */
+var SET_ITEMS=[
+  {id:'appearance',icon:'🖼️',name:'外觀與桌面'},
+  {id:'icons',icon:'🎀',name:'圖標更換'},
+  {id:'avatar',icon:'👤',name:'頭像'},
+  {id:'bubble',icon:'💭',name:'APP 氣泡更換'},
+  {id:'chatbg',icon:'🌄',name:'聊天背景圖'},
+  {id:'stickers',icon:'😊',name:'表情包'},
+  {id:'notify',icon:'🔔',name:'訊息提醒'},
+  {id:'api',icon:'🔌',name:'音樂／影廳接口'},
+  {id:'version',icon:'🔄',name:'版本與更新'}
+];
+function setHead(title,backLabel,backFn){
+  return '<div class="set-head"><button class="set-back" id="btnBack">‹ '+esc(backLabel)+'</button>'
+    +'<h1>'+esc(title)+'</h1><span></span></div>';
+}
+function showSettings(back,label){
+  if(back){state.settingsBack=back;state.settingsBackLabel=label||'主螢幕'}
+  stopPolling();state.view='settings';state.room=null;state.setPage=null;
+  bubDraftClear();
+  app.innerHTML='<div class="set-page">'+setHead('總設定',state.settingsBackLabel||'主螢幕')
+    +'<div class="set-body"><div class="set-list">'
+    +SET_ITEMS.map(function(it){
+      var sub=it.id==='bubble'?bubHomeStatus():'';
+      return '<button class="set-item" data-set-page="'+it.id+'">'
+        +'<span class="si">'+it.icon+'</span>'
+        +'<span class="sn">'+it.name+(sub?'<small>'+esc(sub)+'</small>':'')+'</span>'
+        +'<span class="chev">›</span></button>';
+    }).join('')
+    +'</div></div></div>';
+  document.getElementById('btnBack').onclick=function(){
+    (state.settingsBack||showDesktop)()};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-set-page]'),function(el){
+    el.onclick=function(){
+      var p=el.getAttribute('data-set-page');
+      if(p==='bubble')showBubbleHome();else showSetPage(p);
     };
-    reader.readAsDataURL(f);
-  };
+  });
+}
+function bubHomeStatus(){
+  var on=Object.keys(BUB_APPS).filter(function(c){
+    var sv=bubSaved(c);return sv.on&&sv.css.trim()});
+  return on.length?on.map(function(c){return BUB_APPS[c].n}).join('、')+' 使用自訂 CSS':'';
+}
+function showSetPage(page){
+  stopPolling();state.view='settings';state.room=null;state.setPage=page;
+  if(page!=='bubble-app')bubDraftClear();
+  var item=SET_ITEMS.filter(function(x){return x.id===page})[0];
+  var title=item?item.name:'設定';
+  var body='';
+  if(page==='avatar'){
+    body='<div class="set-card"><h2>目前帳號</h2><div class="set-row">'
+      +avatarHtml(myRole())
+      +'<div class="who"><b>'+esc(nameOf(myRole()))+'</b><div>'+esc(state.session.email)+'</div></div>'
+      +'</div>'
+      +'<label class="set-btn" for="avatarInput">換我的頭像</label>'
+      +'<input id="avatarInput" type="file" accept="image/*" style="display:none">'
+      +'<div class="set-note" id="avatarMsg">只能換自己的頭像，換好家人都看得到。</div></div>'
+      +'<div class="set-card"><h2>小屋</h2>'
+      +'<button class="set-btn" id="btnLock">回到鎖屏</button>'
+      +'<button class="set-btn danger" id="btnLogout">登出</button></div>';
+  }else if(page==='appearance'){
+    var w=wallpaper();
+    body='<div class="set-card"><h2>桌面壁紙</h2>'
+      +'<div class="wall-preview"'+(w?' style="background-image:url('+w+')"':'')+'></div>'
+      +'<label class="set-btn" for="wallInput">換一張壁紙</label>'
+      +'<input id="wallInput" type="file" accept="image/*" style="display:none">'
+      +(w?'<button class="set-btn" id="wallReset">恢復預設壁紙</button>':'')
+      +'<div class="set-note">壁紙只存在這台手機裡，不會傳給家人，每個人可以放自己喜歡的。</div></div>'
+      +'<div class="set-card"><h2>加入桌面</h2>'
+      +(state.deferredInstall?'<button class="set-btn" id="btnInstall">安裝到桌面</button>':'')
+      +'<ol class="set-steps">'
+      +'<li>Android：用 <b>Chrome</b> 開這個網站，點右上角 ⋮，選「加入主畫面」或「安裝應用程式」。（Google 搜尋 App 裡面沒辦法加，要用 Chrome 開。）</li>'
+      +'<li>iPhone：用 Safari 開，點下方分享按鈕，選「加入主畫面」。</li></ol></div>';
+  }else if(page==='icons'){
+    body='<div class="set-card"><h2>桌面圖標</h2>'
+      +'<div class="set-note" style="margin-top:0">上傳圖片換掉桌面 App 圖標，只存在這台手機，每個人可以放自己的。</div>'
+      +'<div id="iconSetList"></div></div>';
+  }else if(page==='chatbg'){
+    var map=chatBgMap(),keys=Object.keys(map);
+    body='<div class="set-card"><h2>聊天背景圖</h2>'
+      +'<div class="set-note" style="margin-top:0">在聊天室裡點右上角「聊天背景」就能換，每個房間、每個 App 分開算，只存在這台手機，不會串到家人那邊。</div>'
+      +(keys.length?keys.map(function(k){
+          var parts=k.split('|'),ch=parts[0],room=parts[1];
+          var bg=map[k],prev=bg&&bg.type==='image'
+            ?'background-image:url('+bg.value+');background-size:cover'
+            :'background:'+((bg&&bg.value)||'#f7efe4');
+          return '<div class="icon-set-row"><span class="glyph" style="'+prev+'"></span>'
+            +'<span class="i-name">'+esc((CHANNELS[ch]?CHANNELS[ch].name:ch)+' · '+(ROOMS[room]?roomTitle(room):room))+'</span>'
+            +'<button data-bg-clear="'+esc(k)+'">恢復預設</button></div>';
+        }).join('')
+        :'<div class="set-note">目前都還沒換過背景，全部是預設的。</div>')
+      +'</div>';
+  }else if(page==='stickers'){
+    body='<div class="set-card"><h2>表情包</h2>'
+      +'<div class="set-note" style="margin-top:0">在這裡批量導入／刪除自己的表情包，聊天時點 😊 就能用。看到家人傳的好看表情包，長按可以存到自己的表情包。</div>'
+      +'<div class="sticker-set-grid" id="stickerSetGrid"></div>'
+      +'<label class="set-btn" for="stickerInput">批量導入表情包</label>'
+      +'<input id="stickerInput" type="file" accept="image/*" multiple style="display:none">'
+      +'<div class="set-note" id="stickerMsg"></div></div>';
+  }else if(page==='notify'){
+    body='<div class="set-card"><h2>訊息提醒</h2>'
+      +'<div class="set-note" id="notifyStatus" style="margin-top:0">'+esc(notifyStatusText())+'</div>'
+      +'<button class="set-btn" id="btnNotify">開啟訊息提醒</button>'
+      +'<button class="set-btn" id="btnPush">開啟關閉網站也能收到的通知</button>'
+      +'<div class="set-note" id="pushStatus">推播狀態確認中…</div>'
+      +'<div class="set-note">開啟推播後，就算把網站退到後台或關掉，家人傳訊息也會跳系統通知，點一下直接進聊天室。iPhone 要先把小屋加入主畫面，再從桌面圖標打開來開啟（iOS 16.4 以上）。</div></div>';
+  }else if(page==='api'){
+    body='<div class="set-card"><h2>音樂／影廳接口</h2>'
+      +'<div class="set-note" style="margin-top:0">不填也能用：預設用已驗證的公開接口，失敗會自動換備援。填了自己的接口會優先用，失敗再輪替公開備援。只存在這台手機。</div>'
+      +'<label class="set-note">網易雲接口地址（自訂，可留空）</label>'
+      +'<input class="set-input" id="ncmApiInput" type="url" placeholder="https://你的接口地址" value="'+esc(customNcmApi())+'">'
+      +'<label class="set-note">影廳 B 站代理前綴（自訂，可留空；例如 https://代理/?url=）</label>'
+      +'<input class="set-input" id="biliProxyInput" type="url" placeholder="留空用預設代理鏈" value="'+esc(customBiliProxy())+'">'
+      +'<button class="set-btn" id="btnApiSave">儲存接口設定</button>'
+      +'<button class="set-btn" id="btnApiTest">測試接口</button>'
+      +'<div class="set-note" id="apiMsg"></div>'
+      +'<div class="set-note">想要自己的網易雲接口：複製下面連結用瀏覽器打開，可在 Vercel 一鍵部署，部署好把你的地址填回上面。</div>'
+      +'<div class="api-link" id="apiDeployLink">https://vercel.com/new/clone?repository-url=https://github.com/NeteaseCloudMusicApiEnhanced/api-vercel-init</div>'
+      +'<button class="set-btn" id="btnApiCopy">複製一鍵部署連結</button>'
+      +'<button class="set-btn" id="btnApiOpen">打開一鍵部署</button></div>';
+  }else if(page==='version'){
+    body='<div class="set-card"><h2>版本與更新</h2>'
+      +'<div class="set-note" style="margin-top:0">目前版本：<b id="famCurVer">'+FAM_VERSION+'</b></div>'
+      +'<button class="set-btn" id="btnCheckUpdate">檢查更新</button>'
+      +'<div class="set-note" id="updateMsg">小屋會自己檢查新版本；如果一直沒更新，點上面按鈕手動檢查。</div></div>';
+  }
+  app.innerHTML='<div class="set-page">'+setHead(title,'設定')+'<div class="set-body">'+body+'</div></div>';
+  document.getElementById('btnBack').onclick=function(){showSettings()};
+  wireSetPage(page);
+}
+function wireSetPage(page){
+  if(page==='avatar'){
+    document.getElementById('avatarInput').onchange=function(){
+      var f=this.files&&this.files[0];
+      if(f)uploadAvatar(f);
+    };
+    document.getElementById('btnLock').onclick=function(){showLock()};
+    document.getElementById('btnLogout').onclick=function(){
+      if(confirm('確定要登出嗎？'))logout();
+    };
+  }else if(page==='appearance'){
+    var reset=document.getElementById('wallReset');
+    if(reset)reset.onclick=function(){
+      try{localStorage.removeItem(WALL_KEY)}catch(e){}
+      showSetPage('appearance');
+    };
+    var installBtn=document.getElementById('btnInstall');
+    if(installBtn)installBtn.onclick=function(){promptInstall()};
+    document.getElementById('wallInput').onchange=function(){
+      var f=this.files&&this.files[0];
+      if(!f)return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        var img=new Image();
+        img.onload=function(){
+          var max=1080,scale=Math.min(1,max/Math.max(img.width,img.height));
+          var c=document.createElement('canvas');
+          c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+          c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+          try{
+            localStorage.setItem(WALL_KEY,c.toDataURL('image/jpeg',0.82));
+            showSetPage('appearance');
+          }catch(e){alert('這張圖太大了，換一張小一點的試試')}
+        };
+        img.onerror=function(){alert('這張圖讀不出來，換一張試試')};
+        img.src=reader.result;
+      };
+      reader.readAsDataURL(f);
+    };
+  }else if(page==='icons'){
+    var iconList=document.getElementById('iconSetList');
+    var renderIconList=function(){
+      var icons=appIcons();
+      iconList.innerHTML=APPS.map(function(a){
+        var custom=icons[a.id];
+        return '<div class="icon-set-row"><span class="glyph '+a.cls+'">'
+          +(custom?'<img src="'+custom+'" alt="">':a.glyph)+'</span>'
+          +'<span class="i-name">'+esc(a.name)+'</span>'
+          +'<label for="iconInput-'+a.id+'">上傳</label>'
+          +'<input id="iconInput-'+a.id+'" type="file" accept="image/*" style="display:none" data-icon-app="'+a.id+'">'
+          +(custom?'<button data-icon-reset="'+a.id+'">恢復</button>':'')
+          +'</div>';
+      }).join('');
+      Array.prototype.forEach.call(iconList.querySelectorAll('[data-icon-app]'),function(inp){
+        inp.onchange=function(){
+          var f=inp.files&&inp.files[0];if(!f)return;
+          var appId=inp.getAttribute('data-icon-app');
+          var reader=new FileReader();
+          reader.onload=function(){
+            var img=new Image();
+            img.onload=function(){
+              var side=Math.min(img.width,img.height),size=192;
+              var c=document.createElement('canvas');c.width=size;c.height=size;
+              c.getContext('2d').drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);
+              var icons2=appIcons();icons2[appId]=c.toDataURL('image/png');
+              saveAppIcons(icons2);renderIconList();
+            };
+            img.onerror=function(){alert('這張圖讀不出來，換一張試試')};
+            img.src=reader.result;
+          };
+          reader.readAsDataURL(f);
+        };
+      });
+      Array.prototype.forEach.call(iconList.querySelectorAll('[data-icon-reset]'),function(btn){
+        btn.onclick=function(){
+          var icons2=appIcons();delete icons2[btn.getAttribute('data-icon-reset')];
+          saveAppIcons(icons2);renderIconList();
+        };
+      });
+    };
+    renderIconList();
+  }else if(page==='chatbg'){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bg-clear]'),function(btn){
+      btn.onclick=function(){
+        var parts=btn.getAttribute('data-bg-clear').split('|');
+        setChatBg(parts[1],parts[0],null);
+        showSetPage('chatbg');
+      };
+    });
+  }else if(page==='stickers'){
+    renderStickerSettings();
+    document.getElementById('stickerInput').onchange=function(){
+      var files=Array.prototype.slice.call(this.files||[]);
+      this.value='';
+      if(files.length)importStickers(files);
+    };
+  }else if(page==='notify'){
+    document.getElementById('btnNotify').onclick=function(){requestNotifyPermission().then(function(){enablePush()})};
+    document.getElementById('btnPush').onclick=function(){enablePush()};
+    refreshPushStatus();
+  }else if(page==='api'){
+    document.getElementById('btnApiSave').onclick=function(){
+      var ncm=cleanApiBase(document.getElementById('ncmApiInput').value);
+      var proxy=document.getElementById('biliProxyInput').value.trim();
+      try{
+        if(ncm)localStorage.setItem('fam_ncm_api_custom',ncm);else localStorage.removeItem('fam_ncm_api_custom');
+        if(proxy)localStorage.setItem('fam_bili_proxy_custom',proxy);else localStorage.removeItem('fam_bili_proxy_custom');
+        localStorage.removeItem('fam_ncm_api_good');
+      }catch(e){}
+      document.getElementById('apiMsg').textContent=ncm?'儲存好了，音樂會優先用你的接口，失敗自動換備援':'儲存好了，使用預設公開接口順序';
+    };
+    document.getElementById('btnApiTest').onclick=function(){
+      var msg=document.getElementById('apiMsg');msg.textContent='測試中…';
+      document.getElementById('btnApiSave').click();
+      ncmGet('/top/song?type=0').then(function(){msg.textContent='網易雲接口通了 ✓'})
+        .catch(function(){msg.textContent='網易雲接口現在不通，會自動換備援；檢查一下地址'});
+    };
+    document.getElementById('btnApiCopy').onclick=function(){
+      var link=document.getElementById('apiDeployLink').textContent;
+      if(navigator.clipboard)navigator.clipboard.writeText(link);
+      document.getElementById('apiMsg').textContent='一鍵部署連結已複製';
+    };
+    document.getElementById('btnApiOpen').onclick=function(){
+      window.open(document.getElementById('apiDeployLink').textContent,'_blank');
+    };
+  }else if(page==='version'){
+    document.getElementById('btnCheckUpdate').onclick=function(){
+      var m=document.getElementById('updateMsg');m.textContent='檢查中…';
+      famCheckUpdate(true).then(function(v){
+        if(!v){m.textContent='檢查不到，網路可能不太穩，再點一次試試';return}
+        if(famVerNum(v)>famVerNum(FAM_VERSION))m.textContent='有新版本 '+v+'，正在更新…';
+        else m.textContent='已經是最新版了（'+FAM_VERSION+'）';
+      });
+    };
+  }
+}
+
+/* ---------- APP 氣泡更換：選 App → 預設氣泡／自訂 CSS（跟自用站一樣） ---------- */
+var bubTab='preset';
+function showBubbleHome(){
+  stopPolling();state.view='settings';state.room=null;state.setPage='bubble';
+  bubDraftClear();
+  app.innerHTML='<div class="set-page">'+setHead('APP 氣泡更換','設定')
+    +'<div class="set-body">'
+    +'<div class="bub-tip">選擇要更換氣泡的 APP。每個 APP 都可以用「預設氣泡」或「自訂 CSS」，原來的預設氣泡全部保留。自己和對方的氣泡一起調，只存在這台手機、只影響你這邊看到的樣子，不會同步給家人。</div>'
+    +'<div class="set-list">'
+    +Object.keys(BUB_APPS).map(function(c){
+      var A=BUB_APPS[c];
+      return '<button class="set-item" data-bub-app="'+c+'">'
+        +'<span class="si">'+A.ic+'</span>'
+        +'<span class="sn">'+esc(A.n)+'<small>'+esc(bubStatus(c))+'</small></span>'
+        +'<span class="chev">›</span></button>';
+    }).join('')
+    +'</div></div></div>';
+  document.getElementById('btnBack').onclick=function(){showSettings()};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bub-app]'),function(el){
+    el.onclick=function(){showBubbleApp(el.getAttribute('data-bub-app'))};
+  });
+}
+function bubPreviewHtml(c){
+  var me=myRole()||'daughter';
+  var them=Object.keys(state.members||{}).filter(function(r){return r!==me})[0]||'dad';
+  var rows=[['him','你好呀，今天過得怎麼樣？'],['me','很好～剛剛下班，好想你'],
+            ['him','那今晚一起看電影吧 ♡']];
+  return '<div class="bub-prev skin-'+c+'" id="bubPrevBox">'
+    +rows.map(function(r){
+      var mine=r[0]==='me';
+      return '<div class="row'+(mine?' me':'')+'">'+avatarHtml(mine?me:them)
+        +'<div class="msgwrap"><div class="bubble">'+esc(r[1])+'</div></div></div>';
+    }).join('')+'</div>';
+}
+function showBubbleApp(c,keepTab){
+  if(!BUB_APPS[c]){showBubbleHome();return}
+  stopPolling();state.view='settings';state.room=null;state.setPage='bubble-app';
+  var sv=bubSaved(c),active=sv.on&&sv.css.trim();
+  bubTab=keepTab||(active?'css':'preset');
+  BUB_DRAFT=bubTab==='css'?c:null;
+  var A=BUB_APPS[c];
+  var seg='<div class="bub-seg">'
+    +[['preset','預設氣泡'],['css','自訂 CSS']].map(function(t){
+      return '<button data-bub-tab="'+t[0]+'"'+(bubTab===t[0]?' class="on"':'')+'>'+t[1]+'</button>';
+    }).join('')+'</div>';
+  var status='<div class="bub-status" id="bubStatus">'
+    +(active?'聊天裡目前使用：自訂 CSS':'聊天裡目前使用：預設 · '+bubPresetName(c))+'</div>';
+  var body='';
+  if(bubTab==='preset'){
+    body='<div class="set-card"><h3>'+esc(A.presetTitle)+'</h3>'
+      +'<div class="set-note" style="margin-top:0">'+esc(A.presetDesc)+'</div>'
+      +'<button class="set-btn" id="bubUsePreset">使用'+esc(A.presetName)+'樣式</button></div>';
+  }else{
+    body='<div class="set-card"><h3>一鍵模板（點一下填進編輯框，再自己改）</h3>'
+      +'<div class="bub-tpls">'
+      +BUB_TPLS.map(function(t,i){
+        return '<button data-bub-tpl="'+i+'">'+esc(t.n)+'</button>'}).join('')
+      +'</div>'
+      +'<textarea class="bub-code" id="bubCode" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" placeholder=".him{ background:#fff; color:#333; border-radius:18px }&#10;.me{ background:#e8ecf6; color:#222; border-radius:18px }"></textarea>'
+      +'<div class="bub-btns">'
+      +'<button class="bub-btn main" id="bubSave">儲存並套用</button>'
+      +'<button class="bub-btn" id="bubDisable">停用自訂</button>'
+      +'<button class="bub-btn" id="bubClear">清空</button>'
+      +'</div></div>'
+      +'<div class="set-card bub-help"><h3>怎麼寫</h3>'
+      +'<div><code>.me</code> 代表我發的氣泡，<code>.him</code> 代表對方發的氣泡，<code>.all</code> 代表兩邊。</div>'
+      +'<div>也可以直接貼上 gallery 等網站的氣泡 CSS：<code>.message-sent</code>、<code>.message-received</code>、<code>.sent</code>、<code>.received</code>、<code>.bubble</code>、<code>.incoming .bubble</code> 等常見類名會自動對應到目前 APP 的氣泡。</div>'
+      +'<div>每條屬性會自動加上 <code>!important</code>，直接寫就行。上面的預覽是即時的。</div>'
+      +'<div>做角標／小裝飾：<code>.him::before{content:\'🎀\';position:absolute;left:-7px;top:-9px}</code>，氣泡本身記得加 <code>position:relative</code>。</div>'
+      +'<div>圖片氣泡：<code>background:url(圖片連結) center/cover</code>。</div>'
+      +'<div>也可以直接寫 APP 原本的選擇器，這個 APP 的是：</div>'
+      +'<div style="margin-top:4px;word-break:break-all"><code>我：'+esc(A.me)+'</code><br><code>對方：'+esc(A.him)+'</code></div>'
+      +'</div>';
+  }
+  app.innerHTML='<div class="set-page">'+setHead('氣泡 · '+A.n,'氣泡')
+    +'<div class="set-body">'+seg+status+bubPreviewHtml(c)+body+'</div></div>';
+  document.getElementById('btnBack').onclick=function(){showBubbleHome()};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-bub-tab]'),function(el){
+    el.onclick=function(){
+      var k=el.getAttribute('data-bub-tab');
+      if(k===bubTab)return;
+      bubTab=k;BUB_DRAFT=k==='css'?c:null;
+      showBubbleApp(c,bubTab);bubApplyAll();
+    };
+  });
+  bubApplyAll();
+  if(bubTab==='preset'){
+    document.getElementById('bubUsePreset').onclick=function(){
+      bubSet(c,{on:false});BUB_DRAFT=null;bubApplyAll();
+      showBubbleApp(c);famCopyToast('已切回'+A.presetName+'氣泡');
+    };
+  }else{
+    var ta=document.getElementById('bubCode');
+    ta.value=sv.css;
+    var tm=0;
+    ta.oninput=function(){
+      bubSet(c,{css:ta.value});
+      clearTimeout(tm);tm=setTimeout(bubApplyAll,200);
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bub-tpl]'),function(el){
+      el.onclick=function(){
+        ta.value=BUB_TPLS[Number(el.getAttribute('data-bub-tpl'))].css;
+        ta.oninput();
+      };
+    });
+    document.getElementById('bubSave').onclick=function(){
+      if(!ta.value.trim()){famCopyToast('先寫點 CSS，或點上面的模板');return}
+      bubSet(c,{on:true,css:ta.value});bubApplyAll();
+      document.getElementById('bubStatus').textContent='聊天裡目前使用：自訂 CSS';
+      famCopyToast('已套用到「'+A.n+'」聊天氣泡');
+    };
+    document.getElementById('bubDisable').onclick=function(){
+      bubSet(c,{on:false});bubTab='preset';BUB_DRAFT=null;
+      showBubbleApp(c,bubTab);bubApplyAll();famCopyToast('已切回預設氣泡');
+    };
+    document.getElementById('bubClear').onclick=function(){
+      ta.value='';ta.oninput();
+    };
+  }
 }
 
 /* ---------- 微信四分頁：微信 / 通訊錄 / 發現 / 我 ---------- */
@@ -1773,7 +1937,7 @@ function showWxMe(){
     +'</div>'+wxTabBar('me')+'</div>';
   bindWxTabs();
   document.getElementById('wxWallet').onclick=function(){showWallet(function(){showWeChat('me')})};
-  document.getElementById('wxSettings').onclick=function(){showSettings(function(){showWeChat('me')})};
+  document.getElementById('wxSettings').onclick=function(){showSettings(function(){showWeChat('me')},'微信')};
   document.getElementById('wxFav').onclick=function(){
     stopPolling();state.view='wx-fav';
     app.innerHTML='<div class="wx-wrap skin-wechat">'+wxTopBar('收藏')
@@ -1978,7 +2142,7 @@ function openRoom(room,channel){
     var mc=document.getElementById('wxMenuContacts');
     if(mc)mc.onclick=function(){showWeChat('contacts')};
     var ms=document.getElementById('wxMenuSettings');
-    if(ms)ms.onclick=function(){showSettings(function(){openRoom(room,channel)})};}
+    if(ms)ms.onclick=function(){showSettings(function(){openRoom(room,channel)},'聊天')};}
   applyChatBg();
   state.roomReads={};state.readsReady=false;state.quote=null;bindComposerExtras();
   fetchMessages(true).then(function(){if(state.view==='room'&&state.room===room&&state.channel===channel){markRead();loadRoomReads()}});
@@ -2090,7 +2254,6 @@ function renderMessages(scrollBottom){
     }else{
       inner=esc(stripQuoteMarker(m.body||''));
     }
-    var bStyle=bubbleStyleFor(role,state.channel);
     var mq=parseQuoteMarker(m.body);
     var qPrev=m.quote_preview||(mq&&mq.preview)||'';
     var qName=m.quote_sender_name||(mq&&mq.senderName)||'';
@@ -2101,7 +2264,7 @@ function renderMessages(scrollBottom){
       +avatarHtml(role)
       +'<div class="msgwrap"><div class="sender">'+esc(mine?'我':nameOf(role))+'</div>'
       +quoteHtml
-      +((m.kind==='money'||m.kind==='invite')?inner:'<div class="bubble'+(m.kind==='sticker'?' sticker-bubble':m.kind==='image'?' image-bubble':'')+'"'+(bStyle&&m.kind!=='sticker'&&m.kind!=='image'?' style="'+esc(bStyle)+'"':'')+'>'+inner+'</div>')
+      +((m.kind==='money'||m.kind==='invite')?inner:'<div class="bubble'+(m.kind==='sticker'?' sticker-bubble':m.kind==='image'?' image-bubble':'')+'">'+inner+'</div>')
       +(mine?receiptHtml(m):'')+'</div>'
       +'<div class="mtime">'+fmtTime(m.created_at)+'</div></div>';
   });
@@ -2820,58 +2983,224 @@ function sanitizeCss(css){
     return p+':'+v;
   }).filter(Boolean).join(';');
 }
-var BUBBLE_VIEW_KEY='fam_bubble_view_v1';
-var bubbleViewCache=null;
-function normBubbleCfg(j){
-  if(j&&typeof j==='object'&&!Array.isArray(j)){
-    var apps={};
-    if(j.apps&&typeof j.apps==='object'&&!Array.isArray(j.apps)){
-      Object.keys(j.apps).forEach(function(k){
-        if(typeof j.apps[k]==='string')apps[k]=j.apps[k];
+/* ---------- APP 氣泡 CSS 自訂（總設定 → APP 氣泡更換，跟自用站同一套） ----------
+   每個 App 一份完整 CSS，存本機 fam_bub_<app> {on,css}，不進 Supabase、不推給家人。
+   .me=我這邊看到的自己氣泡，.him=對方氣泡，.all=兩邊；
+   gallery 常見類名（.message-sent/.incoming .bubble 等）自動對應到該 App 原生選擇器。 */
+var BUB_APPS={
+  wechat:{n:'微信',ic:'💬',me:'.skin-wechat .row.me .bubble',him:'.skin-wechat .row:not(.me) .bubble',
+    presetName:'微信經典',presetTitle:'微信經典氣泡',
+    presetDesc:'微信聊天氣泡現在是經典樣式：對方是白色氣泡、我是綠色氣泡（帶小尖角）。想換成別的樣子，切到「自訂 CSS」，裡面有現成模板可以一鍵套用。'},
+  moru:{n:'moru',ic:'🫧',me:'.skin-moru .row.me .bubble',him:'.skin-moru .row:not(.me) .bubble',
+    presetName:'moru 玻璃',presetTitle:'moru 玻璃氣泡',
+    presetDesc:'moru 聊天氣泡預設是微透灰色玻璃擬態：半透明磨砂底、細高光邊、柔和陰影。想換成別的樣子，切到「自訂 CSS」，裡面有現成模板可以一鍵套用。'},
+  ig:{n:'Instagram',ic:'◎',me:'.skin-ig .row.me .bubble',him:'.skin-ig .row:not(.me) .bubble',
+    presetName:'Instagram 預設',presetTitle:'Instagram 預設氣泡',
+    presetDesc:'Instagram 聊天氣泡預設是：對方淺灰色、我是紫粉漸層。想換成別的樣子，切到「自訂 CSS」，裡面有現成模板可以一鍵套用。'},
+  imessage:{n:'iMessage',ic:'💬',me:'.skin-imessage .row.me .bubble',him:'.skin-imessage .row:not(.me) .bubble',
+    presetName:'iMessage 預設',presetTitle:'iMessage 預設氣泡',
+    presetDesc:'iMessage 聊天氣泡預設是：對方淺灰色、我是藍色。想換成別的樣子，切到「自訂 CSS」，裡面有現成模板可以一鍵套用。'}
+};
+var BUB_DRAFT=null;
+function bubKey(c){return 'fam_bub_'+c}
+function bubMigrateOld(){
+  try{
+    if(localStorage.getItem('fam_bub_migrated_v1'))return;
+    var hasNew=Object.keys(BUB_APPS).some(function(c){
+      return localStorage.getItem(bubKey(c))!=null});
+    if(hasNew){localStorage.setItem('fam_bub_migrated_v1','1');return}
+    var old=null,raw=localStorage.getItem('fam_bubble_view_v1');
+    if(raw){try{old=JSON.parse(raw)}catch(e){}}
+    if(!old||typeof old!=='object'){
+      /* 沒有本機舊版：等成員載入後看有沒有更早的同步版 bubble_css */
+      if(!myRole())return;
+      var m=state.members[myRole()],sync=m&&m.bubble_css;
+      if(sync){
+        var meCfg=null;
+        try{meCfg=JSON.parse(sync)}catch(e){}
+        old={me:(meCfg&&typeof meCfg==='object')?meCfg:{preset:'default',css:String(sync),apps:{}},
+             them:null};
+      }else{
+        localStorage.setItem('fam_bub_migrated_v1','1');return;
+      }
+    }
+    var norm=function(j){
+      if(j&&typeof j==='object'&&!Array.isArray(j)){
+        var apps={};
+        if(j.apps&&typeof j.apps==='object'&&!Array.isArray(j.apps))
+          Object.keys(j.apps).forEach(function(k){
+            if(typeof j.apps[k]==='string')apps[k]=j.apps[k]});
+        return{preset:typeof j.preset==='string'?j.preset:'default',
+          css:typeof j.css==='string'?j.css:'',apps:apps};
+      }
+      return{preset:'default',css:'',apps:{}};
+    };
+    var me=norm(old.me),them=norm(old.them);
+    Object.keys(BUB_APPS).forEach(function(c){
+      var parts=[];
+      [['.me',me],['.him',them]].forEach(function(pair){
+        var cfg=pair[1],preset=cfg.apps[c]||cfg.preset||'default',decls=[];
+        if(BUBBLE_PRESETS[preset]&&BUBBLE_PRESETS[preset].css)
+          decls.push(BUBBLE_PRESETS[preset].css);
+        var custom=sanitizeCss(cfg.css);
+        if(custom)decls.push(custom);
+        if(decls.length)parts.push(pair[0]+'{'+decls.join(';')+'}');
+      });
+      if(parts.length)
+        localStorage.setItem(bubKey(c),JSON.stringify({on:true,css:parts.join('\n')}));
+    });
+    localStorage.setItem('fam_bub_migrated_v1','1');
+  }catch(e){}
+}
+function bubSaved(c){
+  bubMigrateOld();
+  var v=null;
+  try{v=JSON.parse(localStorage.getItem(bubKey(c))||'null')}catch(e){}
+  return{on:!!(v&&v.on),css:(v&&typeof v.css==='string')?v.css:''};
+}
+function bubSet(c,patch){
+  var v=bubSaved(c);
+  Object.keys(patch).forEach(function(k){v[k]=patch[k]});
+  try{localStorage.setItem(bubKey(c),JSON.stringify(v))}catch(e){}
+}
+function bubEff(c){
+  var sv=bubSaved(c);
+  if(BUB_DRAFT===c)return{on:true,css:sv.css};
+  return{on:sv.on&&!!sv.css.trim(),css:sv.css};
+}
+function bubDraftClear(){
+  if(BUB_DRAFT){BUB_DRAFT=null;bubApplyAll()}
+}
+function bubStrip(s){
+  return String(s||'').replace(/\/\*[\s\S]*?\*\//g,'').replace(/<\/?style[^>]*>/gi,'');
+}
+function bubSplit(s,ch){
+  var out=[],d=0,q='',cur='';
+  for(var i=0;i<s.length;i++){
+    var c=s[i];
+    if(q){cur+=c;if(c==='\\'){cur+=s[++i]||''}else if(c===q)q='';continue}
+    if(c==='"'||c==="'"){q=c;cur+=c;continue}
+    if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;
+    if(c===ch&&d<=0){out.push(cur);cur='';continue}
+    cur+=c;
+  }
+  out.push(cur);return out;
+}
+var BUB_AL_ME=new Set(['me','mine','self','sent','outgoing','message-sent','msg-sent','message-me','msg-me','message-mine','msg-mine','bubble-me','bubble-sent','bubble-mine','bubble-self','bubble-right','msg-right','message-right','my-message','my-msg','my-bubble','from-me','from-self','sent-message','sent-msg','sent-bubble','me-bubble','user','user-message','user-msg','user-bubble','chat-sent','chat-me','chat-bubble-sent','chat-bubble-me','chat-bubble-right','right','is-me','is-mine','is-sent','is-self','own','own-message','outgoing-message','outgoing-msg']);
+var BUB_AL_HIM=new Set(['him','her','other','others','theirs','their','them','received','incoming','message-received','msg-received','message-other','msg-other','message-him','msg-him','message-them','msg-them','message-friend','bubble-him','bubble-her','bubble-received','bubble-other','bubble-theirs','bubble-left','msg-left','message-left','their-message','their-msg','their-bubble','other-message','other-msg','other-bubble','from-other','from-them','from-him','from-her','received-message','received-msg','received-bubble','him-bubble','friend','friend-message','bot','bot-message','assistant','assistant-message','ai','ai-message','chat-received','chat-other','chat-him','chat-bubble-received','chat-bubble-other','chat-bubble-left','left','is-other','is-them','is-received','is-him','incoming-message','incoming-msg']);
+var BUB_AL_ALL=new Set(['all','message','messages','msg','bubble','bubbles','message-bubble','msg-bubble','chat-bubble-all','bubble-all','message-item','msg-item','message-row','msg-row','chat-item','chat-row','chat-msg','chat-message-bubble','bubble-wrap','bubble-inner','bubble-body','bubble-container','message-container','message-wrapper','msg-wrapper','message-box','msg-box','message-content-wrapper']);
+var BUB_AL_TXT=new Set(['message-text','msg-text','bubble-text','text','message-content','msg-content','bubble-content','content','message-body','msg-body','message-inner','msg-inner','message-p','msg-p','chat-text','chat-content','txt','bubble-txt','inner','body']);
+function bubSel(s,A){
+  s=s.trim();if(!s)return '';
+  try{
+    var nat=(A.me+','+A.him).match(/\.[\w-]+/g)||[];
+    var hasNative=nat.some(function(c){
+      c=c.slice(1).toLowerCase();
+      return !BUB_AL_ME.has(c)&&!BUB_AL_HIM.has(c)&&!BUB_AL_ALL.has(c)&&!BUB_AL_TXT.has(c)
+        &&new RegExp('\\.'+c.replace(/[-]/g,'\\-')+'(?![\\w-])').test(s)});
+    if(!hasNative){
+      s=s.replace(/(?:\.[A-Za-z_][\w-]*)+/g,function(m,off,whole){
+        var lc=m.slice(1).split('.').map(function(x){return x.toLowerCase()});
+        var isTxt=lc.length&&lc.every(function(x){return BUB_AL_TXT.has(x)});
+        if(isTxt&&off>0&&/[\s>+~]/.test(whole.charAt(off-1)))return '*';
+        var ok=lc.every(function(x){
+          return BUB_AL_ALL.has(x)||BUB_AL_ME.has(x)||BUB_AL_HIM.has(x)});
+        if(!ok)return m;
+        var me=lc.some(function(x){return BUB_AL_ME.has(x)}),
+            him=lc.some(function(x){return BUB_AL_HIM.has(x)});
+        if(me&&him)return m;
+        return me?':is('+A.me+')':him?':is('+A.him+')':':is('+A.me+','+A.him+')';
       });
     }
-    return{preset:typeof j.preset==='string'?j.preset:'default',
-      css:typeof j.css==='string'?j.css:'',apps:apps};
+  }catch(e){}
+  return s.replace(/(^|[\s>+~,(])\.(me|him|all)(?![\w-])/g,function(m,p,t,off,whole){
+    /* 原生選擇器裡的 :not(.me) 不能被二次替換 */
+    if(whole.slice(off-4,off+1)===':not(')return m;
+    return p+(t==='all'?':is('+A.me+','+A.him+')':':is('+A[t]+')')});
+}
+function bubWalk(text,A){
+  var out='',i=0,n=text.length;
+  while(i<n){
+    var j=i,d=0,q='';
+    while(j<n){
+      var c=text[j];
+      if(q){if(c==='\\')j++;else if(c===q)q='';j++;continue}
+      if(c==='"'||c==="'"){q=c;j++;continue}
+      if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;
+      else if(d<=0&&(c==='{'||c===';'||c==='}'))break;
+      j++;
+    }
+    if(j>=n)break;
+    if(text[j]!=='{'){i=j+1;continue}
+    var pre=text.slice(i,j).trim();
+    var k=j+1,dep=1,pd=0;q='';
+    while(k<n&&dep>0){
+      var ch=text[k];
+      if(q){if(ch==='\\')k++;else if(ch===q)q=''}
+      else if(ch==='"'||ch==="'")q=ch;
+      else if(ch==='(')pd++;else if(ch===')')pd--;
+      else if(pd<=0){if(ch==='{')dep++;else if(ch==='}')dep--}
+      k++;
+    }
+    var body=text.slice(j+1,dep===0?k-1:k);
+    i=k;
+    if(!pre)continue;
+    if(pre[0]==='@'){
+      var nm=(pre.match(/^@(-?[\w-]+)/)||[])[1]||'';
+      if(/keyframes$/i.test(nm)||nm==='font-face')out+=pre+'{'+body+'}';
+      else if(nm==='media'||nm==='supports')out+=pre+'{'+bubWalk(body,A)+'}';
+      continue;
+    }
+    var sels=bubSplit(pre,',').map(function(x){return bubSel(x,A)})
+      .filter(Boolean).join(',');
+    var decl=bubSplit(body,';').map(function(x){return x.trim()}).filter(Boolean)
+      .map(function(x){
+        return /^[-\w]+\s*:/.test(x)
+          ?(/!\s*important\s*$/i.test(x)?x:x+' !important'):''})
+      .filter(Boolean).join(';');
+    if(sels&&decl)out+=sels+'{'+decl+'}\n';
   }
-  return{preset:'default',css:'',apps:{}};
+  return out;
 }
-function bubbleViewCfg(){
-  if(bubbleViewCache)return bubbleViewCache;
-  try{
-    var raw=localStorage.getItem(BUBBLE_VIEW_KEY);
-    if(raw){var j=JSON.parse(raw);
-      if(j&&typeof j==='object'){bubbleViewCache={me:normBubbleCfg(j.me),them:normBubbleCfg(j.them)};return bubbleViewCache}}
-  }catch(e){}
-  /* 第一次：把以前同步版自己的設定搬進本機「我的氣泡」，對方預設 */
-  var seed={me:normBubbleCfg(null),them:normBubbleCfg(null)};
-  try{
-    var m=state.members[myRole()],old=m&&m.bubble_css;
-    if(old){try{seed.me=normBubbleCfg(JSON.parse(old))}
-      catch(e){seed.me={preset:'default',css:old,apps:{}}}}
-  }catch(e){}
-  if(myRole())saveBubbleView(seed);
-  return seed;
+function bubCssText(){
+  var css='';
+  Object.keys(BUB_APPS).forEach(function(c){
+    try{
+      var e=bubEff(c);
+      if(e.on&&e.css.trim()){
+        var A=BUB_APPS[c],rs=':where('+A.me+','+A.him+')';
+        css+=rs+'::before,'+rs+'::after{content:none!important;position:static!important;display:inline!important;width:auto!important;height:auto!important;top:auto!important;left:auto!important;right:auto!important;bottom:auto!important;margin:0!important;padding:0!important;border:0 none!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}\n';
+        css+=bubWalk(bubStrip(e.css),A);
+      }
+    }catch(er){}
+  });
+  return css;
 }
-function saveBubbleView(view){
-  bubbleViewCache=view;
-  try{localStorage.setItem(BUBBLE_VIEW_KEY,JSON.stringify(view))}catch(e){}
+function bubApplyAll(){
+  var st=document.getElementById('bubCustomCss');
+  if(!st){st=document.createElement('style');st.id='bubCustomCss'}
+  st.textContent=bubCssText();
+  document.head.appendChild(st);
 }
-function bubbleCfgOf(side){
-  var view=bubbleViewCfg();
-  return side==='them'?view.them:view.me;
+function bubPresetName(c){return BUB_APPS[c].presetName}
+function bubStatus(c){
+  var sv=bubSaved(c);
+  return sv.on&&sv.css.trim()?'自訂 CSS · 已啟用':'預設 · '+bubPresetName(c);
 }
-function bubbleStyleFor(role,channel){
-  /* 本機視圖：自己訊息用「我的氣泡」，家人訊息用「對方的氣泡」，
-     不再讀家人同步過來的 bubble_css */
-  var side=(role==='me'||role==='them')?role:(role&&role===myRole()?'me':'them');
-  var cfg=bubbleCfgOf(side);
-  var preset=(cfg.apps&&cfg.apps[channel])||cfg.preset||'default';
-  var parts=[];
-  if(BUBBLE_PRESETS[preset]&&BUBBLE_PRESETS[preset].css)parts.push(BUBBLE_PRESETS[preset].css);
-  var custom=sanitizeCss(cfg.css);
-  if(custom)parts.push(custom);
-  return parts.join(';');
-}
+var BUB_TPLS=[
+{n:'奶白簡約',css:'.him{background:#ffffff;color:#33353b;border:1px solid #eceef3;border-radius:18px;box-shadow:0 2px 10px #3a3f5412}\n.me{background:#e8ecf6;color:#2f3442;border:1px solid #dde3f0;border-radius:18px;box-shadow:0 2px 10px #3a3f5412}\n.all::before,.all::after{display:none}'},
+{n:'雲朵奶油',css:'.him{background:#fff7f8;color:#7a5560;border:1.5px solid #f6dbe2;border-radius:20px}\n.me{background:#ffe6ec;color:#7a4556;border:1.5px solid #f6c9d6;border-radius:20px}\n.all::before,.all::after{display:none}'},
+{n:'灰藍玻璃',css:'.all{backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid #ffffffd9;border-radius:22px;box-shadow:0 4px 14px #3a3f5426,inset 0 2px 4px #ffffffcc}\n.him{background:linear-gradient(180deg,#ffffffcc,#ffffff80);color:#4a4f5c}\n.me{background:linear-gradient(180deg,#dfe6f6cc,#c9d4ee99);color:#3a4258}\n.all::before,.all::after{display:none}'},
+{n:'極簡描邊',css:'.all{background:transparent;border:1.5px solid #c9cdd8;border-radius:16px;box-shadow:none;color:#4a4f5c}\n.me{border-color:#7b86a3;color:#4d5878}\n.all::before,.all::after{display:none}'},
+{n:'黑白',css:'.him{background:#ffffff;color:#222;border:1.5px solid #222;border-radius:18px;box-shadow:none}\n.me{background:#222;color:#fff;border:1.5px solid #222;border-radius:18px;box-shadow:none}\n.all::before,.all::after{display:none}'},
+{n:'蝴蝶結',css:".him{background:#fffafc;color:#7a5560;border:1.5px solid #f3cfda;border-radius:18px;position:relative}\n.me{background:#ffeaf0;color:#7a4556;border:1.5px solid #f2bccb;border-radius:18px;position:relative}\n.him::before{content:'🎀';position:absolute;left:-7px;top:-9px;right:auto;width:auto;height:auto;border:0;font-size:12px;line-height:1}\n.me::before{content:'🎀';position:absolute;right:-7px;top:-9px;left:auto;width:auto;height:auto;border:0;font-size:12px;line-height:1}\n.all::after{display:none}"},
+{n:'薄荷汽水',css:'.him{background:#f4fbf8;color:#4c5b55;border:1.5px solid #d3ebe2;border-radius:18px}\n.me{background:#d9f0e6;color:#35574a;border:1.5px solid #bfe3d3;border-radius:18px}\n.all::before,.all::after{display:none}'},
+{n:'小波點',css:'.him{background:radial-gradient(#f3c4d1 1.3px,transparent 1.8px) 0 0/9px 9px,#fff;color:#5f5559;border:2px solid #cfcaca;border-radius:18px}\n.me{background:radial-gradient(#fff 1.2px,transparent 1.7px) 0 0/9px 9px,#f6d9e1;color:#7a4e5c;border:2px solid #eab9c9;border-radius:18px}\n.all::before,.all::after{display:none}'}
+];
+window.__famBubble={apps:BUB_APPS,saved:bubSaved,set:bubSet,applyAll:bubApplyAll,
+  cssText:bubCssText,status:bubStatus,templates:BUB_TPLS,
+  showHome:showBubbleHome,showApp:showBubbleApp};
+try{bubApplyAll()}catch(e){}
 function moneyReadyCheck(r){
   if(r.status===200||r.status===201){state.moneyReady=true;return true}
   if(r.status===400||r.status===404){state.moneyReady=false;return false}
@@ -3213,7 +3542,7 @@ function loadRoomTxs(){
   }).catch(function(){return false});
 }
 window.__famMoney={showWallet:showWallet,showMall:showMall,setOwnBalance:setOwnBalance,buyProduct:buyProduct,openMoneySheet:openMoneySheet,
-  tapMoney:tapMoney,loadWallet:loadWallet,sanitizeCss:sanitizeCss,bubbleStyleFor:bubbleStyleFor,bubbleViewCfg:bubbleViewCfg,saveBubbleView:saveBubbleView,
+  tapMoney:tapMoney,loadWallet:loadWallet,sanitizeCss:sanitizeCss,
   buyProduct:buyProduct,products:MALL_PRODUCTS};
 
 /* ---------- 訊息提醒 / 加入桌面 ---------- */
@@ -3294,7 +3623,7 @@ function startNoticePoll(){
 }
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault();state.deferredInstall=e;
-  if(state.view==='settings')showSettings();
+  if(state.view==='settings'&&!state.setPage)showSettings();
 });
 function promptInstall(){
   var d=state.deferredInstall;
@@ -3302,7 +3631,7 @@ function promptInstall(){
   state.deferredInstall=null;
   try{d.prompt()}catch(e){}
   if(d.userChoice&&d.userChoice.then)d.userChoice.then(function(){
-    if(state.view==='settings')showSettings();
+    if(state.view==='settings'&&state.setPage==='appearance')showSetPage('appearance');
   }).catch(function(){});
 }
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
@@ -5133,6 +5462,10 @@ function famBackTarget(){
     case 'wx-fav':
       return{el:page,action:function(){showWeChat('me')}};
     case 'settings':
+      if(state.setPage==='bubble-app')
+        return{el:page,action:function(){showBubbleHome()}};
+      if(state.setPage)
+        return{el:page,action:function(){showSettings()}};
       return{el:page,action:function(){(state.settingsBack||showDesktop)()}};
     case 'wallet':
       return{el:page,action:function(){
@@ -5173,7 +5506,7 @@ function famEdgeReset(animate){
   famEdge=null;
 }
 function famEdgeHorizontalScroller(t){
-  var el=t&&t.closest?t.closest('.bili-tabs,.bili-actions,.ncm-chips,.pl-row,input[type="range"]'):null;
+  var el=t&&t.closest?t.closest('.bili-tabs,.bili-actions,.ncm-chips,.pl-row,.bub-tpls,input[type="range"]'):null;
   return !!el;
 }
 document.addEventListener('touchstart',function(e){
