@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261217-33">
-<!-- FAM_VERSION:20261217-33 -->
+<meta name="fam-version" content="20261220-34">
+<!-- FAM_VERSION:20261220-34 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1285,7 +1285,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261217-33';
+const FAM_VERSION='20261220-34';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -2320,7 +2320,7 @@ function showBubbleApp(c,keepTab){
       +'</div></div>'
       +'<div class="set-card bub-help"><h3>怎麼寫</h3>'
       +'<div><code>.me</code> 代表我發的氣泡，<code>.him</code> 代表對方發的氣泡，<code>.all</code> 代表兩邊。</div>'
-      +'<div>也可以直接貼上 gallery 等網站的氣泡 CSS：<code>.message-sent</code>、<code>.message-received</code>、<code>.sent</code>、<code>.received</code>、<code>.bubble</code>、<code>.incoming .bubble</code> 等常見類名會自動對應到目前 APP 的氣泡。</div>'
+      +'<div>也可以直接貼上 gallery 等網站的氣泡 CSS：<code>.message-sent</code>、<code>.message-received</code>、<code>.msg-in</code>、<code>.msg-out</code>、<code>.message-left</code>、<code>.message-right</code>、<code>.bubble</code>、<code>.msg-bubble</code> 等常見類名（包括帶 border-image 圖片邊框的）會自動對應到目前 APP 的氣泡。</div>'
       +'<div>每條屬性會自動加上 <code>!important</code>，直接寫就行。上面的預覽是即時的。</div>'
       +'<div>做角標／小裝飾：<code>.him::before{content:\'🎀\';position:absolute;left:-7px;top:-9px}</code>，氣泡本身記得加 <code>position:relative</code>。</div>'
       +'<div>圖片氣泡：<code>background:url(圖片連結) center/cover</code>。</div>'
@@ -4814,37 +4814,77 @@ function bubSplit(s,ch){
   }
   out.push(cur);return out;
 }
-var BUB_AL_ME=new Set(['me','mine','self','sent','outgoing','message-sent','msg-sent','message-me','msg-me','message-mine','msg-mine','bubble-me','bubble-sent','bubble-mine','bubble-self','bubble-right','msg-right','message-right','my-message','my-msg','my-bubble','from-me','from-self','sent-message','sent-msg','sent-bubble','me-bubble','user','user-message','user-msg','user-bubble','chat-sent','chat-me','chat-bubble-sent','chat-bubble-me','chat-bubble-right','right','is-me','is-mine','is-sent','is-self','own','own-message','outgoing-message','outgoing-msg']);
-var BUB_AL_HIM=new Set(['him','her','other','others','theirs','their','them','received','incoming','message-received','msg-received','message-other','msg-other','message-him','msg-him','message-them','msg-them','message-friend','bubble-him','bubble-her','bubble-received','bubble-other','bubble-theirs','bubble-left','msg-left','message-left','their-message','their-msg','their-bubble','other-message','other-msg','other-bubble','from-other','from-them','from-him','from-her','received-message','received-msg','received-bubble','him-bubble','friend','friend-message','bot','bot-message','assistant','assistant-message','ai','ai-message','chat-received','chat-other','chat-him','chat-bubble-received','chat-bubble-other','chat-bubble-left','left','is-other','is-them','is-received','is-him','incoming-message','incoming-msg']);
-var BUB_AL_ALL=new Set(['all','message','messages','msg','bubble','bubbles','message-bubble','msg-bubble','chat-bubble-all','bubble-all','message-item','msg-item','message-row','msg-row','chat-item','chat-row','chat-msg','chat-message-bubble','bubble-wrap','bubble-inner','bubble-body','bubble-container','message-container','message-wrapper','msg-wrapper','message-box','msg-box','message-content-wrapper']);
+var BUB_AL_ME=new Set(['me','mine','self','sent','outgoing','message-sent','msg-sent','message-me','msg-me','message-mine','msg-mine','bubble-me','bubble-sent','bubble-mine','bubble-self','bubble-right','msg-right','message-right','my-message','my-msg','my-bubble','from-me','from-self','sent-message','sent-msg','sent-bubble','me-bubble','user','user-message','user-msg','user-bubble','chat-sent','chat-me','chat-bubble-sent','chat-bubble-me','chat-bubble-right','right','is-me','is-mine','is-sent','is-self','own','own-message','outgoing-message','outgoing-msg','msg-out','message-out','msg-outgoing','message-outgoing','bubble-out','right-bubble','msg-send','message-send']);
+var BUB_AL_HIM=new Set(['him','her','other','others','theirs','their','them','received','incoming','message-received','msg-received','message-other','msg-other','message-him','msg-him','message-them','msg-them','message-friend','bubble-him','bubble-her','bubble-received','bubble-other','bubble-theirs','bubble-left','msg-left','message-left','their-message','their-msg','their-bubble','other-message','other-msg','other-bubble','from-other','from-them','from-him','from-her','received-message','received-msg','received-bubble','him-bubble','friend','friend-message','bot','bot-message','assistant','assistant-message','ai','ai-message','chat-received','chat-other','chat-him','chat-bubble-received','chat-bubble-other','chat-bubble-left','left','is-other','is-them','is-received','is-him','incoming-message','incoming-msg','msg-in','message-in','msg-incoming','message-incoming','bubble-in','bubble-incoming','left-bubble']);
+var BUB_AL_ALL=new Set(['all','message','messages','msg','bubble','bubbles','message-bubble','msg-bubble','chat-bubble-all','bubble-all','message-item','msg-item','message-row','msg-row','chat-item','chat-row','chat-msg','chat-message-bubble','bubble-wrap','bubble-inner','bubble-body','bubble-container','message-container','message-wrapper','msg-wrapper','message-box','msg-box','message-content-wrapper','chat-bubble','chat-msg-bubble']);
 var BUB_AL_TXT=new Set(['message-text','msg-text','bubble-text','text','message-content','msg-content','bubble-content','content','message-body','msg-body','message-inner','msg-inner','message-p','msg-p','chat-text','chat-content','txt','bubble-txt','inner','body']);
 function bubSel(s,A){
-  s=s.trim();if(!s)return '';
-  try{
-    var nat=(A.me+','+A.him).match(/\.[\w-]+/g)||[];
-    var hasNative=nat.some(function(c){
-      c=c.slice(1).toLowerCase();
-      return !BUB_AL_ME.has(c)&&!BUB_AL_HIM.has(c)&&!BUB_AL_ALL.has(c)&&!BUB_AL_TXT.has(c)
-        &&new RegExp('\\.'+c.replace(/[-]/g,'\\-')+'(?![\\w-])').test(s)});
-    if(!hasNative){
-      s=s.replace(/(?:\.[A-Za-z_][\w-]*)+/g,function(m,off,whole){
-        var lc=m.slice(1).split('.').map(function(x){return x.toLowerCase()});
-        var isTxt=lc.length&&lc.every(function(x){return BUB_AL_TXT.has(x)});
-        if(isTxt&&off>0&&/[\s>+~]/.test(whole.charAt(off-1)))return '*';
-        var ok=lc.every(function(x){
-          return BUB_AL_ALL.has(x)||BUB_AL_ME.has(x)||BUB_AL_HIM.has(x)});
-        if(!ok)return m;
-        var me=lc.some(function(x){return BUB_AL_ME.has(x)}),
-            him=lc.some(function(x){return BUB_AL_HIM.has(x)});
-        if(me&&him)return m;
-        return me?':is('+A.me+')':him?':is('+A.him+')':':is('+A.me+','+A.him+')';
-      });
-    }
-  }catch(e){}
-  return s.replace(/(^|[\s>+~,(])\.(me|him|all)(?![\w-])/g,function(m,p,t,off,whole){
-    /* 原生選擇器裡的 :not(.me) 不能被二次替換 */
-    if(whole.slice(off-4,off+1)===':not(')return m;
-    return p+(t==='all'?':is('+A.me+','+A.him+')':':is('+A[t]+')')});
+s=s.trim();if(!s)return '';
+try{
+var nat=(A.me+','+A.him).match(/\.[\w-]+/g)||[];
+var hasNative=nat.some(function(c){c=c.slice(1).toLowerCase();return !BUB_AL_ME.has(c)&&!BUB_AL_HIM.has(c)&&!BUB_AL_ALL.has(c)&&!BUB_AL_TXT.has(c)&&new RegExp('\\.'+c.replace(/[-]/g,'\\-')+'(?![\\w-])').test(s)});
+if(hasNative)return s;
+/* gallery 寫法常是「祖先方向類 + 後代氣泡類」（.msg-in .bubble、.message-left .msg-bubble），
+ * 要折疊成一個原生氣泡，方向取鏈上標明的 me/him；逐段映射會變成氣泡裡再找氣泡，永遠匹配不到。 */
+var toks=[],cur='',d=0,q='';
+function pushComb(c){if(cur.trim())toks.push({t:'c',v:cur.trim()});cur='';toks.push({t:'k',v:c})}
+for(var i=0;i<s.length;i++){var ch=s[i];
+if(q){cur+=ch;if(ch==='\\'){cur+=s[++i]||''}else if(ch===q)q='';continue}
+if(ch==='"'||ch==="'"){q=ch;cur+=ch;continue}
+if(ch==='('||ch==='['){d++;cur+=ch;continue}
+if(ch===')'||ch===']'){d--;cur+=ch;continue}
+if(d<=0&&(ch==='>'||ch==='+'||ch==='~')){pushComb(ch);continue}
+if(d<=0&&/\s/.test(ch)){if(cur.trim()){toks.push({t:'c',v:cur.trim()});cur='';toks.push({t:'k',v:' '})}continue}
+cur+=ch}
+if(cur.trim())toks.push({t:'c',v:cur.trim()});
+/* 連續空白/組合符去重：保留最後一個非空白組合符 */
+var clean=[];toks.forEach(function(tk){if(tk.t==='k'&&clean.length&&clean[clean.length-1].t==='k'){if(tk.v!==' ')clean[clean.length-1]=tk;return}clean.push(tk)});
+while(clean.length&&clean[0].t==='k')clean.shift();
+while(clean.length&&clean[clean.length-1].t==='k')clean.pop();
+function classify(comp){
+var rest=comp.replace(/^(\*|[A-Za-z][\w-]*)/,'');
+var classes=[],suffix='',ok=true;
+while(rest){
+var m;
+if(m=rest.match(/^\.([A-Za-z_][\w-]*)/)){classes.push(m[1].toLowerCase());rest=rest.slice(m[0].length)}
+else if(m=rest.match(/^(::?[A-Za-z-][\w-]*(\((?:[^()]|\([^()]*\))*\))?)/)){suffix+=m[1];rest=rest.slice(m[0].length)}
+else if(m=rest.match(/^(#[\w-]+|\[[^\]]*\])/)){suffix+=m[1];rest=rest.slice(m[0].length)}
+else{ok=false;break}
+}
+if(!ok||!classes.length)return null;
+var alias=classes.filter(function(c){return BUB_AL_ME.has(c)||BUB_AL_HIM.has(c)||BUB_AL_ALL.has(c)||BUB_AL_TXT.has(c)});
+if(!alias.length)return null;
+var me=classes.some(function(c){return BUB_AL_ME.has(c)}),him=classes.some(function(c){return BUB_AL_HIM.has(c)});
+var txt=classes.every(function(c){return BUB_AL_TXT.has(c)});
+var other=classes.filter(function(c){return alias.indexOf(c)<0});
+return{dir:me&&him?'both':me?'me':him?'him':'all',txt:txt,suffix:(other.length?'.'+other.join('.'):'')+suffix};
+}
+function bubIs(dir){return dir==='me'?':is('+A.me+')':dir==='him'?':is('+A.him+')':':is('+A.me+','+A.him+')'}
+var out=[];/* {v,dir|null} dir 非 null 表示已映射的氣泡段，可與下一段折疊 */
+clean.forEach(function(tk){
+if(tk.t==='k'){out.push({v:tk.v===' '?' ':' '+tk.v+' ',comb:tk.v});return}
+var cl=classify(tk.v);
+if(!cl){out.push({v:tk.v});return}
+var prevComb=out.length&&out[out.length-1].comb?out[out.length-1].comb:null;
+var prevBub=null;
+for(var j=out.length-1;j>=0;j--){if(out[j].dir){prevBub=out[j];break}if(!out[j].comb)break}
+if(cl.txt){
+if(prevBub&&(prevComb===' '||prevComb==='>')){out.push({v:'*'+cl.suffix});return}
+out.push({v:bubIs(cl.dir)+cl.suffix,dir:cl.dir});return;
+}
+if(prevBub&&(prevComb===' '||prevComb==='>')&&!(prevBub.dir!=='all'&&cl.dir!=='all'&&prevBub.dir!==cl.dir)){
+/* 折疊：方向取標明的那邊，偽元素/附加類取後段（後段沒有就保留前段） */
+var dir=cl.dir!=='all'?cl.dir:prevBub.dir;
+out.pop();/* 組合符 */
+prevBub.dir=dir;
+prevBub.v=bubIs(dir)+(cl.suffix||prevBub.suffix||'');
+prevBub.suffix=cl.suffix||prevBub.suffix||'';
+return;
+}
+out.push({v:bubIs(cl.dir)+cl.suffix,dir:cl.dir,suffix:cl.suffix});
+});
+return out.map(function(o){return o.v}).join('');
+}catch(e){return s}
 }
 function bubWalk(text,A){
   var out='',i=0,n=text.length;
