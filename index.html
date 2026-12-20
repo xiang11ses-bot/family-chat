@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261220-34">
-<!-- FAM_VERSION:20261220-34 -->
+<meta name="fam-version" content="20261220-35">
+<!-- FAM_VERSION:20261220-35 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -142,7 +142,7 @@ input{font-family:inherit}
 .row.me .bubble{background:var(--bubble-me);border-color:#ecd3ba;border-bottom-left-radius:19px;border-bottom-right-radius:6px}
 .bubble a.msg-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px;word-break:break-all;-webkit-touch-callout:none}
 .skin-ig .row.me .bubble a.msg-link{color:#fff}
-.push-diag{white-space:pre-line;font-size:13px;line-height:1.7;background:rgba(0,0,0,.04);border-radius:12px;padding:10px 12px;margin-top:10px;color:#5b4f49}
+.push-diag{white-space:pre-line;font-size:13px;line-height:1.7;background:rgba(0,0,0,.04);border-radius:12px;padding:10px 12px;margin-top:10px;color:#5b4f49}.push-diag-more{margin-top:8px}.push-diag-more summary{cursor:pointer;color:#9a8b84;font-size:12.5px}.push-diag-more div{white-space:pre-line;margin-top:6px;font-size:12.5px;color:#7a6a62}
 .sender{font-size:12px;color:var(--muted);margin:0 4px 3px}
 .row.me .sender{text-align:right}
 .mtime{font-size:11px;color:var(--muted);flex:none;padding-bottom:3px}
@@ -1285,7 +1285,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261220-34';
+const FAM_VERSION='20261220-35';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -5404,7 +5404,7 @@ function promptInstall(){
 }
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   window.addEventListener('load',function(){
-    try{navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION).catch(function(){})}catch(e){}
+    try{navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION,{updateViaCache:'none'}).catch(function(){})}catch(e){}
   });
   try{navigator.serviceWorker.addEventListener('message',function(e){
     var d=e.data||{};
@@ -5412,6 +5412,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
        &&ROOMS[d.room].members.indexOf(myRole())>=0){
       openRoom(d.room,CHANNELS[d.channel]?d.channel:'wechat');
     }
+    if(d.type==='fam-sw-updated'){try{famCheckUpdate(true)}catch(e){}}
     if(d.type==='fam-push-resub'&&d.sub&&state.session){
       api('/rest/v1/fam_push_subs?on_conflict=endpoint',{method:'POST',
         prefer:'resolution=merge-duplicates,return=minimal',
@@ -5455,18 +5456,54 @@ function isIOSDevice(){
 function isStandaloneApp(){
   try{return !!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))}catch(e){return false}
 }
-function recordPushNote(kind,text){
-  try{localStorage.setItem('fam_push_last_v1',JSON.stringify({kind:kind,text:String(text||'').slice(0,300),at:Date.now()}))}catch(e){}
+/* 推播診斷只保留 24 小時：舊失敗（例如 12/18 修好前的紀錄）不能一直掛在
+   設定頁嚇家人；畫面只顯示一句白話，技術細節收進「詳細紀錄」摺疊裡。 */
+var PUSH_NOTE_TTL=24*60*60*1000;
+function pushNoteFresh(j){return !!(j&&j.text&&j.at&&Date.now()-j.at<PUSH_NOTE_TTL)}
+function readPushNote(key){
+  try{
+    var j=JSON.parse(localStorage.getItem(key)||'null');
+    if(!j||!j.text)return null;
+    if(!pushNoteFresh(j)){localStorage.removeItem(key);return null}
+    return j;
+  }catch(e){return null}
 }
-function lastPushNote(){
-  try{var j=JSON.parse(localStorage.getItem('fam_push_last_v1')||'null');return j&&j.text?j:null}catch(e){return null}
+function recordPushNote(kind,text,detail){
+  try{localStorage.setItem('fam_push_last_v1',JSON.stringify({kind:kind,
+    text:String(text||'').slice(0,300),detail:String(detail||'').slice(0,600),at:Date.now()}))}catch(e){}
 }
-function recordRealPushNote(text){
-  try{localStorage.setItem('fam_push_last_real_v1',JSON.stringify({text:String(text||'').slice(0,600),at:Date.now()}))}catch(e){}
-  recordPushNote('real',text);
+function lastPushNote(){return readPushNote('fam_push_last_v1')}
+function recordRealPushNote(text,ok,detail){
+  try{localStorage.setItem('fam_push_last_real_v1',JSON.stringify({text:String(text||'').slice(0,300),
+    ok:!!ok,detail:String(detail||'').slice(0,600),at:Date.now()}))}catch(e){}
+  recordPushNote('real',text,detail);
 }
-function lastRealPushNote(){
-  try{var j=JSON.parse(localStorage.getItem('fam_push_last_real_v1')||'null');return j&&j.text?j:null}catch(e){return null}
+function lastRealPushNote(){return readPushNote('fam_push_last_real_v1')}
+function pushNoteOk(j){
+  if(!j)return false;
+  if(typeof j.ok==='boolean')return j.ok;
+  return /成功|已推給\s*[1-9]/.test(j.text||'');
+}
+function pushShortText(j){
+  if(!j)return '';
+  var t=String(j.text||'');
+  if(pushNoteOk(j)){
+    var m=t.match(/推給\s*(\d+)\s*台/)||t.match(/(\d+)\s*台裝置/);
+    return '上次推播成功'+(m?'，已送到 '+m[1]+' 台裝置':'')+'。';
+  }
+  if(/推給 0 台|找不到收件人/.test(t))
+    return '上次推播沒送到：找不到收件人的訂閱，請家人打開小屋開啟推播後再試。';
+  if(t.length<=60)return t;
+  return '上次推播沒成功，稍後再傳一則試試；還是不行就把詳細紀錄截圖給葙葙。';
+}
+function pushTimeText(at){
+  if(!at)return '';
+  var d=new Date(at),now=new Date();
+  var hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  if(d.toDateString()===now.toDateString())return '今天 '+hm;
+  var y=new Date(now.getTime()-86400000);
+  if(d.toDateString()===y.toDateString())return '昨天 '+hm;
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+hm;
 }
 function pushSentCount(j){
   if(!j||typeof j!=='object')return null;
@@ -5522,7 +5559,7 @@ function enablePush(){
       say(m);recordPushNote('error',m);refreshPushDiag();return false;
     }
     say('正在開啟推播…');
-    return navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION)
+    return navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION,{updateViaCache:'none'})
       .then(function(){return navigator.serviceWorker.ready})
       .then(function(reg){
         if(!reg.active)throw new Error('service worker 還沒啟動，重新整理後再試');
@@ -5540,6 +5577,8 @@ function enablePush(){
       .then(function(r){
         if(r.status===200||r.status===201||r.status===204){
           state.pushState='on';say(pushStatusText());
+          try{var oldReal=lastRealPushNote();
+            if(oldReal&&!pushNoteOk(oldReal))localStorage.removeItem('fam_push_last_real_v1')}catch(e){}
           recordPushNote('ok','推播訂閱已儲存到伺服器');
           refreshPushDiag();return true;
         }
@@ -5575,20 +5614,24 @@ function notifyPush(room,channel,preview){
       var sent=pushSentCount(j);
       var errs=(j.errors&&j.errors.length)?'，失敗原因：'+j.errors.join('、'):'';
       if(r.status===200&&sent!==null&&sent>0)
-        recordRealPushNote('上次真訊息推播：成功，伺服器已推給 '+sent+' 台裝置'+errs);
+        recordRealPushNote('上次推播成功，已送到 '+sent+' 台裝置。',true,
+          '伺服器已推給 '+sent+' 台裝置'+errs);
       else if(r.status===200&&sent===0)
-        recordRealPushNote('上次真訊息推播：伺服器回 HTTP 200，但推給 0 台（找不到收件人的訂閱）。'
-          +'多半 bright-handler 還是舊版：舊版用一般權限查訂閱會被 RLS 擋住、只能查到傳訊息的人自己的，'
-          +'所以爸爸收不到。請葙葙把新版 edge-fam-push.ts 整份貼進 bright-handler 重新 Deploy；'
-          +'爸爸也更新網站後到設定→訊息提醒確認「伺服器已儲存訂閱：有」。'+errs);
+        recordRealPushNote('上次推播沒送到：找不到收件人的訂閱，請家人打開小屋開啟推播後再試。',false,
+          '伺服器回 HTTP 200，但推給 0 台（找不到收件人的訂閱）。'
+          +'若家人已開啟推播仍是 0 台，多半 bright-handler 還是舊版（RLS 擋住查不到收件人訂閱），'
+          +'請葙葙把新版 edge-fam-push.ts 整份貼進 bright-handler 重新 Deploy。'+errs);
       else if(r.status===200&&(j.ok||j.success))
-        recordRealPushNote('上次真訊息推播：伺服器回成功（舊版函數沒回台數，建議更新 bright-handler 才能看診斷）'+errs);
-      else recordRealPushNote('上次真訊息推播失敗：HTTP '+r.status+(j.reason?'（'+j.reason+'）':'')
+        recordRealPushNote('上次推播成功。',true,
+          '伺服器回成功（舊版函數沒回台數，建議更新 bright-handler 才能看診斷）'+errs);
+      else recordRealPushNote('上次推播沒成功，稍後再傳一則試試；還是不行就把詳細紀錄截圖給葙葙。',false,
+        'HTTP '+r.status+(j.reason?'（'+j.reason+'）':'')
         +(r.status===404?'，推播函數（bright-handler）可能還沒部署':'')
         +(j.reason==='no_vapid'?'，VAPID Secrets 還沒設定':'')
         +(j.message?'，伺服器說：'+String(j.message).slice(0,200):'')
         +(r.status===200?'，回應格式是舊版的，請把新版 edge-fam-push.ts 貼進 bright-handler 重新 Deploy':'')+errs);
-    }).catch(function(e){recordRealPushNote('上次真訊息推播連不上：'+(e&&e.message?e.message:e))});
+    }).catch(function(e){recordRealPushNote('上次推播沒成功，稍後再傳一則試試。',false,
+      '連不上：'+(e&&e.message?e.message:e))});
   }catch(e){}
 }
 function refreshPushDiag(){
@@ -5599,11 +5642,22 @@ function refreshPushDiag(){
   lines.push('通知權限：'+(perm==='granted'?'已允許':perm==='denied'?'被擋住':perm==='default'?'還沒問':'不支援'));
   if(isIOSDevice())lines.push('開啟方式：'+(isStandaloneApp()?'桌面圖標（可以推播）':'Safari 分頁（iPhone 要加入主畫面、從桌面圖標打開才能推播）'));
   lines.push('推播支援：'+(pushSupported()?'支援':'不支援'));
-  function paint(extra){
+  function paint(extra,serverOk){
     var note=lastPushNote(),real=lastRealPushNote();
-    el.textContent=(real?'【上次真訊息推播】'+real.text+'\n——\n':'')
-      +lines.concat(extra||[]).join('\n')
-      +(note&&(!real||note.text!==real.text)?'\n最近紀錄：'+note.text:'');
+    var head=[];
+    if(serverOk)head.push('推播正常：這台裝置已訂閱，家人傳訊息會跳通知。');
+    if(real)head.push(pushShortText(real)+(real.at?'（'+pushTimeText(real.at)+'）':''));
+    if(note&&note.kind!=='real'&&(!real||note.at>real.at))
+      head.push(note.text.length<=80?note.text:pushShortText(note));
+    if(!head.length)head.push(lines.join(' ').indexOf('這台裝置訂閱：沒有')>=0
+      ?'推播還沒開啟，點上面的按鈕開啟，關掉網站也能收到。':'推播狀態見詳細紀錄。');
+    var detail=[];
+    if(real)detail.push('上次真訊息推播（'+pushTimeText(real.at)+'）：'+(real.detail||real.text));
+    detail=detail.concat(lines).concat(extra||[]);
+    if(note&&note.kind!=='real')detail.push('最近紀錄：'+(note.detail||note.text));
+    el.innerHTML=esc(head.join('\n'))
+      +'<details class="push-diag-more"><summary>詳細紀錄</summary><div>'
+      +esc(detail.join('\n'))+'</div></details>';
   }
   if(!('serviceWorker' in navigator)){lines.push('Service Worker：不支援');paint();return Promise.resolve()}
   return navigator.serviceWorker.getRegistration().then(function(reg){
@@ -5615,13 +5669,14 @@ function refreshPushDiag(){
       if(!sub||!state.session){paint();return null}
       return api('/rest/v1/fam_push_subs?select=endpoint&endpoint=eq.'+encodeURIComponent(sub.endpoint))
         .then(function(r){
-          if(r.status===200&&(r.json&&r.json.length)){lines.push('伺服器已儲存訂閱：有');paint();return}
+          if(r.status===200&&(r.json&&r.json.length)){lines.push('伺服器已儲存訂閱：有');paint(null,true);return}
           if(r.status===200){
             /* 本機有訂閱、伺服器沒有：自動補存一次再確認 */
             return savePushSub(sub).then(function(r2){
-              lines.push('伺服器已儲存訂閱：'+((r2.status===200||r2.status===201||r2.status===204)
+              var ok2=(r2.status===200||r2.status===201||r2.status===204);
+              lines.push('伺服器已儲存訂閱：'+(ok2
                 ?'有（剛自動補存）':'沒有（補存失敗 HTTP '+r2.status+'，再點一次開啟推播）'));
-              paint();
+              paint(null,ok2);
             }).catch(function(){lines.push('伺服器已儲存訂閱：沒有（補存連不上）');paint()});
           }
           lines.push('伺服器訂閱查詢失敗：HTTP '+r.status+'（推播 SQL 可能還沒貼）');
@@ -5650,12 +5705,13 @@ function testPush(){
     return callPushFn({room:'__probe__',channel:'wechat',preview:'probe'})
       .then(function(r){
         var j=r.json||{};
-        if(r.status===404)return localMsg+'\n伺服器測試：fam-push 函數還沒部署（HTTP 404），請葙葙照步驟部署';
-        if(j.reason==='no_vapid')return localMsg+'\n伺服器測試：函數有部署，但 VAPID Secrets 還沒設定';
+        if(r.status===404)return {short:localMsg+'\n伺服器測試：推播還沒設定好，請葙葙看詳細紀錄。',detail:'fam-push 函數還沒部署（HTTP 404），請葙葙照步驟部署'};
+        if(j.reason==='no_vapid')return {short:localMsg+'\n伺服器測試：推播還沒設定好，請葙葙看詳細紀錄。',detail:'函數有部署，但 VAPID Secrets 還沒設定'};
         if(r.status===200&&!j.version){
           var sentOld=pushSentCount(j);
-          return localMsg+'\n伺服器測試：bright-handler 是舊版（HTTP 200'+(sentOld!==null?'，推給 '+sentOld+' 台':'')+'）。'
-            +'舊版查不到收件人訂閱、真訊息推不出去，請葙葙把新版 edge-fam-push.ts 整份貼進 bright-handler 重新 Deploy，名字不用改。';
+          return {short:localMsg+'\n伺服器測試：推播設定是舊版，真訊息可能送不到，請葙葙看詳細紀錄。',
+            detail:'bright-handler 是舊版（HTTP 200'+(sentOld!==null?'，推給 '+sentOld+' 台':'')+'）。'
+            +'舊版查不到收件人訂閱、真訊息推不出去，請葙葙把新版 edge-fam-push.ts 整份貼進 bright-handler 重新 Deploy，名字不用改。'};
         }
         if(j.reason==='bad_room'){
           if(j.version>=2){
@@ -5664,26 +5720,28 @@ function testPush(){
                 var j2=r2.json||{};
                 if(r2.status===200&&j2.ok)return localMsg+'\n伺服器測試：已推播給你的 '+(j2.sent||0)+' 台裝置'
                   +((j2.errors&&j2.errors.length)?'，失敗 '+j2.errors.length+' 台（'+j2.errors.join('、')+'）':'');
-                return localMsg+'\n伺服器測試失敗：HTTP '+r2.status+(j2.reason?'（'+j2.reason+'）':'')+(j2.message?'，伺服器說：'+String(j2.message).slice(0,200):'');
+                return {short:localMsg+'\n伺服器測試沒成功，請葙葙看詳細紀錄。',
+                  detail:'HTTP '+r2.status+(j2.reason?'（'+j2.reason+'）':'')+(j2.message?'，伺服器說：'+String(j2.message).slice(0,200):'')};
               });
           }
-          return localMsg+'\n伺服器測試：bright-handler 是舊版。舊版查不到收件人訂閱、真訊息推不出去，'
-            +'請葙葙把新版 edge-fam-push.ts 整份貼進 bright-handler 重新 Deploy，名字不用改。';
+          return {short:localMsg+'\n伺服器測試：推播設定是舊版，真訊息可能送不到，請葙葙看詳細紀錄。',
+            detail:'bright-handler 是舊版。舊版查不到收件人訂閱、真訊息推不出去，'
+            +'請葙葙把新版 edge-fam-push.ts 整份貼進 bright-handler 重新 Deploy，名字不用改。'};
         }
-        return localMsg+'\n伺服器測試：HTTP '+r.status+(j.reason?'（'+j.reason+'）':'')+(j.message?'，伺服器說：'+String(j.message).slice(0,200):'');
+        return {short:localMsg+'\n伺服器測試沒成功，請葙葙看詳細紀錄。',detail:'HTTP '+r.status+(j.reason?'（'+j.reason+'）':'')+(j.message?'，伺服器說：'+String(j.message).slice(0,200):'')};
       })
-      .catch(function(e){return localMsg+'\n伺服器測試連不上：'+(e&&e.message?e.message:e)});
+      .catch(function(e){return {short:localMsg+'\n伺服器測試連不上，檢查網路後再試。',detail:'連不上：'+(e&&e.message?e.message:e)}});
   }).then(function(msg){
-    recordPushNote('test',msg.replace(/\n/g,'；'));
-    say(msg);
-    return refreshPushDiag().then(function(){
-      var el2=document.getElementById('pushDiag');
-      if(el2)el2.textContent=msg+'\n——\n'+el2.textContent;
-    });
+    var short=(msg&&msg.short)?msg.short:String(msg||'');
+    var detail=(msg&&msg.detail)?msg.detail:'';
+    recordPushNote('test',short.replace(/\n/g,'；'),detail);
+    say(short);
+    return refreshPushDiag();
   });
 }
 window.__famNotify={show:showNewMessageNotice,request:requestNotifyPermission,enablePush:enablePush,notifyPush:notifyPush,pushStatus:pushStatusText,diag:refreshPushDiag,test:testPush,linkify:linkifyHtml,
-  status:notifyStatusText,prompt:maybeNotifyPrompt,heal:healPushSub,sentCount:pushSentCount};
+  status:notifyStatusText,prompt:maybeNotifyPrompt,heal:healPushSub,sentCount:pushSentCount,
+  lastReal:lastRealPushNote,shortText:pushShortText};
 
 
 /* ---------- 音樂一起聽 / 影廳一起看 ---------- */
@@ -7600,7 +7658,8 @@ window.__famEdgeBack={backTarget:famBackTarget,
 var famPendingVersion=null,famUpdateTimer=null,famChecking=false;
 function famBusy(){
   var inp=document.getElementById('txtInput');
-  if(inp&&inp.value&&inp.value.trim())return true;
+  /* 只看聚焦中的輸入框：別的 App 留了未送文字不能永久擋住更新 */
+  if(inp&&document.activeElement===inp&&inp.value&&inp.value.trim())return true;
   if(state.recorder&&state.recorder.state==='recording')return true;
   return false;
 }
@@ -7614,7 +7673,9 @@ function famReloadGuard(v){
     var raw=sessionStorage.getItem('fam_reloaded_version')||'';
     var parts=raw.split('|');
     if(parts[0]!==v)return{count:0,at:0};
-    return{count:Number(parts[1]||0),at:Number(parts[2]||0)};
+    var g={count:Number(parts[1]||0),at:Number(parts[2]||0)};
+    if(g.count>=5&&Date.now()-g.at>10*60*1000)return{count:0,at:0}; /* guard 10 分鐘後重置，不永久卡住 */
+    return g;
   }catch(e){return{count:0,at:0}}
 }
 function famDoReload(v){
@@ -7649,11 +7710,17 @@ function famMaybeReload(v){
   }
   famDoReload(v);
 }
-function famCheckUpdate(manual){
+var famLastCheckAt=0;
+function famCheckUpdate(manual,retried){
   if(famChecking||typeof fetch==='undefined')return Promise.resolve(null);
   if(document.hidden&&!manual)return Promise.resolve(null);
+  if(!manual&&Date.now()-famLastCheckAt<15000)return Promise.resolve(null);
+  famLastCheckAt=Date.now();
   famChecking=true;
-  return fetch(location.pathname+'?__vcheck='+Date.now(),{
+  /* 同時叫瀏覽器檢查新 SW（註冊已設 updateViaCache:'none'，繞過 Pages 600 秒快取） */
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)
+    navigator.serviceWorker.getRegistration().then(function(reg){if(reg&&reg.update)reg.update()}).catch(function(){})}catch(e){}
+  return fetch(location.pathname+'?__vcheck='+Date.now()+'-'+Math.random().toString(36).slice(2),{
       cache:'no-store',credentials:'same-origin',
       headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}})
     .then(function(r){return r.text()})
@@ -7661,6 +7728,9 @@ function famCheckUpdate(manual){
       var m=t.match(/FAM_VERSION\s*=\s*'([^']+)'/);
       var v=m?m[1]:null;
       famChecking=false;
+      /* 手動檢查讀到比自己還舊的版號 = 拿到舊快取，自動重查一次，不誤報最新 */
+      if(manual&&!retried&&v&&famVerNum(v)<famVerNum(FAM_VERSION))
+        return famCheckUpdate(true,true);
       if(v)famMaybeReload(v);
       return v;
     }).catch(function(){famChecking=false;return null});
@@ -7671,7 +7741,8 @@ document.addEventListener('visibilitychange',function(){
 window.addEventListener('pageshow',function(){famCheckUpdate()});
 window.addEventListener('focus',function(){famCheckUpdate()});
 window.addEventListener('online',function(){famCheckUpdate()});
-setInterval(function(){if(!document.hidden)famCheckUpdate()},2*60*1000);
+setInterval(function(){if(!document.hidden)famCheckUpdate()},60*1000);
+document.addEventListener('pointerdown',function(){famCheckUpdate()},{passive:true});
 window.__famUpdate={version:FAM_VERSION,check:famCheckUpdate,maybeReload:famMaybeReload,verNum:famVerNum,
   pending:function(){return famPendingVersion}};
 

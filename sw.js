@@ -1,6 +1,6 @@
 /* 葙葙小屋 service worker
    index.html 一律 network-first，自動更新機制照常運作，不會被快取卡住舊版。 */
-var CACHE = 'fam-shell-v13';
+var CACHE = 'fam-shell-v14';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -49,6 +49,11 @@ self.addEventListener('activate', function (e) {
         return k === CACHE ? null : caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
+      .then(function () {
+        return self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      }).then(function (list) {
+        list.forEach(function (c) { c.postMessage({ type: 'fam-sw-updated' }); });
+      })
   );
 });
 
@@ -58,6 +63,9 @@ self.addEventListener('fetch', function (e) {
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return; /* Supabase 等外部請求不攔 */
+  /* 版本檢查直通網路：攔截的話慢網逾時會回舊快取 index，
+     頁面讀到舊版號就誤報「已經是最新版」、自動更新永遠不觸發 */
+  if (url.searchParams.has('__vcheck')) return;
 
   var isPage = req.mode === 'navigate' || /\/index\.html$/.test(url.pathname) || url.pathname.endsWith('/');
   if (isPage) {
