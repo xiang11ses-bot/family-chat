@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261220-35">
-<!-- FAM_VERSION:20261220-35 -->
+<meta name="fam-version" content="20261220-36">
+<!-- FAM_VERSION:20261220-36 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1285,7 +1285,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261220-35';
+const FAM_VERSION='20261220-36';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -2214,7 +2214,7 @@ function wireSetPage(page){
     };
   }else if(page==='notify'){
     document.getElementById('btnNotify').onclick=function(){requestNotifyPermission().then(function(){enablePush()})};
-    document.getElementById('btnPush').onclick=function(){enablePush()};
+    document.getElementById('btnPush').onclick=function(){enablePush(true)};
     document.getElementById('btnPushTest').onclick=function(){testPush()};
     refreshPushStatus();refreshPushDiag();
   }else if(page==='api'){
@@ -5542,7 +5542,7 @@ function healPushSub(){
     }).catch(function(){return false});
   }catch(e){return Promise.resolve(false)}
 }
-function enablePush(){
+function enablePush(force){
   var el=document.getElementById('pushStatus');
   function say(t){if(el)el.textContent=t}
   if(!pushSupported()){
@@ -5564,7 +5564,8 @@ function enablePush(){
       .then(function(reg){
         if(!reg.active)throw new Error('service worker 還沒啟動，重新整理後再試');
         return reg.pushManager.getSubscription().then(function(existing){
-          if(existing&&pushKeyMatches(existing))return existing;
+          if(existing&&!force&&pushKeyMatches(existing))return existing;
+          if(existing&&force)state.__oldPushEndpoint=existing.endpoint;
           var redo=function(){return reg.pushManager.subscribe({
             userVisibleOnly:true,
             applicationServerKey:urlBase64ToUint8Array(FAM_VAPID_PUBLIC)})};
@@ -5573,13 +5574,18 @@ function enablePush(){
           return redo();
         });
       })
-      .then(function(sub){return savePushSub(sub)})
+      .then(function(sub){state.__newPushEndpoint=sub&&sub.endpoint;return savePushSub(sub)})
       .then(function(r){
         if(r.status===200||r.status===201||r.status===204){
-          state.pushState='on';say(pushStatusText());
+          state.pushState='on';
+          if(force&&state.__oldPushEndpoint&&state.__oldPushEndpoint!==state.__newPushEndpoint){
+            try{api('/rest/v1/fam_push_subs?endpoint=eq.'+encodeURIComponent(state.__oldPushEndpoint)
+              +'&user_id=eq.'+encodeURIComponent(state.session.user_id),{method:'DELETE'}).catch(function(){})}catch(e){}
+          }
+          say(force?'重新訂閱完成，請再傳送測試通知確認。':pushStatusText());
           try{var oldReal=lastRealPushNote();
             if(oldReal&&!pushNoteOk(oldReal))localStorage.removeItem('fam_push_last_real_v1')}catch(e){}
-          recordPushNote('ok','推播訂閱已儲存到伺服器');
+          recordPushNote('ok',force?'重新訂閱完成，請再傳送測試通知確認。':'推播訂閱已儲存到伺服器');
           refreshPushDiag();return true;
         }
         var m='訂閱存不進伺服器（HTTP '+r.status+'）：推播那段 SQL 可能還沒貼好，請葙葙確認後再點一次。';
@@ -5718,8 +5724,11 @@ function testPush(){
             return callPushFn({test:true,room:'family',channel:'wechat',preview:'伺服器推播測試，看到表示關掉網站也能收到'})
               .then(function(r2){
                 var j2=r2.json||{};
-                if(r2.status===200&&j2.ok)return localMsg+'\n伺服器測試：已推播給你的 '+(j2.sent||0)+' 台裝置'
-                  +((j2.errors&&j2.errors.length)?'，失敗 '+j2.errors.length+' 台（'+j2.errors.join('、')+'）':'');
+                if(r2.status===200&&j2.ok){
+                  var em=(j2.errors&&j2.errors.length)?'，失敗 '+j2.errors.length+' 台（'+j2.errors.join('、')+'）':'';
+                  var hint=/HTTP (403|410)/.test(em)?'\n這台訂閱可能失效了：請點上面「開啟關閉網站也能收到的通知」重新訂閱，再傳送測試通知。':'';
+                  return localMsg+'\n伺服器測試：已推播給你的 '+(j2.sent||0)+' 台裝置'+em+hint;
+                }
                 return {short:localMsg+'\n伺服器測試沒成功，請葙葙看詳細紀錄。',
                   detail:'HTTP '+r2.status+(j2.reason?'（'+j2.reason+'）':'')+(j2.message?'，伺服器說：'+String(j2.message).slice(0,200):'')};
               });
