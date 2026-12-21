@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261220-39">
-<!-- FAM_VERSION:20261220-39 -->
+<meta name="fam-version" content="20261220-40">
+<!-- FAM_VERSION:20261220-40 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -487,6 +487,7 @@ html,body{font-size:15px}
 .skin-wechat .bubble.sticker-bubble::before,.skin-wechat .bubble.sticker-bubble::after{display:none}
 .sticker-set-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0 16px}
 .sticker-import-btn{position:relative;z-index:1;margin-top:16px;clear:both}
+.sticker-retry-btn{border:0;background:#f5ece3;color:#8a6a55;border-radius:10px;padding:7px 12px;font-size:13.5px;font-weight:700;margin-left:6px}
 .sticker-set-item{position:relative;background:#faf3ec;border-radius:14px;aspect-ratio:1;min-height:0;min-width:0;display:grid;place-items:center;padding:6px}
 .sticker-set-item button{position:absolute;z-index:2;top:-6px;right:-6px;width:24px;height:24px;border:0;border-radius:50%;background:#c0392b;color:#fff;font-size:14px;line-height:1}
 .quote-bar{display:none;align-items:center;gap:8px;padding:8px 12px;background:#f7efe7;border-top:1px solid var(--line);font-size:13px;color:#7a6558}
@@ -1293,7 +1294,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261220-39';
+const FAM_VERSION='20261220-40';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BP-FlFklkLyq6oloZB0SIu3dROZaGFFBfQqm-VbnESTVWcPMfgCIYmwUzR1tr5Jjk0zHRQk7tPJbOK9SvQnleO4';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -1312,7 +1313,7 @@ var ROOMS={
 };
 var state={session:null,member:null,members:{},view:'boot',room:null,messages:[],lastId:0,
   summaries:{},reads:{},roomReads:{},readsReady:false,channel:'wechat',channelReady:null,pollTimer:null,listTimer:null,clockTimer:null,noticeTimer:null,noticeReady:false,lastNoticeIds:{},deferredInstall:null,recorder:null,recChunks:[],recStart:0,recTimer:null,
-  audioCache:{},avatarUrls:{},stickers:[],stickerUrls:{},stickersReady:null,quote:null,quoteReady:null,longPressAt:0,playing:null,wallet:null,txs:{},txClaims:{},txList:[],moneyReady:null,pushState:'unknown',wxTab:'chats',settingsBack:null,walletBack:null,mallBack:null};
+  audioCache:{},avatarUrls:{},stickers:[],stickerUrls:{},stickerUrlExp:{},stickerSignPending:{},stickerLoadErrors:{},stickersReady:null,quote:null,quoteReady:null,longPressAt:0,playing:null,wallet:null,txs:{},txClaims:{},txList:[],moneyReady:null,pushState:'unknown',wxTab:'chats',settingsBack:null,walletBack:null,mallBack:null};
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function linkifyHtml(text){
@@ -1583,6 +1584,22 @@ function myRooms(){
     return ROOMS[room].members.indexOf(myRole())>=0;
   }).sort(function(a,b){
     if(a==='family')return 1;if(b==='family')return-1;return 0;
+  });
+}
+/* 聊天室列表：有最新訊息的在最上方（像微信）；沒訊息的保持原順序排後面 */
+function sortedRooms(channel){
+  var rooms=myRooms(),idx={};
+  rooms.forEach(function(r,i){idx[r]=i});
+  return rooms.slice().sort(function(a,b){
+    var sa=state.summaries[sumKey(channel,a)],sb=state.summaries[sumKey(channel,b)];
+    var la=sa&&sa.last,lb=sb&&sb.last;
+    if(la&&lb){
+      var ta=new Date(la.created_at).getTime()||0,tb=new Date(lb.created_at).getTime()||0;
+      if(tb!==ta)return tb-ta;
+      return (lb.id||0)-(la.id||0);
+    }
+    if(la)return-1;if(lb)return 1;
+    return idx[a]-idx[b];
   });
 }
 function fmtTime(iso){
@@ -2142,7 +2159,7 @@ function showSetPage(page){
       +'<div class="sticker-set-grid" id="stickerSetGrid"></div>'
       +'<label class="set-btn sticker-import-btn" id="stickerImportBtn" for="stickerInput">批量導入表情包</label>'
       +'<input id="stickerInput" type="file" accept="image/*" multiple style="display:none">'
-      +'<div class="set-note" id="stickerMsg"></div></div>';
+      +'<div class="set-note" id="stickerMsg"></div><div class="set-note" id="stickerDiag"></div></div>';
   }else if(page==='notify'){
     body='<div class="set-card"><h2>訊息提醒</h2>'
       +'<div class="set-note" id="notifyStatus" style="margin-top:0">'+esc(notifyStatusText())+'</div>'
@@ -2591,7 +2608,7 @@ function showList(channel){
     return;
   }
   if(channel==='ig'){showIg('dm');return}
-  var rooms=myRooms();
+  var rooms=sortedRooms(channel);
   var isWx=channel==='wechat';
   if(isWx)state.wxTab='chats';
   var html=isWx
@@ -3553,7 +3570,7 @@ function showIg(tab){
 }
 function renderIgTab(tab){
   if(tab==='dm'){
-    var rooms=myRooms();
+    var rooms=sortedRooms('ig');
     var html=igNotesRowHtml();
     rooms.forEach(function(room){
       var av=roomAvatar(room),sum=state.summaries[sumKey('ig',room)]||{};
@@ -4179,21 +4196,101 @@ function loadStickers(){
       return state.stickers;
     }).catch(function(){state.stickersReady=false;return[]});
 }
-function signStickerPath(path){
-  if(!path||state.stickerUrls[path])return Promise.resolve(state.stickerUrls[path]||'');
-  return api('/storage/v1/object/sign/fam-voice/'+path,{method:'POST',body:{expiresIn:86400}})
+function stickerUrlFresh(path){
+  return !!(state.stickerUrls[path]&&state.stickerUrlExp[path]
+    &&state.stickerUrlExp[path]>Date.now()+60000);
+}
+function noteStickerError(path,reason){
+  if(path)state.stickerLoadErrors[path]=reason||'載入失敗';
+  updateStickerDiag();
+}
+function clearStickerError(path){
+  if(path&&state.stickerLoadErrors[path]){delete state.stickerLoadErrors[path];updateStickerDiag()}
+}
+function updateStickerDiag(){
+  var el=document.getElementById('stickerDiag');if(!el)return;
+  var paths=Object.keys(state.stickerLoadErrors);
+  if(!paths.length){el.innerHTML='';return}
+  var reasons={};paths.forEach(function(p){reasons[state.stickerLoadErrors[p]]=1});
+  el.innerHTML='有 '+paths.length+' 張表情包載入失敗（'+esc(Object.keys(reasons).join('、'))+'）'
+    +' <button type="button" id="stickerRetryBtn" class="sticker-retry-btn">重新載入表情包</button>';
+  var b=document.getElementById('stickerRetryBtn');
+  if(b)b.onclick=function(){
+    Object.keys(state.stickerLoadErrors).forEach(function(p){
+      delete state.stickerUrls[p];delete state.stickerUrlExp[p];delete state.stickerLoadErrors[p];
+    });
+    updateStickerDiag();renderStickerSettings();renderStickerPanel();
+  };
+}
+function signStickerPath(path,force){
+  if(!path)return Promise.resolve('');
+  if(!force&&stickerUrlFresh(path))return Promise.resolve(state.stickerUrls[path]);
+  if(state.stickerSignPending[path])return state.stickerSignPending[path];
+  var job=api('/storage/v1/object/sign/fam-voice/'+path,{method:'POST',body:{expiresIn:86400}})
     .then(function(r){
       if(r.status===200&&r.json&&r.json.signedURL){
         state.stickerUrls[path]=SB_URL+'/storage/v1'+r.json.signedURL;
+        state.stickerUrlExp[path]=Date.now()+86400*1000;
+        clearStickerError(path);
         return state.stickerUrls[path];
-      }return'';
-    }).catch(function(){return''});
+      }
+      noteStickerError(path,'簽名失敗 HTTP '+r.status);
+      return'';
+    }).catch(function(){noteStickerError(path,'網路連不上');return''})
+    .then(function(u){delete state.stickerSignPending[path];return u});
+  state.stickerSignPending[path]=job;
+  return job;
+}
+/* 一次簽一批（設定/面板 28 張逐張簽又慢又容易失敗）；批次不行再逐張退回 */
+function signStickerPaths(paths){
+  var need=[];paths.forEach(function(p){if(p&&!stickerUrlFresh(p)&&need.indexOf(p)<0)need.push(p)});
+  if(!need.length)return Promise.resolve();
+  return api('/storage/v1/object/sign/fam-voice',{method:'POST',body:{expiresIn:86400,paths:need}})
+    .then(function(r){
+      if(r.status===200&&Array.isArray(r.json)){
+        var got={};
+        r.json.forEach(function(x){
+          if(x&&x.path&&x.signedURL){
+            state.stickerUrls[x.path]=SB_URL+'/storage/v1'+x.signedURL;
+            state.stickerUrlExp[x.path]=Date.now()+86400*1000;
+            got[x.path]=1;clearStickerError(x.path);
+          }else if(x&&x.path)noteStickerError(x.path,'簽名失敗');
+        });
+        var missing=need.filter(function(p){return!got[p]});
+        return Promise.all(missing.map(function(p){return signStickerPath(p,true)}));
+      }
+      return Promise.all(need.map(function(p){return signStickerPath(p,true)}));
+    }).catch(function(){
+      return Promise.all(need.map(function(p){return signStickerPath(p,true)}));
+    });
 }
 function signStickerImgs(root){
-  Array.prototype.forEach.call((root||document).querySelectorAll('[data-sticker-path]'),function(img){
+  var imgs=Array.prototype.slice.call((root||document).querySelectorAll('[data-sticker-path]'));
+  var paths=imgs.map(function(img){return img.getAttribute('data-sticker-path')});
+  imgs.forEach(function(img){
     var path=img.getAttribute('data-sticker-path');
-    if(state.stickerUrls[path]){img.src=state.stickerUrls[path];return}
-    signStickerPath(path).then(function(url){if(url)img.src=url});
+    if(!path)return;
+    if(!img.getAttribute('src'))img.removeAttribute('src');
+    img.onerror=function(){
+      if(img.dataset.stkRetried){img.style.opacity='0.25';noteStickerError(path,'圖片載入失敗');return}
+      img.dataset.stkRetried='1';
+      delete state.stickerUrls[path];delete state.stickerUrlExp[path];
+      signStickerPath(path,true).then(function(url){
+        if(url){img.style.opacity='';img.src=url+(url.indexOf('?')>=0?'&':'?')+'r='+Date.now()}
+        else noteStickerError(path,'圖片載入失敗');
+      });
+    };
+    img.onload=function(){img.style.opacity='';clearStickerError(path)};
+    if(stickerUrlFresh(path)&&img.getAttribute('src')!==state.stickerUrls[path])
+      img.src=state.stickerUrls[path];
+  });
+  signStickerPaths(paths).then(function(){
+    imgs.forEach(function(img){
+      var path=img.getAttribute('data-sticker-path');
+      if(path&&state.stickerUrls[path]&&img.getAttribute('src')!==state.stickerUrls[path]){
+        delete img.dataset.stkRetried;img.src=state.stickerUrls[path];
+      }
+    });
   });
 }
 function renderStickerSettings(){
@@ -4210,14 +4307,14 @@ function renderStickerSettings(){
       grid.innerHTML='<div class="sticker-empty">還沒有表情包，點下面批量導入</div>';return;
     }
     grid.innerHTML=list.map(function(st){
-      return '<div class="sticker-set-item"><img loading="lazy" decoding="async" onerror="this.style.opacity=0.25" data-sticker-path="'+esc(st.path)+'" alt="表情包" src="'+esc(state.stickerUrls[st.path]||'')+'">'
+      return '<div class="sticker-set-item"><img decoding="async" data-sticker-path="'+esc(st.path)+'" alt="表情包" src="'+esc(state.stickerUrls[st.path]||'')+'">'
         +'<button data-sticker-del="'+st.id+'" aria-label="刪除">✕</button></div>';
     }).join('');
     signStickerImgs(grid);
     Array.prototype.forEach.call(grid.querySelectorAll('[data-sticker-del]'),function(btn){
       btn.onclick=function(){deleteSticker(Number(btn.getAttribute('data-sticker-del')))};
     });
-    if(msg)msg.textContent='共 '+list.length+' 個表情包，點 ✕ 刪除自己的。';
+    if(msg)msg.textContent='共 '+list.length+' 個表情包，點 ✕ 刪除自己的。';updateStickerDiag();
   });
 }
 function deleteSticker(id){
@@ -4306,7 +4403,7 @@ function uploadStickerFile(file,idx){
               {method:'POST',token:s.access_token,json:false,rawBody:blob});
           }).then(function(r){
             if(r.status!==200&&r.status!==201)throw new Error('upload');
-            try{state.stickerUrls[path]=URL.createObjectURL(blob)}catch(e){}
+            try{state.stickerUrls[path]=URL.createObjectURL(blob);state.stickerUrlExp[path]=Date.now()+86400*1000}catch(e){}
             return api('/rest/v1/fam_stickers',{method:'POST',prefer:'return=representation',
               body:{owner:state.session.user_id,path:path}});
           }).then(function(r){
@@ -4337,7 +4434,7 @@ function renderStickerPanel(){
     panel.innerHTML=imgBtn+'<div class="sticker-grid"><div class="sticker-empty">還沒有表情包<br>去 設定 → 表情包 批量導入</div></div>';bindImgBtn();return;
   }
   panel.innerHTML=imgBtn+'<div class="sticker-grid">'+state.stickers.map(function(st){
-    return '<button data-send-sticker="'+esc(st.path)+'"><img loading="lazy" decoding="async" onerror="this.style.opacity=0.25" data-sticker-path="'+esc(st.path)+'" alt="表情包" src="'+esc(state.stickerUrls[st.path]||'')+'"></button>';
+    return '<button data-send-sticker="'+esc(st.path)+'"><img decoding="async" data-sticker-path="'+esc(st.path)+'" alt="表情包" src="'+esc(state.stickerUrls[st.path]||'')+'"></button>';
   }).join('')+'</div>';
   signStickerImgs(panel);bindImgBtn();
   Array.prototype.forEach.call(panel.querySelectorAll('[data-send-sticker]'),function(btn){
