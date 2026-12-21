@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261220-40">
-<!-- FAM_VERSION:20261220-40 -->
+<meta name="fam-version" content="20261220-41">
+<!-- FAM_VERSION:20261220-41 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -142,7 +142,7 @@ input{font-family:inherit}
 .row.me .bubble{background:var(--bubble-me);border-color:#ecd3ba;border-bottom-left-radius:19px;border-bottom-right-radius:6px}
 .bubble a.msg-link{color:#2563eb;text-decoration:underline;text-underline-offset:2px;word-break:break-all;-webkit-touch-callout:none}
 .skin-ig .row.me .bubble a.msg-link{color:#fff}
-.push-diag{white-space:pre-line;font-size:13px;line-height:1.7;background:rgba(0,0,0,.04);border-radius:12px;padding:10px 12px;margin-top:10px;color:#5b4f49}.push-diag-more{margin-top:8px}.push-diag-more summary{cursor:pointer;color:#9a8b84;font-size:12.5px}.push-diag-more div{white-space:pre-line;margin-top:6px;font-size:12.5px;color:#7a6a62}
+.push-diag{white-space:pre-line;font-size:13px;line-height:1.7;background:rgba(0,0,0,.04);border-radius:12px;padding:10px 12px;margin-top:10px;color:#5b4f49}.push-diag-more{margin-top:8px}.push-diag-more summary{cursor:pointer;color:#9a8b84;font-size:12.5px}.push-diag-more div{white-space:pre-line;margin-top:6px;font-size:12.5px;color:#7a6a62;overflow-wrap:anywhere;word-break:break-all}
 .sender{font-size:12px;color:var(--muted);margin:0 4px 3px}
 .row.me .sender{text-align:right}
 .mtime{font-size:11px;color:var(--muted);flex:none;padding-bottom:3px}
@@ -1294,7 +1294,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261220-40';
+const FAM_VERSION='20261220-41';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BP-FlFklkLyq6oloZB0SIu3dROZaGFFBfQqm-VbnESTVWcPMfgCIYmwUzR1tr5Jjk0zHRQk7tPJbOK9SvQnleO4';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -5742,10 +5742,11 @@ function pushSentCount(j){
   for(var i=0;i<keys.length;i++)if(typeof j[keys[i]]==='number')return j[keys[i]];
   return null;
 }
+function pushKeyFp(){return FAM_VAPID_PUBLIC.slice(0,16)}
 function pushKeyMatches(sub){
   try{
     var k=sub&&sub.options&&sub.options.applicationServerKey;
-    if(!k)return true; /* 舊瀏覽器讀不到就先信任 */
+    if(!k)return localStorage.getItem('fam_push_key_fp_v1')===pushKeyFp(); /* 讀不到鑰匙時只信任本機已記錄的現行鑰匙，舊訂閱強制重訂一次 */
     var want=urlBase64ToUint8Array(FAM_VAPID_PUBLIC);
     var got=new Uint8Array(k);
     if(got.length!==want.length)return false;
@@ -5768,6 +5769,7 @@ function healPushSub(){
     }).then(function(sub){
       if(sub&&!pushKeyMatches(sub))return enablePush(true); /* 換鑰匙後舊訂閱失效：開 app 自動重訂，家人不用再按 */
       if(!sub)return false;
+      try{localStorage.setItem('fam_push_key_fp_v1',pushKeyFp())}catch(e){}
       return savePushSub(sub).then(function(r){
         return r.status===200||r.status===201||r.status===204;
       });
@@ -5809,7 +5811,7 @@ function enablePush(force){
       .then(function(sub){state.__newPushEndpoint=sub&&sub.endpoint;return savePushSub(sub)})
       .then(function(r){
         if(r.status===200||r.status===201||r.status===204){
-          state.pushState='on';
+          state.pushState='on';try{localStorage.setItem('fam_push_key_fp_v1',pushKeyFp())}catch(e){}
           if(force&&state.__oldPushEndpoint&&state.__oldPushEndpoint!==state.__newPushEndpoint){
             try{api('/rest/v1/fam_push_subs?endpoint=eq.'+encodeURIComponent(state.__oldPushEndpoint)
               +'&user_id=eq.'+encodeURIComponent(state.session.user_id),{method:'DELETE'}).catch(function(){})}catch(e){}
