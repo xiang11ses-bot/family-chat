@@ -1,6 +1,6 @@
 /* 葙葙小屋 service worker
    index.html 一律 network-first，自動更新機制照常運作，不會被快取卡住舊版。 */
-var CACHE = 'fam-shell-v15';
+var CACHE = 'fam-shell-v16';
 var SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {

@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261220-36">
-<!-- FAM_VERSION:20261220-36 -->
+<meta name="fam-version" content="20261220-37">
+<!-- FAM_VERSION:20261220-37 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1285,9 +1285,9 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261220-36';
+const FAM_VERSION='20261220-37';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
-var FAM_VAPID_PUBLIC='BDsC61thACfNJXvjTT3IZ-TCNk70AkGgLFB2F3VO-Ikl_ObLeLi9AgUqXPQDEUxmlAnQUctlnvqxbDa5_EOBJb0';
+var FAM_VAPID_PUBLIC='BP-FlFklkLyq6oloZB0SIu3dROZaGFFBfQqm-VbnESTVWcPMfgCIYmwUzR1tr5Jjk0zHRQk7tPJbOK9SvQnleO4';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
 var LS_KEY='fam_auth_session_v1';
 var WALL_KEY='fam_wallpaper_v1';
@@ -5535,7 +5535,8 @@ function healPushSub(){
     return navigator.serviceWorker.ready.then(function(reg){
       return reg.pushManager.getSubscription();
     }).then(function(sub){
-      if(!sub||!pushKeyMatches(sub))return false;
+      if(sub&&!pushKeyMatches(sub))return enablePush(true); /* 換鑰匙後舊訂閱失效：開 app 自動重訂，家人不用再按 */
+      if(!sub)return false;
       return savePushSub(sub).then(function(r){
         return r.status===200||r.status===201||r.status===204;
       });
