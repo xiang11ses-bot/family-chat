@@ -6,8 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="fam-version" content="20261220-41">
-<!-- FAM_VERSION:20261220-41 -->
+<meta name="fam-version" content="20261220-42">
+<!-- FAM_VERSION:20261220-42 -->
 <title>葙葙小屋 · 家人聊天</title>
 <meta name="theme-color" content="#faf6f1">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1294,7 +1294,7 @@ body.mini-above-nav .mini-bar{bottom:calc(66px + env(safe-area-inset-bottom))}
 <script>
 (function(){
 'use strict';
-const FAM_VERSION='20261220-41';
+const FAM_VERSION='20261220-42';
 var SB_URL='https://jkkeldipgggwvkzritdk.supabase.co';
 var FAM_VAPID_PUBLIC='BP-FlFklkLyq6oloZB0SIu3dROZaGFFBfQqm-VbnESTVWcPMfgCIYmwUzR1tr5Jjk0zHRQk7tPJbOK9SvQnleO4';
 var SB_KEY='sb_publishable__0sxAzVLh41RvglQIHd7Hw_--i_DLdg';
@@ -2166,6 +2166,8 @@ function showSetPage(page){
       +'<button class="set-btn" id="btnNotify">開啟訊息提醒</button>'
       +'<button class="set-btn" id="btnPush">開啟關閉網站也能收到的通知</button>'
       +'<div class="set-note" id="pushStatus">推播狀態確認中…</div>'
+      +'<button class="set-btn" id="btnPushFresh">徹底重新訂閱並測試</button>'
+      +'<div class="set-note">收不到通知時只按上面這一顆：會退掉舊訂閱、刪掉伺服器舊紀錄、重新訂閱，再自動傳測試通知。</div>'
       +'<button class="set-btn" id="btnPushTest">傳送測試通知</button>'
       +'<div class="push-diag" id="pushDiag">推播診斷確認中…</div>'
       +'<div class="set-note">開啟推播後，就算把網站退到後台或關掉，家人傳訊息也會跳系統通知，點一下直接進聊天室。iPhone 要先把小屋加入主畫面，再從桌面圖標打開來開啟（iOS 16.4 以上）。</div></div>';
@@ -2321,6 +2323,7 @@ function wireSetPage(page){
     document.getElementById('btnNotify').onclick=function(){requestNotifyPermission().then(function(){enablePush()})};
     document.getElementById('btnPush').onclick=function(){enablePush(true)};
     document.getElementById('btnPushTest').onclick=function(){testPush()};
+    document.getElementById('btnPushFresh').onclick=function(){freshPushResubscribe()};
     refreshPushStatus();refreshPushDiag();
   }else if(page==='api'){
     document.getElementById('btnApiSave').onclick=function(){
@@ -5754,6 +5757,81 @@ function pushKeyMatches(sub){
     return true;
   }catch(e){return true}
 }
+function bytesToB64uJs(bytes){
+  var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function subKeyFp(sub){
+  try{
+    var k=sub&&sub.options&&sub.options.applicationServerKey;
+    if(!k)return null; /* iOS 常讀不到 */
+    return bytesToB64uJs(new Uint8Array(k)).slice(0,16);
+  }catch(e){return null}
+}
+function endpointHash(ep){ /* 與後台 v12 同演算法，只比對不外洩完整 endpoint */
+  var h=0x811c9dc5,s=String(ep||'');
+  for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}
+  return ('0000000'+h.toString(16)).slice(-8);
+}
+function endpointSeenAgeText(ep){
+  try{
+    var hash=endpointHash(ep),rec=JSON.parse(localStorage.getItem('fam_push_endpoint_seen_v1')||'null');
+    if(!rec||rec.hash!==hash){
+      localStorage.setItem('fam_push_endpoint_seen_v1',JSON.stringify({hash:hash,at:Date.now()}));
+      return '第一次看到這個 endpoint';
+    }
+    var mins=Math.floor((Date.now()-rec.at)/60000);
+    if(mins<60)return '本機第一次看到約 '+mins+' 分鐘前';
+    if(mins<1440)return '本機第一次看到約 '+Math.floor(mins/60)+' 小時前';
+    return '本機第一次看到約 '+Math.floor(mins/1440)+' 天前';
+  }catch(e){return ''}
+}
+/* 一顆按鈕走完整套：退訂舊訂閱→刪伺服器舊列→清鑰匙紀錄→全新訂閱→存伺服器→自動測試。
+   對付「訂閱綁舊鑰匙 / endpoint 已 stale」：舊的 enablePush(true) 只退訂重訂，
+   若 unsubscribe 沒真的生效或伺服器留著舊列，Apple 會一直 BadJwtToken。 */
+function freshPushResubscribe(){
+  var el=document.getElementById('pushStatus');
+  function say(t){if(el)el.textContent=t}
+  if(!pushSupported()||!state.session){say(pushStatusText());return Promise.resolve(false)}
+  say('徹底重新訂閱中…');
+  var oldHash='';
+  return requestNotifyPermission().then(function(){
+    if(Notification.permission!=='granted')throw new Error('通知權限還沒允許');
+    return navigator.serviceWorker.register('sw.js?famv='+FAM_VERSION,{updateViaCache:'none'});
+  }).then(function(){return navigator.serviceWorker.ready}).then(function(reg){
+    return reg.pushManager.getSubscription().then(function(existing){
+      var delServer=Promise.resolve();
+      if(existing){
+        oldHash=endpointHash(existing.endpoint);
+        delServer=api('/rest/v1/fam_push_subs?endpoint=eq.'+encodeURIComponent(existing.endpoint)
+          +'&user_id=eq.'+encodeURIComponent(state.session.user_id),{method:'DELETE'}).catch(function(){});
+        return delServer.then(function(){return existing.unsubscribe().catch(function(){return false})});
+      }
+      return delServer;
+    }).then(function(){
+      try{localStorage.removeItem('fam_push_key_fp_v1');
+        localStorage.removeItem('fam_push_endpoint_seen_v1')}catch(e){}
+      return reg.pushManager.subscribe({userVisibleOnly:true,
+        applicationServerKey:urlBase64ToUint8Array(FAM_VAPID_PUBLIC)});
+    });
+  }).then(function(sub){
+    var newHash=endpointHash(sub.endpoint);
+    return savePushSub(sub).then(function(r){
+      if(!(r.status===200||r.status===201||r.status===204))
+        throw new Error('新訂閱存不進伺服器（HTTP '+r.status+'）');
+      state.pushState='on';
+      try{localStorage.setItem('fam_push_key_fp_v1',pushKeyFp())}catch(e){}
+      var changed=oldHash?(oldHash===newHash?'endpoint 沒變（#'+newHash+'）':'endpoint 已換新（#'+oldHash+'→#'+newHash+'）')
+        :'新 endpoint #'+newHash;
+      recordPushNote('ok','徹底重新訂閱完成，'+changed+'，自動測試中。');
+      say('徹底重新訂閱完成，'+changed+'，自動測試中…');
+      return testPush().then(function(){return true});
+    });
+  }).catch(function(e){
+    var m='徹底重新訂閱失敗：'+((e&&e.name?e.name+' ':'')+(e&&e.message?e.message:e));
+    say(m);recordPushNote('error',m);refreshPushDiag();return false;
+  });
+}
 function savePushSub(sub){
   var j=sub.toJSON();
   return api('/rest/v1/fam_push_subs?on_conflict=endpoint',{
@@ -5907,7 +5985,14 @@ function refreshPushDiag(){
     if(!reg||!reg.pushManager){paint();return null}
     return reg.pushManager.getSubscription().then(function(sub){
       lines.push('這台裝置訂閱：'+(sub?'有':'沒有（點上面按鈕開啟）'));
-      if(sub&&!pushKeyMatches(sub))lines.push('訂閱鑰匙不符：請再點一次開啟推播，會自動重訂');
+      if(sub){
+        var sfp=subKeyFp(sub);
+        lines.push('訂閱鑰匙指紋：'+(sfp?sfp+'（現行 '+pushKeyFp()+'，'+(sfp===pushKeyFp()?'相符':'不符！訂閱綁的是舊鑰匙')+'）'
+          :'讀不到（iOS 常見），本機紀錄 '+(localStorage.getItem('fam_push_key_fp_v1')||'無')+'，現行 '+pushKeyFp()));
+        var ehost='';try{ehost=new URL(sub.endpoint).host}catch(e){}
+        lines.push('endpoint：'+ehost+' #'+endpointHash(sub.endpoint)+'，'+endpointSeenAgeText(sub.endpoint));
+      }
+      if(sub&&!pushKeyMatches(sub))lines.push('訂閱鑰匙不符：請按「徹底重新訂閱並測試」');
       if(!sub||!state.session){paint();return null}
       return api('/rest/v1/fam_push_subs?select=endpoint&endpoint=eq.'+encodeURIComponent(sub.endpoint))
         .then(function(r){
@@ -5986,7 +6071,7 @@ function testPush(){
 }
 window.__famNotify={show:showNewMessageNotice,request:requestNotifyPermission,enablePush:enablePush,notifyPush:notifyPush,pushStatus:pushStatusText,diag:refreshPushDiag,test:testPush,linkify:linkifyHtml,
   status:notifyStatusText,prompt:maybeNotifyPrompt,heal:healPushSub,sentCount:pushSentCount,
-  lastReal:lastRealPushNote,shortText:pushShortText};
+  lastReal:lastRealPushNote,shortText:pushShortText,fresh:freshPushResubscribe,subKeyFp:subKeyFp,endpointHash:endpointHash,pushKeyFp:pushKeyFp};
 
 
 /* ---------- 音樂一起聽 / 影廳一起看 ---------- */
